@@ -22,7 +22,6 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
-import java.util.concurrent.TimeUnit
 
 /**
  * Minimal Home Assistant REST client: reads `/api/states` and calls a fixed set of services.
@@ -34,10 +33,8 @@ import java.util.concurrent.TimeUnit
 class HaClient(
     private val baseUrl: HttpUrl,
     private val token: String,
-    private val http: OkHttpClient = OkHttpClient.Builder()
-        .connectTimeout(15, TimeUnit.SECONDS)
-        .readTimeout(30, TimeUnit.SECONDS)
-        .build(),
+    /** Use [HaHttp.client] with the stored pin; a pin-less default only trusts system CAs. */
+    private val http: OkHttpClient = HaHttp.client(pin = null),
 ) {
     init {
         require(baseUrl.isHttps) { "Home Assistant only via https" }
