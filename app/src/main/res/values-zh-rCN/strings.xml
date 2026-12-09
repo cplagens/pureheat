@@ -637,4 +637,6 @@
     <string name="advice_recording_gaps">Android 在深度休眠时会暂停后台工作。为获得完整数据，请关闭 PureHeat 的电池优化（设置 › 应用 › PureHeat › 电池）。</string>
     <string name="advice_circuit_unassigned">在官方应用中把该通道分配给其房间 – 否则没有温控器控制它。</string>
     <string name="advice_model_poor">通常是开窗、日照或手动更改。描述房间（窗户、地面材料）会有帮助；模型会随每周拟合而改进。</string>
+    <string name="greybox_solar">日照：%s</string>
+    <string name="greybox_solar_value">满日照时 +%.2f °C/h</string>
 </resources>

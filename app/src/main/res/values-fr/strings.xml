@@ -643,4 +643,6 @@
     <string name="advice_recording_gaps">Android met en pause le travail en arrière-plan en veille profonde. Pour des données complètes, désactivez l’optimisation de batterie pour PureHeat (Paramètres › Applis › PureHeat › Batterie).</string>
     <string name="advice_circuit_unassigned">Attribuez le canal à sa pièce dans l’app officielle – sinon aucun thermostat ne le régule.</string>
     <string name="advice_model_poor">Souvent fenêtres ouvertes, soleil ou changements manuels. Décrire la pièce (fenêtres, revêtement) aide ; le modèle s’améliore avec l’ajustement hebdomadaire.</string>
+    <string name="greybox_solar">Soleil : %s</string>
+    <string name="greybox_solar_value">+%.2f °C/h en plein soleil</string>
 </resources>

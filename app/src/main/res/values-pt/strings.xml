@@ -643,4 +643,6 @@
     <string name="advice_recording_gaps">O Android pausa o trabalho em segundo plano em suspensão profunda. Para dados completos desative a otimização de bateria para o PureHeat (Definições › Apps › PureHeat › Bateria).</string>
     <string name="advice_circuit_unassigned">Atribua o canal à sua divisão na app oficial – caso contrário nenhum termóstato o controla.</string>
     <string name="advice_model_poor">Normalmente janelas abertas, sol ou alterações manuais. Descrever a divisão (janelas, piso) ajuda; o modelo melhora com o ajuste semanal.</string>
+    <string name="greybox_solar">Sol: %s</string>
+    <string name="greybox_solar_value">+%.2f °C/h com sol pleno</string>
 </resources>

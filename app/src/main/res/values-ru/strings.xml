@@ -646,4 +646,6 @@
     <string name="advice_recording_gaps">Android приостанавливает фоновую работу в глубоком сне. Для полных данных отключите оптимизацию батареи для PureHeat (Настройки › Приложения › PureHeat › Батарея).</string>
     <string name="advice_circuit_unassigned">Назначьте канал его комнате в официальном приложении – иначе им не управляет ни один термостат.</string>
     <string name="advice_model_poor">Обычно открытые окна, солнце или ручные изменения. Описание комнаты (окна, покрытие пола) помогает; модель улучшается с еженедельной подгонкой.</string>
+    <string name="greybox_solar">Солнце: %s</string>
+    <string name="greybox_solar_value">+%.2f °C/h при полном солнце</string>
 </resources>

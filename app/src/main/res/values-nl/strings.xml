@@ -640,4 +640,6 @@
     <string name="advice_recording_gaps">Android pauzeert achtergrondwerk in diepe slaap. Voor volledige gegevens batterijoptimalisatie uitzetten voor PureHeat (Instellingen › Apps › PureHeat › Batterij).</string>
     <string name="advice_circuit_unassigned">Wijs het kanaal in de officiële app toe aan zijn kamer – anders regelt geen thermostaat het.</string>
     <string name="advice_model_poor">Meestal open ramen, zon of handmatige wijzigingen. Een kamerbeschrijving (ramen, vloer) helpt; het model wordt beter met de wekelijkse fit.</string>
+    <string name="greybox_solar">Zon: %s</string>
+    <string name="greybox_solar_value">+%.2f °C/h bij volle zon</string>
 </resources>

@@ -640,4 +640,6 @@
     <string name="advice_recording_gaps">Android derin uykuda arka plan işini duraklatır. Eksiksiz veri için PureHeat pil optimizasyonunu kapatın (Ayarlar › Uygulamalar › PureHeat › Pil).</string>
     <string name="advice_circuit_unassigned">Kanalı resmi uygulamada odasına atayın – yoksa onu hiçbir termostat kontrol etmez.</string>
     <string name="advice_model_poor">Genellikle açık pencereler, güneş veya manuel değişiklikler. Odayı tanımlamak (pencereler, zemin) yardımcı olur; model haftalık uyumla iyileşir.</string>
+    <string name="greybox_solar">Güneş: %s</string>
+    <string name="greybox_solar_value">tam güneşte +%.2f °C/h</string>
 </resources>

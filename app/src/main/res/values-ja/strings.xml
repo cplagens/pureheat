@@ -637,4 +637,6 @@
     <string name="advice_recording_gaps">Android は深いスリープ中にバックグラウンド処理を止めます。完全なデータのため PureHeat のバッテリー最適化をオフにしてください（設定 › アプリ › PureHeat › バッテリー）。</string>
     <string name="advice_circuit_unassigned">公式アプリでチャネルを部屋に割り当ててください – そうしないとどのサーモスタットも制御しません。</string>
     <string name="advice_model_poor">多くは窓の開放、日差し、手動変更が原因です。部屋の説明（窓、床材）が役立ち、モデルは毎週の再学習で改善します。</string>
+    <string name="greybox_solar">日射: %s</string>
+    <string name="greybox_solar_value">快晴時 +%.2f °C/h</string>
 </resources>

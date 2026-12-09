@@ -330,6 +330,9 @@ private fun GreyBoxDetails(insight: RoomInsight, versions: List<RoomModelEntity>
     Text(stringResource(R.string.greybox_title, date(current.fittedAt)), style = MaterialTheme.typography.labelMedium)
     ModelTexts.greyBoxSummary(ctx, current.toModel(), insight)?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
     Text(ModelTexts.greyBoxParameters(ctx, current.toModel()), style = MaterialTheme.typography.bodySmall, color = muted)
+    ModelTexts.greyBoxSolar(ctx, current.toModel())?.let {
+        Text(it, style = MaterialTheme.typography.bodySmall, color = muted)
+    }
     Text(
         stringResource(
             R.string.greybox_versions_friendly,

@@ -90,6 +90,16 @@ internal object ModelTexts {
         )
     }
 
+    /** "Sun: +0.30 °C/h at full sun (estimated)" (value per kW/m² = at ~1 kW/m²); null for versions fitted without sun. */
+    fun greyBoxSolar(ctx: Context, m: GreyBoxModel): String? {
+        if (m.prior.solarSd <= 0) return null
+        val value = ctx.getString(R.string.greybox_solar_value, m.solar)
+        val tagged = ctx.getString(
+            if (m.solarMeasured) R.string.greybox_measured else R.string.greybox_estimated, value,
+        )
+        return ctx.getString(R.string.greybox_solar, tagged)
+    }
+
     fun phrase(ctx: Context, p: Prediction, target: Double, outside: Double): String = when (p) {
         is Prediction.Hours -> ctx.getString(R.string.model_in_about, duration(ctx, p.hours))
         Prediction.Unreachable -> ctx.getString(R.string.model_unreachable, outside, target)

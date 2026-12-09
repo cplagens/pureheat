@@ -643,4 +643,6 @@
     <string name="advice_recording_gaps">Android pausa el trabajo en segundo plano en reposo profundo. Para datos completos desactiva la optimización de batería para PureHeat (Ajustes › Aplicaciones › PureHeat › Batería).</string>
     <string name="advice_circuit_unassigned">Asigna el canal a su habitación en la app oficial – si no, ningún termostato lo regula.</string>
     <string name="advice_model_poor">Suelen ser ventanas abiertas, sol o cambios manuales. Describir la habitación (ventanas, suelo) ayuda; el modelo mejora con el ajuste semanal.</string>
+    <string name="greybox_solar">Sol: %s</string>
+    <string name="greybox_solar_value">+%.2f °C/h a pleno sol</string>
 </resources>
