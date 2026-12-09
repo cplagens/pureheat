@@ -13,6 +13,7 @@ import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.doubleOrNull
 import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.longOrNull
 
 /** One heating circuit = one channel of a floor heating actuator (e.g. HmIP-FAL230-C10). */
 data class HeatingCircuit(
@@ -77,6 +78,55 @@ data class HeatingState(
     val location: GeoPoint? = null,
     /** Valve and device problems, most severe first ([Faults.sorted]). */
     val faults: List<Fault> = emptyList(),
+    /** Radio, firmware and settings per device, for the self check. */
+    val devices: List<DeviceDiagnostics> = emptyList(),
+    val home: HomeDiagnostics = HomeDiagnostics(),
+) {
+    /**
+     * Floor-heating rooms with at least one open circuit. Towel radiators with a radiator thermostat
+     * are groups of their own without floor circuits and are not counted as rooms (bug 2026-12-09:
+     * "open in 6 rooms" with towel radiators included).
+     */
+    val floorRoomsHeating: Int get() = rooms.count { r -> r.circuits.any { it.isHeating } }
+}
+
+/**
+ * Diagnostic values of one device (floor heating actuator, thermostat in a heating room, access
+ * point) for the self check. All optional – the API is unofficial.
+ */
+data class DeviceDiagnostics(
+    val deviceId: String,
+    val label: String,
+    val type: String,
+    val roomLabel: String? = null,
+    /** Signal of the device as received by the access point, dBm. */
+    val rssiDevice: Int? = null,
+    /** Signal of the access point as received by the device, dBm. */
+    val rssiPeer: Int? = null,
+    /** Epoch ms of the device's last report. */
+    val lastStatusUpdate: Long? = null,
+    val unreachable: Boolean = false,
+    val firmwareUpdateAvailable: Boolean = false,
+    val configPending: Boolean = false,
+    /** Thermostat calibration in K (`temperatureOffset`). */
+    val temperatureOffset: Double? = null,
+    /** Floor actuator: valve protection run, minutes / every n days. */
+    val valveProtectionMinutes: Int? = null,
+    val valveProtectionDays: Int? = null,
+    /** Floor actuator: `minimumFloorHeatingValvePosition` 0..1. */
+    val minimumValvePosition: Double? = null,
+) {
+    val isAccessPoint: Boolean get() = type.contains("ACCESS_POINT")
+    val isFloorActuator: Boolean get() = type.contains("FLOOR_TERMINAL_BLOCK")
+}
+
+/** Access point and radio channel (`home`). */
+data class HomeDiagnostics(
+    val connected: Boolean? = null,
+    /** Share of the legal 1 % send time used, in percent; near 100 % commands are delayed. */
+    val dutyCycle: Double? = null,
+    /** Busy radio channel, percent. */
+    val carrierSense: Double? = null,
 )
 
 /** Coordinates rounded to 2 decimals (~1 km) – the exact address never leaves the app. */
@@ -193,7 +243,47 @@ object HeatingStateParser {
                 if (lat != null && lon != null) GeoPoint.rounded(lat, lon) else null
             },
             faults = Faults.sorted(faults),
+            devices = deviceDiagnostics(devices, roomLabels),
+            home = state["home"].asObject().let { h ->
+                HomeDiagnostics(connected = h.bool("connected"), dutyCycle = h.dbl("dutyCycle"), carrierSense = h.dbl("carrierSense"))
+            },
         )
+    }
+
+    /** Same devices as [deviceFaults] plus the access point. */
+    private fun deviceDiagnostics(devices: JsonObject, roomLabels: Map<String, String>): List<DeviceDiagnostics> = buildList {
+        for ((deviceId, deviceEl) in devices) {
+            val device = deviceEl.asObject()
+            val type = device.str("type") ?: continue
+            val channels = device["functionalChannels"].asObject().values.map { it.asObject() }
+            val roomIds = channels.flatMap { ch ->
+                (ch["groups"] as? JsonArray)?.mapNotNull { (it as? JsonPrimitive)?.content }.orEmpty()
+            }.filter { it in roomLabels }.distinct()
+            if (!type.contains("FLOOR_TERMINAL_BLOCK") && !type.contains("ACCESS_POINT") && roomIds.isEmpty()) continue
+            val base = channels.firstOrNull { it.str("functionalChannelType")?.startsWith("DEVICE_BASE") == true }
+                ?: JsonObject(emptyMap())
+            fun any(key: String) = channels.firstNotNullOfOrNull { it.dbl(key) }
+            val available = device.str("availableFirmwareVersion")
+            add(
+                DeviceDiagnostics(
+                    deviceId = deviceId,
+                    label = device.str("label") ?: deviceId,
+                    type = type,
+                    roomLabel = roomIds.singleOrNull()?.let { roomLabels[it] },
+                    rssiDevice = base.int("rssiDeviceValue"),
+                    rssiPeer = base.int("rssiPeerValue"),
+                    lastStatusUpdate = device.prim("lastStatusUpdate")?.longOrNull,
+                    unreachable = base.bool("unreach") == true,
+                    firmwareUpdateAvailable = available != null && available != "0.0.0" &&
+                        available != device.str("firmwareVersion") && device.str("updateState") != "UP_TO_DATE",
+                    configPending = base.bool("configPending") == true,
+                    temperatureOffset = any("temperatureOffset"),
+                    valveProtectionMinutes = any("valveProtectionDuration")?.toInt(),
+                    valveProtectionDays = any("valveProtectionSwitchingInterval")?.toInt(),
+                    minimumValvePosition = any("minimumFloorHeatingValvePosition"),
+                ),
+            )
+        }
     }
 
     /**

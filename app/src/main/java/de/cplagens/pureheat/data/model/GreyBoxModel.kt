@@ -8,6 +8,7 @@ package de.cplagens.pureheat.data.model
 import de.cplagens.pureheat.data.history.RoomSample
 import de.cplagens.pureheat.data.history.WeatherSample
 import kotlin.math.abs
+import kotlin.math.exp
 import kotlin.math.ln
 import kotlin.math.sqrt
 
@@ -70,6 +71,13 @@ data class GreyBoxModel(
     /** Hours for the room to cool from [from] to [to] with the valve closed. */
     fun coolDown(from: Double, to: Double, outside: Double): Prediction =
         towards(from, to, outside, gain)?.let { Prediction.Hours(it) } ?: Prediction.Unreachable
+
+    /** Temperature after [hours] with the valve closed (other heat sources still on), starting at [from]. */
+    fun cooledAfter(from: Double, hours: Double, outside: Double): Double {
+        if (k < 1e-4) return from + (gain - k * (from - outside)) * hours
+        val equilibrium = outside + gain / k
+        return equilibrium + (from - equilibrium) * exp(-k * hours)
+    }
 
     /** Time to go from [from] to [to] under dT/dt = drive − k·(T − Tₐ); null if never reached. */
     private fun towards(from: Double, to: Double, outside: Double, drive: Double): Double? {

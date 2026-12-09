@@ -37,8 +37,13 @@ import de.cplagens.pureheat.data.room.RoomDescriptionStore
 import de.cplagens.pureheat.data.room.RoomPriors
 import de.cplagens.pureheat.data.demo.DemoCloud
 import de.cplagens.pureheat.data.demo.DemoHome
+import de.cplagens.pureheat.data.diagnosis.CheckItem
+import de.cplagens.pureheat.data.diagnosis.SelfCheck
+import de.cplagens.pureheat.data.diagnosis.SelfCheckInput
+import de.cplagens.pureheat.hmip.ControlMode
 import de.cplagens.pureheat.hmip.Faults
 import de.cplagens.pureheat.hmip.HeatingCloud
+import de.cplagens.pureheat.hmip.ManualMode
 import java.time.ZoneId
 import de.cplagens.pureheat.hmip.HeatingProfile
 import de.cplagens.pureheat.hmip.HeatingProfileCodec
@@ -249,6 +254,20 @@ class HeatingRepository(
         }
     }
 
+    /** Self check: the recorded history and the room models, read only; [state] is the last fetched state. */
+    suspend fun selfCheck(state: HeatingState, batteryOptimized: Boolean?, now: Long = System.currentTimeMillis()): List<CheckItem> {
+        val since = now - SelfCheck.WINDOW_DAYS * 24 * 3_600_000L
+        val input = SelfCheckInput(
+            state = state,
+            roomSamples = dao.roomSamplesSinceOnce(since),
+            circuitSamples = dao.circuitSamplesSinceOnce(since),
+            insights = roomInsights(now),
+            now = now,
+            batteryOptimized = batteryOptimized,
+        )
+        return withContext(Dispatchers.Default) { SelfCheck.run(input) }
+    }
+
     /** Grey-box model versions of [roomId], newest first; the one in use is the first adopted. */
     suspend fun roomModelVersions(roomId: String, limit: Int = 6): List<RoomModelEntity> =
         dao.roomModelVersions(roomId, limit)
@@ -366,6 +385,36 @@ class HeatingRepository(
     suspend fun activateProfile(groupId: String, index: String) {
         val creds = requireCreds()
         api(creds) { rest -> cloud(creds).setActiveProfile(creds.sgtin, creds.authToken, rest, groupId, index) }
+    }
+
+    /**
+     * Manual mode (user 2026-12-09): fixed [temperature] that stays, the weekly profile paused.
+     * Mode first, then the setpoint (in automatic mode a setpoint would only last until the next
+     * profile switch); then read back and compare like a profile save.
+     */
+    suspend fun setManual(groupId: String, temperature: Double): HeatingState {
+        val creds = requireCreds()
+        api(creds) { rest ->
+            val c = cloud(creds)
+            c.setControlMode(creds.sgtin, creds.authToken, rest, groupId, ControlMode.MANUAL)
+            c.setSetPointTemperature(creds.sgtin, creds.authToken, rest, groupId, temperature)
+        }
+        val state = fetch(creds)
+        if (!ManualMode.applied(state.rooms.firstOrNull { it.id == groupId }, temperature)) {
+            throw HmipClient.HmipException(UiText.Res(R.string.err_manual_not_stored))
+        }
+        return state
+    }
+
+    /** Back to the weekly profile. */
+    suspend fun setAutomatic(groupId: String): HeatingState {
+        val creds = requireCreds()
+        api(creds) { rest -> cloud(creds).setControlMode(creds.sgtin, creds.authToken, rest, groupId, ControlMode.AUTOMATIC) }
+        val state = fetch(creds)
+        if (state.rooms.firstOrNull { it.id == groupId }?.controlMode != ControlMode.AUTOMATIC) {
+            throw HmipClient.HmipException(UiText.Res(R.string.err_manual_not_stored))
+        }
+        return state
     }
 
     fun hasBackup(groupId: String, index: String): Boolean = backupFile(groupId, index).exists()

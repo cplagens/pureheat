@@ -258,6 +258,30 @@ class HmipClient(
         )
     }
 
+    /** Same call as homematicip-rest-api `HeatingGroup.set_control_mode`. */
+    override suspend fun setControlMode(sgtin: String, authToken: String, rest: String, groupId: String, mode: String) {
+        authed(
+            sgtin, authToken, "$rest/hmip/group/heating/setControlMode",
+            buildJsonObject {
+                put("groupId", groupId)
+                put("controlMode", mode)
+            },
+            R.string.ctx_manual_mode,
+        )
+    }
+
+    /** Same call as homematicip-rest-api `HeatingGroup.set_point_temperature`. */
+    override suspend fun setSetPointTemperature(sgtin: String, authToken: String, rest: String, groupId: String, temperature: Double) {
+        authed(
+            sgtin, authToken, "$rest/hmip/group/heating/setSetPointTemperature",
+            buildJsonObject {
+                put("groupId", groupId)
+                put("setPointTemperature", temperature)
+            },
+            R.string.ctx_manual_mode,
+        )
+    }
+
     private fun JsonObject.requireString(key: String): String =
         (this[key] as? JsonPrimitive)?.contentOrNull ?: throw HmipException(UiText.Res(R.string.err_unexpected, "$key missing"))
 

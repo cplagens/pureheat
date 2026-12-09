@@ -150,6 +150,9 @@ interface HistoryDao {
     @Query("SELECT * FROM circuit_sample WHERE timestamp >= :since ORDER BY timestamp")
     fun circuitSamplesSince(since: Long): Flow<List<CircuitSample>>
 
+    @Query("SELECT * FROM circuit_sample WHERE timestamp >= :since ORDER BY timestamp")
+    suspend fun circuitSamplesSinceOnce(since: Long): List<CircuitSample>
+
     @Query("SELECT * FROM weather_sample WHERE timestamp >= :since ORDER BY timestamp")
     fun weatherSamplesSince(since: Long): Flow<List<WeatherSample>>
 

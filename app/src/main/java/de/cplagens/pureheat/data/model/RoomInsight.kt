@@ -35,15 +35,19 @@ data class RoomInsight(
     /** The model the app shows first ([ActiveModel.choose]). */
     val active: ActiveModel? get() = ActiveModel.choose(greyBox, model, greyBoxScore, physicsScore)
 
-    /** Setback → comfort, e.g. in the morning. */
-    val heatUp: Prediction
-        get() = if (levels == null || outside == null) Prediction.Unknown
-        else model.heatUp(levels.setback, levels.comfort, outside)
+    /** Physics model: the setback period with the heating off, and how warm the room still is at its end. */
+    val setback: SetbackPeriod?
+        get() = if (levels == null || outside == null) null
+        else SetbackPeriod.of(levels) { from, hours -> model.cooledAfter(from, hours, outside) }
 
-    /** Comfort → setback after the heating phase ends. */
-    val coolDown: Prediction
-        get() = if (levels == null || outside == null) Prediction.Unknown
-        else model.coolDown(levels.comfort, levels.setback, outside)
+    /** Physics model: back to comfort after the setback period, from where the room really is. */
+    val heatUp: Prediction
+        get() {
+            val l = levels ?: return Prediction.Unknown
+            val o = outside ?: return Prediction.Unknown
+            val end = setback ?: return Prediction.Unknown
+            return model.heatUp(end.endTemperature, l.comfort, o)
+        }
 
     companion object {
         private const val LEVEL_WINDOW_MS = 7 * 24 * 3_600_000L

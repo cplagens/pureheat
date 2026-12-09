@@ -43,7 +43,12 @@ import de.cplagens.pureheat.SupportLinks
  * the help screen (back + title, cards).
  */
 @Composable
-fun InfoScreen(onBack: () -> Unit, roomLabels: Map<String, String>, modifier: Modifier = Modifier) {
+fun InfoScreen(
+    onBack: () -> Unit,
+    roomLabels: Map<String, String>,
+    modifier: Modifier = Modifier,
+    onOpenSelfCheck: () -> Unit = {},
+) {
     val uri = LocalUriHandler.current
     val ctx = LocalContext.current
     val version = remember {
@@ -82,6 +87,16 @@ fun InfoScreen(onBack: () -> Unit, roomLabels: Map<String, String>, modifier: Mo
         }
         item { InfoCard { LanguagePicker() } }
         item { InfoCard { NotificationSection() } }
+        item {
+            InfoCard {
+                Text(stringResource(R.string.selfcheck_title), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.selfcheck_intro), style = MaterialTheme.typography.bodyMedium)
+                TextButton(onClick = onOpenSelfCheck, contentPadding = PaddingValues(0.dp)) {
+                    Text(stringResource(R.string.selfcheck_open))
+                }
+            }
+        }
+        item { InfoCard { FaultHandbookSection() } }
         item { InfoCard { DataSection(roomLabels) } }
         // Draws its own card, and nothing when Play can't offer the tip.
         item { SupportSection() }

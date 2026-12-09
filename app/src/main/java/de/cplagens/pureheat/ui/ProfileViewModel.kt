@@ -170,6 +170,29 @@ class ProfileViewModel(app: Application, private val roomId: String) : AndroidVi
         }
     }
 
+    /** Manual mode: fixed [temperature], the profile paused (after the user confirmed). */
+    fun setManual(temperature: Double, onDone: () -> Unit) = write(UiText.Res(R.string.manual_now, temperature), onDone) {
+        repository.setManual(roomId, temperature)
+    }
+
+    /** Back to the active weekly profile (after the user confirmed). */
+    fun setAutomatic(onDone: () -> Unit) = write(UiText.Res(R.string.manual_back_done), onDone) {
+        repository.setAutomatic(roomId)
+    }
+
+    private fun write(done: UiText, onDone: () -> Unit, call: suspend () -> Unit) {
+        _ui.update { it.copy(saving = true, error = null, message = null) }
+        viewModelScope.launch {
+            try {
+                call()
+                _ui.update { it.copy(saving = false, message = done) }
+                onDone()
+            } catch (e: Exception) {
+                _ui.update { it.copy(saving = false, error = e.toUiText()) }
+            }
+        }
+    }
+
     private val describer = ProfileDescriber()
 
     /**

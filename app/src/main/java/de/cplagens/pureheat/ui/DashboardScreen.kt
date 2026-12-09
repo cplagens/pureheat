@@ -37,7 +37,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import de.cplagens.pureheat.R
 import de.cplagens.pureheat.data.model.RoomInsight
+import de.cplagens.pureheat.hmip.ControlMode
 import de.cplagens.pureheat.hmip.Fault
+import de.cplagens.pureheat.hmip.ManualMode
 import de.cplagens.pureheat.hmip.FaultKind.Severity
 import de.cplagens.pureheat.hmip.HeatingCircuit
 import de.cplagens.pureheat.hmip.Room
@@ -73,7 +75,7 @@ fun DashboardScreen(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineSmall)
-                    val open = state.state?.rooms?.count { it.isHeating }
+                    val open = state.state?.floorRoomsHeating
                     val subtitle = listOfNotNull(
                         open?.let { pluralStringResource(R.plurals.rooms_valve_open, it, it) },
                         state.lastUpdated?.let { DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(it)) },
@@ -185,6 +187,13 @@ private fun RoomCard(
                 },
                 style = MaterialTheme.typography.bodyMedium,
             )
+            if (room.controlMode == ControlMode.MANUAL) {
+                Text(
+                    stringResource(R.string.manual_badge, room.setPointTemperature ?: ManualMode.DEFAULT),
+                    color = MaterialTheme.colorScheme.primary,
+                    style = MaterialTheme.typography.labelLarge,
+                )
+            }
             if (room.circuits.isEmpty()) {
                 room.valvePosition?.let { ValveBar(stringResource(R.string.valve_room), it) }
             } else {

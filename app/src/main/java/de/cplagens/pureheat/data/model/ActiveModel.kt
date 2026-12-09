@@ -19,7 +19,15 @@ sealed interface ActiveModel {
     val measured: Boolean
 
     fun heatUp(from: Double, to: Double, outside: Double): Prediction
-    fun coolDown(from: Double, to: Double, outside: Double): Prediction
+    fun cooledAfter(from: Double, hours: Double, outside: Double): Double?
+
+    /** The setback period with this model: heating off, how warm the room still is at its end. */
+    fun setback(levels: SetPointLevels, outside: Double): SetbackPeriod? =
+        SetbackPeriod.of(levels) { from, hours -> cooledAfter(from, hours, outside) }
+
+    /** Heat-up at the end of the setback period, from where the room really is (not from the setback temperature). */
+    fun morningHeatUp(levels: SetPointLevels, outside: Double): Prediction =
+        setback(levels, outside)?.let { heatUp(it.endTemperature, levels.comfort, outside) } ?: Prediction.Unknown
 
     data class Grey(val model: GreyBoxModel) : ActiveModel {
         override val isGreyBox = true
@@ -27,7 +35,7 @@ sealed interface ActiveModel {
         override val measured get() = model.kMeasured && model.powerMeasured
 
         override fun heatUp(from: Double, to: Double, outside: Double) = model.heatUp(from, to, outside)
-        override fun coolDown(from: Double, to: Double, outside: Double) = model.coolDown(from, to, outside)
+        override fun cooledAfter(from: Double, hours: Double, outside: Double) = model.cooledAfter(from, hours, outside)
     }
 
     data class Physics(val model: RoomModel, override val params: SimParams) : ActiveModel {
@@ -35,7 +43,7 @@ sealed interface ActiveModel {
         override val measured = true
 
         override fun heatUp(from: Double, to: Double, outside: Double) = model.heatUp(from, to, outside)
-        override fun coolDown(from: Double, to: Double, outside: Double) = model.coolDown(from, to, outside)
+        override fun cooledAfter(from: Double, hours: Double, outside: Double) = model.cooledAfter(from, hours, outside)
     }
 
     companion object {

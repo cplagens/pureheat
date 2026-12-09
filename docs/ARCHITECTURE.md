@@ -42,7 +42,8 @@ Paths relative to `app/src/main/java/de/cplagens/pureheat/`.
 | `SupportLinks.kt` | Source code link (no payment links – Play policies) |
 | `data/support/CoffeeBilling.kt` | Voluntary tip via Google Play Billing: consumable product `coffee`, consumed right away; `CoffeeState` (price or hidden, pending, thanked) |
 | **hmip/** | |
-| `HmipClient.kt` | Cloud API: lookup, client registration (blue button), `getCurrentState`, `getProfile`, `updateProfile` (also renaming: `name` in the profile), `setActiveProfile` |
+| `HmipClient.kt` | Cloud API: lookup, client registration (blue button), `getCurrentState`, `getProfile`, `updateProfile` (also renaming: `name` in the profile), `setActiveProfile`, `setControlMode` + `setSetPointTemperature` (manual mode) |
+| `ManualMode.kt` | Pure: `ControlMode` constants, manual setpoint grid/limits, check after the write |
 | `ErrorMessages.kt` | Exceptions → user error messages (`toUserMessage()`), HTTP error hints |
 | `HeatingState.kt` | `HeatingStateParser`: raw JSON → `HeatingState` (rooms, heating circuits, profile references, outdoor temperature) |
 | `HeatingProfile.kt` | `HeatingProfileCodec` (read/write profile JSON, unknown fields are kept), `ProfileEditing` (pure editing logic) |
@@ -56,6 +57,7 @@ Paths relative to `app/src/main/java/de/cplagens/pureheat/`.
 | `history/HistoryDatabase.kt` | Room DB `history.db` (version 9): `room_sample`, `circuit_sample`, `weather_sample`, `forecast_sample`, `prediction`, `room_model` |
 | `history/HistoryAnalysis.kt` | Pure analysis: warning "valve open but no heat", heat-up rate, phases "valve open/closed" (with dead-time minimum and end of free heat-up) |
 | `history/BathingDetection.kt` | Pure heuristic: showering/bathing from a quick rise in humidity; exclusion for the model |
+| `diagnosis/SelfCheck.kt` | Pure self check over `HeatingState` (incl. `DeviceDiagnostics`/`HomeDiagnostics`) + 14 days of history: radio, devices, circuits, recording, settings, model |
 | `RoomOrder.kt` | Pure logic: order of the room cards (thermostats after their room, saved order) |
 | `history/WindowDetection.kt` | Pure heuristic: window open from temperature drop/rise (+ humidity) with the valve closed; exclusion of these times for the model |
 | `model/RoomModel.kt` | Pure thermal model per room (k, P, dead time), fitting from phases, prediction of heat-up/cool-down time; `SetPointLevels` (eco/comfort temperature from target values) |
@@ -87,6 +89,7 @@ Paths relative to `app/src/main/java/de/cplagens/pureheat/`.
 | `TimeSeriesChart.kt` | Reusable time series chart with a shared time cursor |
 | `ProfileScreen.kt` / `ProfileViewModel.kt` | View/edit/save/activate/undo weekly profiles |
 | `ComfortScreen.kt` / `ComfortViewModel.kt` | Step 6 comfort windows per weekday (reuses `DayEditor` with `comfort = true`), presets, draft from the active profile (read only); saved locally |
+| `SelfCheckScreen.kt` / `SelfCheckViewModel.kt` | Info › Self check: groups, worst first, advice on tap, share as text (`SelfCheckTexts`) |
 | `RoomOrderScreen.kt` | Order of the room cards (cards with ↑/↓, reset), saved right away |
 | `AboutDialog.kt` | Version, description, language, data, coffee tip (`SupportSection` + `SupportViewModel`), logo preview |
 | `SetupScreen.kt` | SGTIN/PIN input, hint about the blue button |

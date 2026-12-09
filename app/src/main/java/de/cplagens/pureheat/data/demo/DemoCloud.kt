@@ -15,6 +15,7 @@ import de.cplagens.pureheat.data.history.WeatherSample
 import de.cplagens.pureheat.data.history.WindowDetector
 import de.cplagens.pureheat.data.probe.ModelSource
 import de.cplagens.pureheat.data.probe.Outcome
+import de.cplagens.pureheat.data.probe.ProbeRun
 import de.cplagens.pureheat.data.probe.Strategy
 import de.cplagens.pureheat.data.room.Direction
 import de.cplagens.pureheat.data.room.FloorCovering
@@ -23,7 +24,9 @@ import de.cplagens.pureheat.data.room.HeatSource
 import de.cplagens.pureheat.data.room.RoomDescription
 import de.cplagens.pureheat.data.room.RoomProperties
 import de.cplagens.pureheat.data.room.Usage
+import de.cplagens.pureheat.hmip.ControlMode
 import de.cplagens.pureheat.hmip.HeatingCloud
+import de.cplagens.pureheat.hmip.ManualMode
 import de.cplagens.pureheat.hmip.HeatingProfile
 import de.cplagens.pureheat.hmip.HeatingProfileCodec
 import de.cplagens.pureheat.hmip.ProfileDay
@@ -101,9 +104,10 @@ class DemoCloud(private val context: Context) : HeatingCloud {
                         put("type", "HEATING")
                         put("label", label(room.kind))
                         put("actualTemperature", round1(point.temperature))
-                        put("setPointTemperature", point.setPoint)
+                        val fixed = manual[room.id]
+                        put("setPointTemperature", fixed ?: point.setPoint)
                         put("humidity", point.humidity)
-                        put("controlMode", "AUTOMATIC")
+                        put("controlMode", if (fixed != null) ControlMode.MANUAL else ControlMode.AUTOMATIC)
                         put("activeProfile", p.active)
                         put("minTemperature", 5.0)
                         put("maxTemperature", 30.0)
@@ -150,6 +154,24 @@ class DemoCloud(private val context: Context) : HeatingCloud {
 
     override suspend fun setActiveProfile(sgtin: String, authToken: String, rest: String, groupId: String, profileIndex: String) {
         profiles.getValue(groupId).active = profileIndex
+    }
+
+    /** Manual setpoints of the demo rooms (in memory, like the profile edits); absent = automatic. */
+    private val manual = mutableMapOf<String, Double>()
+
+    override suspend fun setControlMode(sgtin: String, authToken: String, rest: String, groupId: String, mode: String) {
+        if (mode == ControlMode.MANUAL) {
+            manual.getOrPut(groupId) {
+                ProbeRun.setPointAt(activeDays(groupId), System.currentTimeMillis(), zone) ?: ManualMode.DEFAULT
+            }
+        } else {
+            manual.remove(groupId)
+        }
+    }
+
+    override suspend fun setSetPointTemperature(sgtin: String, authToken: String, rest: String, groupId: String, temperature: Double) {
+        // Like the real cloud in automatic mode: only lasts until the next profile switch – the demo just ignores it then.
+        if (groupId in manual) manual[groupId] = temperature
     }
 
     /** Hourly invented forecast from a few hours ago to three days ahead. */

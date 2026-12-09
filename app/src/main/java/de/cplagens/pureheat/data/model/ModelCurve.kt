@@ -47,8 +47,18 @@ object ModelCurve {
     fun greyBox(model: GreyBoxModel, levels: SetPointLevels, outside: Double, start: Long): List<SimPoint> =
         typicalDay(SimParams.of(model), levels, outside, start)
 
-    fun typicalDay(params: SimParams, levels: SetPointLevels, outside: Double, start: Long): List<SimPoint> =
-        simulate(params, levels.setback, start, start + HOURS * HOUR_MS, { t -> setPoint(levels, (t - start).toDouble() / HOUR_MS) }, { outside })
+    /**
+     * The setback only switches the heating off, so the room doesn't start the day at the setback
+     * temperature: a first simulated day from comfort gives the start of the repeating day.
+     */
+    fun typicalDay(params: SimParams, levels: SetPointLevels, outside: Double, start: Long): List<SimPoint> {
+        val end = start + HOURS * HOUR_MS
+        val day: (Double) -> List<SimPoint> = { from ->
+            simulate(params, from, start, end, { t -> setPoint(levels, (t - start).toDouble() / HOUR_MS) }, { outside })
+        }
+        val warmUp = day(levels.comfort).lastOrNull()?.temperature ?: levels.comfort
+        return day(warmUp)
+    }
 
     fun simulate(
         params: SimParams,

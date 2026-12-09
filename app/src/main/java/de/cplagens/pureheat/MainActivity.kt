@@ -42,6 +42,8 @@ import de.cplagens.pureheat.ui.RoomOrderScreen
 import de.cplagens.pureheat.ui.RoomDetailViewModel
 import de.cplagens.pureheat.ui.RoomPropertiesScreen
 import de.cplagens.pureheat.ui.RoomPropertiesViewModel
+import de.cplagens.pureheat.ui.SelfCheckScreen
+import de.cplagens.pureheat.ui.SelfCheckViewModel
 import de.cplagens.pureheat.ui.SetupScreen
 import de.cplagens.pureheat.ui.UiState
 import kotlinx.coroutines.launch
@@ -68,6 +70,7 @@ class MainActivity : AppCompatActivity() {
                     var comfortRoomId by rememberSaveable { mutableStateOf<String?>(null) }
                     var showHelp by rememberSaveable { mutableStateOf(false) }
                     var showInfo by rememberSaveable { mutableStateOf(false) }
+                    var showSelfCheck by rememberSaveable { mutableStateOf(false) }
                     var showOrder by rememberSaveable { mutableStateOf(false) }
                     val screen = Modifier.padding(padding)
 
@@ -94,12 +97,22 @@ class MainActivity : AppCompatActivity() {
                                         modifier = screen,
                                     )
                                 }
+                                showSelfCheck -> {
+                                    BackHandler { showSelfCheck = false }
+                                    SelfCheckScreen(
+                                        state = s.state,
+                                        vm = viewModel(key = "selfcheck") { SelfCheckViewModel(application) },
+                                        onBack = { showSelfCheck = false },
+                                        modifier = screen,
+                                    )
+                                }
                                 showInfo -> {
                                     BackHandler { showInfo = false }
                                     InfoScreen(
                                         onBack = { showInfo = false },
                                         roomLabels = rooms.associate { it.id to it.label },
                                         modifier = screen,
+                                        onOpenSelfCheck = { showSelfCheck = true },
                                     )
                                 }
                                 comfortRoom != null -> {

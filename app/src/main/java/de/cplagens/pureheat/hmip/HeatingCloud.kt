@@ -26,4 +26,10 @@ interface HeatingCloud {
     suspend fun updateProfile(sgtin: String, authToken: String, rest: String, groupId: String, profileIndex: String, profile: JsonObject)
 
     suspend fun setActiveProfile(sgtin: String, authToken: String, rest: String, groupId: String, profileIndex: String)
+
+    /** [ControlMode.AUTOMATIC] (weekly profile) or [ControlMode.MANUAL] (fixed setpoint). */
+    suspend fun setControlMode(sgtin: String, authToken: String, rest: String, groupId: String, mode: String)
+
+    /** Setpoint of the room; in manual mode it stays until changed. */
+    suspend fun setSetPointTemperature(sgtin: String, authToken: String, rest: String, groupId: String, temperature: Double)
 }

@@ -58,7 +58,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import de.cplagens.pureheat.hmip.ControlMode
 import de.cplagens.pureheat.hmip.HeatingPeriod
+import de.cplagens.pureheat.hmip.ManualMode
 import de.cplagens.pureheat.hmip.HeatingProfileCodec.formatTime
 import de.cplagens.pureheat.hmip.MINUTES_PER_DAY
 import de.cplagens.pureheat.hmip.ProfileDay
@@ -95,6 +97,8 @@ fun ProfileScreen(
     var confirmActivate by remember { mutableStateOf<ProfileRef?>(null) }
     var confirmUndo by remember { mutableStateOf(false) }
     var renaming by remember { mutableStateOf<ProfileRef?>(null) }
+    var manualDialog by remember { mutableStateOf(false) }
+    var confirmAutomatic by remember { mutableStateOf(false) }
     val profile = state.edited
     val busy = state.loading || state.saving
 
@@ -109,6 +113,12 @@ fun ProfileScreen(
                 Spacer(Modifier.width(8.dp))
                 Text(room.label.trim(), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
             }
+            ModeSection(
+                room = room,
+                enabled = !busy && !state.dirty,
+                onManual = { manualDialog = true },
+                onAutomatic = { confirmAutomatic = true },
+            )
             Text(stringResource(R.string.profiles_title), style = MaterialTheme.typography.titleMedium)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 refs.forEach { ref ->
@@ -236,6 +246,30 @@ fun ProfileScreen(
         )
     }
 
+    if (manualDialog) {
+        ManualDialog(
+            room = room,
+            onConfirm = { t ->
+                manualDialog = false
+                vm.setManual(t, onChanged)
+            },
+            onDismiss = { manualDialog = false },
+        )
+    }
+    if (confirmAutomatic) {
+        AlertDialog(
+            onDismissRequest = { confirmAutomatic = false },
+            title = { Text(stringResource(R.string.manual_back_q)) },
+            text = { Text(stringResource(R.string.manual_back_text, room.label.trim())) },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirmAutomatic = false
+                    vm.setAutomatic(onChanged)
+                }) { Text(stringResource(R.string.manual_back)) }
+            },
+            dismissButton = { TextButton(onClick = { confirmAutomatic = false }) { Text(stringResource(R.string.cancel)) } },
+        )
+    }
     confirmActivate?.let { ref ->
         AlertDialog(
             onDismissRequest = { confirmActivate = null },
@@ -484,6 +518,54 @@ private fun preheatHint(ctx: Context, day: ProfileDay, rate: Double?): String? {
             formatTime(ProfileEditing.snapMinutes(start)),
         )
     }
+}
+
+/** Automatic (profile) or manual (fixed temperature); switching always goes through a dialog. */
+@Composable
+private fun ModeSection(room: Room, enabled: Boolean, onManual: () -> Unit, onAutomatic: () -> Unit) {
+    Text(stringResource(R.string.manual_title), style = MaterialTheme.typography.titleMedium)
+    when (room.controlMode) {
+        ControlMode.MANUAL -> {
+            Text(
+                stringResource(R.string.manual_state, room.setPointTemperature ?: ManualMode.DEFAULT),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onClick = onAutomatic, enabled = enabled) { Text(stringResource(R.string.manual_back)) }
+                TextButton(onClick = onManual, enabled = enabled) { Text(stringResource(R.string.manual_change)) }
+            }
+        }
+        ControlMode.ECO -> Text(stringResource(R.string.manual_eco_state), style = MaterialTheme.typography.bodyMedium)
+        else -> {
+            Text(stringResource(R.string.manual_auto_state), style = MaterialTheme.typography.bodyMedium)
+            OutlinedButton(onClick = onManual, enabled = enabled) { Text(stringResource(R.string.manual_set)) }
+        }
+    }
+}
+
+/** Fixed temperature for manual mode; the dialog is the confirmation for the cloud write. */
+@Composable
+private fun ManualDialog(room: Room, onConfirm: (Double) -> Unit, onDismiss: () -> Unit) {
+    var t by rememberSaveable { mutableStateOf(ManualMode.initial(room)) }
+    val step: (Double) -> Unit = { d -> t = ManualMode.normalize(t + d, room.minTemperature, room.maxTemperature) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.manual_dialog_title, room.label.trim())) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(stringResource(R.string.manual_dialog_text), style = MaterialTheme.typography.bodyMedium)
+                Stepper(
+                    label = stringResource(R.string.manual_temperature),
+                    value = stringResource(R.string.temp_c, t),
+                    onMinus = { step(-ManualMode.STEP) },
+                    onPlus = { step(ManualMode.STEP) },
+                )
+            }
+        },
+        confirmButton = { TextButton(onClick = { onConfirm(t) }) { Text(stringResource(R.string.manual_confirm, t)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+    )
 }
 
 @Composable

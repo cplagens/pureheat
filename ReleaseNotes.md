@@ -7,6 +7,16 @@ Newest version on top. The version is the git tag of the release (`vX.Y.Z`, see 
 
 ## Unreleased
 
+- Info: self check – radio signal, devices, heating circuits, recording gaps, settings and room
+  model at a glance, with what to do and a shareable report. Read only.
+- Manual mode: set a room to a fixed temperature that stays (the heating profile pauses); back to
+  the profile with one tap. Both with a confirmation.
+- Info: fault handbook – every fault the app recognises, with causes and what to do.
+- Overview: "valve open in n rooms" no longer counts towel radiators as rooms.
+- Room model: a lowered setpoint (e.g. at night with the window open) counts as "heating off",
+  not as a temperature to reach. The card shows how warm the room still is at the end of the setback
+  (measured) and the heat-up from there.
+
 ## 1.2.0 – faults and comfort times (November 2026)
 
 - Faults are shown right away: a banner at the top of the overview and a line in the room card

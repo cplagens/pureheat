@@ -7,10 +7,13 @@ package de.cplagens.pureheat.ui
 
 import android.content.Context
 import de.cplagens.pureheat.R
+import de.cplagens.pureheat.data.model.ActiveModel
 import de.cplagens.pureheat.data.model.GreyBoxModel
 import de.cplagens.pureheat.data.model.Prediction
 import de.cplagens.pureheat.data.model.RoomInsight
 import de.cplagens.pureheat.data.model.RoomModel
+import de.cplagens.pureheat.data.model.SetPointLevels
+import de.cplagens.pureheat.data.model.SetbackPeriod
 import kotlin.math.roundToInt
 
 /** Texts for model predictions, shared by the dashboard and the detail view. */
@@ -28,12 +31,29 @@ internal object ModelTexts {
         }
         val levels = insight.levels ?: return ctx.getString(R.string.model_no_setback)
         val outside = insight.outside ?: return null
+        return setbackLine(ctx, levels, outside, insight.outsideIsForecast, insight.setback, insight.heatUp)
+    }
+
+    /**
+     * The setback only switches the heating off (user 2026-12-09): say how warm the room still is
+     * at the end of the setback period and how long it then takes back to comfort.
+     */
+    private fun setbackLine(
+        ctx: Context,
+        levels: SetPointLevels,
+        outside: Double,
+        forecast: Boolean,
+        period: SetbackPeriod?,
+        heatUp: Prediction,
+    ): String {
+        period ?: return ctx.getString(R.string.model_setback_period_unknown, levels.setback)
         return ctx.getString(
-            if (insight.outsideIsForecast) R.string.model_summary_forecast else R.string.model_summary,
+            if (forecast) R.string.model_summary_night_forecast else R.string.model_summary_night,
             levels.setback,
+            duration(ctx, period.hours),
+            period.endTemperature,
             levels.comfort,
-            phrase(ctx, insight.heatUp, levels.comfort, outside),
-            phrase(ctx, insight.coolDown, levels.setback, outside),
+            phrase(ctx, heatUp, levels.comfort, outside),
             outside,
         )
     }
@@ -49,13 +69,10 @@ internal object ModelTexts {
     fun greyBoxSummary(ctx: Context, model: GreyBoxModel, insight: RoomInsight): String? {
         val levels = insight.levels ?: return null
         val outside = insight.outside ?: return null
-        return ctx.getString(
-            if (insight.outsideIsForecast) R.string.model_summary_forecast else R.string.model_summary,
-            levels.setback,
-            levels.comfort,
-            phrase(ctx, model.heatUp(levels.setback, levels.comfort, outside), levels.comfort, outside),
-            phrase(ctx, model.coolDown(levels.comfort, levels.setback, outside), levels.setback, outside),
-            outside,
+        val active = ActiveModel.Grey(model)
+        return setbackLine(
+            ctx, levels, outside, insight.outsideIsForecast,
+            active.setback(levels, outside), active.morningHeatUp(levels, outside),
         )
     }
 

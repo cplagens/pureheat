@@ -8,7 +8,9 @@ package de.cplagens.pureheat.data.model
 import de.cplagens.pureheat.data.history.PhaseKind
 import de.cplagens.pureheat.data.history.RoomSample
 import de.cplagens.pureheat.data.history.ThermalPhase
+import kotlin.math.exp
 import kotlin.math.ln
+import kotlin.math.max
 
 /**
  * First-order thermal model of one room (T = room, Tₐ = outside, times in hours):
@@ -59,6 +61,10 @@ data class RoomModel(
         if (to <= outside) return Prediction.Unreachable
         return Prediction.Hours(ln((from - outside) / (to - outside)) / k)
     }
+
+    /** Temperature after [hours] with the valve closed, starting at [from]; null without k. */
+    fun cooledAfter(from: Double, hours: Double, outside: Double): Double? =
+        k?.let { outside + (from - outside) * exp(-it * hours) }
 
     companion object {
         const val MIN_PHASES = 3
@@ -135,15 +141,95 @@ object RoomModelFitter {
  * Setback and comfort temperature of a room, derived from the recorded setpoints (so no
  * extra API calls for the profile): 10th and 90th percentile, which ignores short manual
  * changes. Null if there is no clear setback (difference < 1 K).
+ *
+ * The setback is not a temperature the room should reach: it switches the heating off (e.g. at
+ * night with the bedroom window open) and is the floor below which it heats again so the night
+ * doesn't get too cold – which is rarely reached (user 2026-12-09). [setbackHours] is the typical
+ * length of one setback period, [setbackEndTemperature] the measured room temperature at its end
+ * (the bedroom aired at night cools faster than the model, which leaves open windows out).
  */
-data class SetPointLevels(val setback: Double, val comfort: Double) {
+data class SetPointLevels(
+    val setback: Double,
+    val comfort: Double,
+    val setbackHours: Double? = null,
+    /** Median measured temperature when the setback ends; null with fewer than [MIN_MEASURED_PERIODS]. */
+    val setbackEndTemperature: Double? = null,
+) {
+    /** One complete setback period in the recorded data. */
+    data class Period(val hours: Double, val endTemperature: Double?)
+
     companion object {
+        /** Shorter dips (manual changes, short gaps in a profile) are not a setback period. */
+        const val MIN_SETBACK_HOURS = 1.0
+        /** Measured end temperature only from this many complete periods (about three nights). */
+        const val MIN_MEASURED_PERIODS = 3
+        private const val HOUR_MS = 3_600_000.0
+
+        /** [samples] of one room, sorted by time. */
         fun from(samples: List<RoomSample>): SetPointLevels? {
             val sp = samples.mapNotNull { it.setPointTemperature }.sorted()
             if (sp.size < 8) return null
             val low = sp[(sp.size * 0.1).toInt()]
             val high = sp[((sp.size * 0.9).toInt()).coerceAtMost(sp.lastIndex)]
-            return if (high - low >= 1.0) SetPointLevels(low, high) else null
+            if (high - low < 1.0) return null
+            val periods = setbackPeriods(samples, low)
+            val ends = periods.mapNotNull { it.endTemperature }
+            return SetPointLevels(
+                setback = low,
+                comfort = high,
+                setbackHours = median(periods.map { it.hours }),
+                setbackEndTemperature = if (ends.size >= MIN_MEASURED_PERIODS) median(ends) else null,
+            )
+        }
+
+        /**
+         * The complete setback periods (setpoint within 0.5 K of [setback], at least [MIN_SETBACK_HOURS]);
+         * periods cut off by the start or end of [samples] don't count. The end temperature is the
+         * room temperature when the setpoint rises again.
+         */
+        fun setbackPeriods(samples: List<RoomSample>, setback: Double): List<Period> {
+            val periods = mutableListOf<Period>()
+            var runStart: Long? = null
+            var wasLow: Boolean? = null
+            for (sample in samples) {
+                val low = (sample.setPointTemperature ?: continue) <= setback + 0.5
+                if (low && wasLow == false) runStart = sample.timestamp
+                if (!low && runStart != null) {
+                    val hours = (sample.timestamp - runStart) / HOUR_MS
+                    if (hours >= MIN_SETBACK_HOURS) periods += Period(hours, sample.actualTemperature)
+                    runStart = null
+                }
+                wasLow = low
+            }
+            return periods
+        }
+
+        private fun median(xs: List<Double>): Double? {
+            if (xs.isEmpty()) return null
+            val s = xs.sorted()
+            return if (s.size % 2 == 1) s[s.size / 2] else (s[s.size / 2 - 1] + s[s.size / 2]) / 2
+        }
+    }
+}
+
+/**
+ * One setback period as it really goes: the heating is off for [hours] and the room cools from
+ * comfort to [endTemperature] – the setback temperature only if the room actually gets that cold
+ * (then the thermostat holds it). [measured]: the end temperature comes from the recorded
+ * periods, not from the model.
+ */
+data class SetbackPeriod(val hours: Double, val endTemperature: Double, val measured: Boolean = false) {
+    companion object {
+        /**
+         * The measured end temperature if there is one (it includes the aired nights the model leaves
+         * out), else the model's: [cooledAfter] (from, hours) → temperature with the valve closed;
+         * null if the model can't say.
+         */
+        fun of(levels: SetPointLevels, cooledAfter: (Double, Double) -> Double?): SetbackPeriod? {
+            val hours = levels.setbackHours ?: return null
+            levels.setbackEndTemperature?.let { return SetbackPeriod(hours, it, measured = true) }
+            val end = cooledAfter(levels.comfort, hours) ?: return null
+            return SetbackPeriod(hours, max(levels.setback, end).coerceAtMost(levels.comfort))
         }
     }
 }

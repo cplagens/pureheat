@@ -43,6 +43,21 @@ class ModelCurveTest {
     }
 
     @Test
+    fun lowSetbackIsNotTheStartTemperature() {
+        // Setback 15 °C only switches the heating off: the day starts where the night really ends.
+        val curve = ModelCurve.greyBox(greyBox(), SetPointLevels(setback = 15.0, comfort = 22.0), outside = 5.0, start = 0)
+        assertTrue(curve.first().temperature > 17.0)
+        assertEquals(curve.first().temperature, curve.last().temperature, 0.3)
+    }
+
+    @Test
+    fun greyBoxCoolsWithItsOtherHeatSources() {
+        val m = greyBox(k = 0.05, g = 0.25)
+        // Equilibrium 5 + 0.25 / 0.05 = 10 °C.
+        assertEquals(10.0 + 10.0 * kotlin.math.exp(-0.5), m.cooledAfter(20.0, 10.0, 5.0), 1e-9)
+    }
+
+    @Test
     fun otherHeatSourcesKeepTheRoomWarmer() {
         val without = ModelCurve.greyBox(greyBox(g = 0.0), levels, 5.0, 0)
         val with = ModelCurve.greyBox(greyBox(g = 0.2), levels, 5.0, 0)

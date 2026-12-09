@@ -153,11 +153,17 @@ private fun KeyFigures(active: ActiveModel, insight: RoomInsight) {
     val levels = insight.levels
     val outside = insight.outside
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (levels != null && outside != null) {
-            Tile(tileValue(ctx, active.heatUp(levels.setback, levels.comfort, outside)),
-                stringResource(R.string.model_tile_heat_up, levels.setback, levels.comfort), Modifier.weight(1f))
-            Tile(tileValue(ctx, active.coolDown(levels.comfort, levels.setback, outside)),
-                stringResource(R.string.model_tile_cool_down, levels.setback), Modifier.weight(1f))
+        // The setback only switches the heating off: heat up from where the room really is at its end.
+        val period = if (levels != null && outside != null) active.setback(levels, outside) else null
+        if (levels != null && outside != null && period != null) {
+            Tile(tileValue(ctx, active.heatUp(period.endTemperature, levels.comfort, outside)),
+                stringResource(R.string.model_tile_heat_up, period.endTemperature, levels.comfort), Modifier.weight(1f))
+            Tile(stringResource(R.string.temp_c, period.endTemperature),
+                stringResource(
+                    if (period.measured) R.string.model_tile_setback_end_measured else R.string.model_tile_setback_end,
+                    ModelTexts.duration(ctx, period.hours),
+                ),
+                Modifier.weight(1f))
         }
         // The grey box works in whole hours: a lag of 0 means within the first hour.
         val reaction = if (active.isGreyBox && active.params.deadTimeHours < 1) stringResource(R.string.model_tile_within_hour)

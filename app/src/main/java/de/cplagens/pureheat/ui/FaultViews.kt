@@ -23,6 +23,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -148,6 +152,45 @@ internal fun FaultRow(label: String, fault: Fault, onOpen: (Fault) -> Unit) {
             modifier = Modifier.weight(1f),
         )
         Text(stringResource(R.string.fault_details), color = severity.color(), style = MaterialTheme.typography.labelMedium)
+    }
+}
+
+/**
+ * Handbook on the Info screen: every fault the app recognises, most severe first; tap one for its
+ * meaning, likely causes and the steps to fix it (same texts as [FaultDialog]).
+ */
+@Composable
+internal fun FaultHandbookSection() {
+    var expanded by rememberSaveable { mutableStateOf<String?>(null) }
+    Text(stringResource(R.string.fault_handbook_title), style = MaterialTheme.typography.titleMedium)
+    Text(stringResource(R.string.fault_handbook_intro), style = MaterialTheme.typography.bodyMedium)
+    FaultKind.entries.sortedByDescending { it.severity }.forEach { kind ->
+        val text = kind.text()
+        val open = expanded == kind.name
+        Column(Modifier.fillMaxWidth()) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.fillMaxWidth().clickable { expanded = if (open) null else kind.name }.padding(vertical = 6.dp),
+            ) {
+                Text(
+                    stringResource(text.title),
+                    color = kind.severity.color(),
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.weight(1f),
+                )
+                Text(if (open) "▴" else "▾", style = MaterialTheme.typography.labelLarge)
+            }
+            if (open) {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(bottom = 8.dp)) {
+                    Text(stringResource(text.meaning), style = MaterialTheme.typography.bodyMedium)
+                    Text(stringResource(R.string.fault_causes_heading), style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(text.causes), style = MaterialTheme.typography.bodyMedium)
+                    Text(stringResource(R.string.fault_steps_heading), style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(text.steps), style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+        }
     }
 }
 
