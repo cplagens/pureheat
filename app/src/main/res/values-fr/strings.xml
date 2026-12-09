@@ -645,4 +645,17 @@
     <string name="advice_model_poor">Souvent fenêtres ouvertes, soleil ou changements manuels. Décrire la pièce (fenêtres, revêtement) aide ; le modèle s’améliore avec l’ajustement hebdomadaire.</string>
     <string name="greybox_solar">Soleil : %s</string>
     <string name="greybox_solar_value">+%.2f °C/h en plein soleil</string>
+    <string name="setup_source_cloud">Homematic IP Cloud</string>
+    <string name="setup_source_ha">Home Assistant</string>
+    <string name="setup_ha_hint">Home Assistant avec l’intégration Homematic(IP) Local, accessible en https (p. ex. https://homeassistant.local:8123). Crée un jeton d’accès longue durée dans ton profil Home Assistant, rubrique Sécurité.</string>
+    <string name="setup_ha_url">Adresse de Home Assistant</string>
+    <string name="setup_ha_token">Jeton d’accès</string>
+    <string name="setup_ha_url_invalid">Saisis une adresse https – le http simple n’est pas pris en charge.</string>
+    <string name="setup_ha_no_thermostats">Aucun thermostat Homematic trouvé dans Home Assistant.</string>
+    <string name="setup_ha_cert_title">Certificat inconnu</string>
+    <string name="setup_ha_cert_text">Android ne fait pas confiance au certificat de ce serveur (p. ex. auto-signé). Ne lui fais confiance que si cette empreinte correspond à celle de ton Home Assistant :</string>
+    <string name="setup_ha_cert_trust">Faire confiance</string>
+    <string name="setup_ha_rooms_title">Pièces trouvées</string>
+    <string name="setup_ha_rooms_hint">Une pièce par thermostat. Les circuits du chauffage au sol ne sont pas visibles dans Home Assistant – tu pourras les attribuer aux pièces plus tard.</string>
+    <string name="setup_ha_confirm">Utiliser ces pièces</string>
 </resources>

@@ -645,4 +645,17 @@
     <string name="advice_model_poor">Suelen ser ventanas abiertas, sol o cambios manuales. Describir la habitación (ventanas, suelo) ayuda; el modelo mejora con el ajuste semanal.</string>
     <string name="greybox_solar">Sol: %s</string>
     <string name="greybox_solar_value">+%.2f °C/h a pleno sol</string>
+    <string name="setup_source_cloud">Homematic IP Cloud</string>
+    <string name="setup_source_ha">Home Assistant</string>
+    <string name="setup_ha_hint">Home Assistant con la integración Homematic(IP) Local, accesible por https (p. ej. https://homeassistant.local:8123). Crea un token de acceso de larga duración en tu perfil de Home Assistant, en Seguridad.</string>
+    <string name="setup_ha_url">Dirección de Home Assistant</string>
+    <string name="setup_ha_token">Token de acceso</string>
+    <string name="setup_ha_url_invalid">Introduce una dirección https – http sin cifrar no es compatible.</string>
+    <string name="setup_ha_no_thermostats">No se encontraron termostatos Homematic en Home Assistant.</string>
+    <string name="setup_ha_cert_title">Certificado desconocido</string>
+    <string name="setup_ha_cert_text">Android no confía en el certificado de este servidor (p. ej. autofirmado). Confía en él solo si esta huella coincide con la de tu Home Assistant:</string>
+    <string name="setup_ha_cert_trust">Confiar</string>
+    <string name="setup_ha_rooms_title">Habitaciones encontradas</string>
+    <string name="setup_ha_rooms_hint">Una habitación por termostato. Los circuitos de la calefacción por suelo no son visibles en Home Assistant – podrás asignarlos a las habitaciones más tarde.</string>
+    <string name="setup_ha_confirm">Usar estas habitaciones</string>
 </resources>

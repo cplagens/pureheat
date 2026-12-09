@@ -639,4 +639,17 @@
     <string name="advice_model_poor">通常是开窗、日照或手动更改。描述房间（窗户、地面材料）会有帮助；模型会随每周拟合而改进。</string>
     <string name="greybox_solar">日照：%s</string>
     <string name="greybox_solar_value">满日照时 +%.2f °C/h</string>
+    <string name="setup_source_cloud">Homematic IP Cloud</string>
+    <string name="setup_source_ha">Home Assistant</string>
+    <string name="setup_ha_hint">使用 Homematic(IP) Local 集成、可通过 https 访问的 Home Assistant（例如 https://homeassistant.local:8123）。请在 Home Assistant 个人资料的“安全”中创建长期访问令牌。</string>
+    <string name="setup_ha_url">Home Assistant 地址</string>
+    <string name="setup_ha_token">访问令牌</string>
+    <string name="setup_ha_url_invalid">请输入 https 地址——不支持普通 http。</string>
+    <string name="setup_ha_no_thermostats">在 Home Assistant 中未找到 Homematic 温控器。</string>
+    <string name="setup_ha_cert_title">未知证书</string>
+    <string name="setup_ha_cert_text">Android 不信任此服务器的证书（例如自签名证书）。仅当此指纹与你的 Home Assistant 的指纹一致时才信任它：</string>
+    <string name="setup_ha_cert_trust">信任</string>
+    <string name="setup_ha_rooms_title">找到的房间</string>
+    <string name="setup_ha_rooms_hint">每个温控器对应一个房间。地暖回路在 Home Assistant 中不可见——你可以稍后将其分配给房间。</string>
+    <string name="setup_ha_confirm">使用这些房间</string>
 </resources>

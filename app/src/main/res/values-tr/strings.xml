@@ -642,4 +642,17 @@
     <string name="advice_model_poor">Genellikle açık pencereler, güneş veya manuel değişiklikler. Odayı tanımlamak (pencereler, zemin) yardımcı olur; model haftalık uyumla iyileşir.</string>
     <string name="greybox_solar">Güneş: %s</string>
     <string name="greybox_solar_value">tam güneşte +%.2f °C/h</string>
+    <string name="setup_source_cloud">Homematic IP Cloud</string>
+    <string name="setup_source_ha">Home Assistant</string>
+    <string name="setup_ha_hint">Homematic(IP) Local entegrasyonlu, https ile erişilebilen Home Assistant (örn. https://homeassistant.local:8123). Home Assistant profilinde Güvenlik bölümünden uzun ömürlü bir erişim belirteci oluştur.</string>
+    <string name="setup_ha_url">Home Assistant adresi</string>
+    <string name="setup_ha_token">Erişim belirteci</string>
+    <string name="setup_ha_url_invalid">Lütfen bir https adresi gir – düz http desteklenmiyor.</string>
+    <string name="setup_ha_no_thermostats">Home Assistant’ta Homematic termostatı bulunamadı.</string>
+    <string name="setup_ha_cert_title">Bilinmeyen sertifika</string>
+    <string name="setup_ha_cert_text">Android bu sunucunun sertifikasına güvenmiyor (örn. kendinden imzalı). Yalnızca bu parmak izi Home Assistant’ınınkiyle eşleşiyorsa güven:</string>
+    <string name="setup_ha_cert_trust">Güven</string>
+    <string name="setup_ha_rooms_title">Bulunan odalar</string>
+    <string name="setup_ha_rooms_hint">Termostat başına bir oda. Yerden ısıtma devreleri Home Assistant’ta görünmez – bunları daha sonra odalara atayabilirsin.</string>
+    <string name="setup_ha_confirm">Bu odaları kullan</string>
 </resources>

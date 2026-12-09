@@ -648,4 +648,17 @@
     <string name="advice_model_poor">Обычно открытые окна, солнце или ручные изменения. Описание комнаты (окна, покрытие пола) помогает; модель улучшается с еженедельной подгонкой.</string>
     <string name="greybox_solar">Солнце: %s</string>
     <string name="greybox_solar_value">+%.2f °C/h при полном солнце</string>
+    <string name="setup_source_cloud">Homematic IP Cloud</string>
+    <string name="setup_source_ha">Home Assistant</string>
+    <string name="setup_ha_hint">Home Assistant с интеграцией Homematic(IP) Local, доступный по https (напр. https://homeassistant.local:8123). Создайте долгосрочный токен доступа в профиле Home Assistant в разделе «Безопасность».</string>
+    <string name="setup_ha_url">Адрес Home Assistant</string>
+    <string name="setup_ha_token">Токен доступа</string>
+    <string name="setup_ha_url_invalid">Введите адрес https – обычный http не поддерживается.</string>
+    <string name="setup_ha_no_thermostats">В Home Assistant не найдено термостатов Homematic.</string>
+    <string name="setup_ha_cert_title">Неизвестный сертификат</string>
+    <string name="setup_ha_cert_text">Android не доверяет сертификату этого сервера (напр. самоподписанному). Доверяйте ему, только если этот отпечаток совпадает с отпечатком вашего Home Assistant:</string>
+    <string name="setup_ha_cert_trust">Доверять</string>
+    <string name="setup_ha_rooms_title">Найденные комнаты</string>
+    <string name="setup_ha_rooms_hint">Одна комната на термостат. Контуры тёплого пола в Home Assistant не видны – их можно назначить комнатам позже.</string>
+    <string name="setup_ha_confirm">Использовать эти комнаты</string>
 </resources>

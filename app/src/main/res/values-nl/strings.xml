@@ -642,4 +642,17 @@
     <string name="advice_model_poor">Meestal open ramen, zon of handmatige wijzigingen. Een kamerbeschrijving (ramen, vloer) helpt; het model wordt beter met de wekelijkse fit.</string>
     <string name="greybox_solar">Zon: %s</string>
     <string name="greybox_solar_value">+%.2f °C/h bij volle zon</string>
+    <string name="setup_source_cloud">Homematic IP Cloud</string>
+    <string name="setup_source_ha">Home Assistant</string>
+    <string name="setup_ha_hint">Home Assistant met de integratie Homematic(IP) Local, bereikbaar via https (bijv. https://homeassistant.local:8123). Maak in je Home Assistant-profiel onder Beveiliging een langlevend toegangstoken aan.</string>
+    <string name="setup_ha_url">Home Assistant-adres</string>
+    <string name="setup_ha_token">Toegangstoken</string>
+    <string name="setup_ha_url_invalid">Voer een https-adres in – gewoon http wordt niet ondersteund.</string>
+    <string name="setup_ha_no_thermostats">Geen Homematic-thermostaten gevonden in Home Assistant.</string>
+    <string name="setup_ha_cert_title">Onbekend certificaat</string>
+    <string name="setup_ha_cert_text">Android vertrouwt het certificaat van deze server niet (bijv. zelfondertekend). Vertrouw het alleen als deze vingerafdruk overeenkomt met die van je Home Assistant:</string>
+    <string name="setup_ha_cert_trust">Vertrouwen</string>
+    <string name="setup_ha_rooms_title">Gevonden ruimtes</string>
+    <string name="setup_ha_rooms_hint">Eén ruimte per thermostaat. Vloerverwarmingsgroepen zijn niet zichtbaar in Home Assistant – je kunt ze later aan de ruimtes toewijzen.</string>
+    <string name="setup_ha_confirm">Deze ruimtes gebruiken</string>
 </resources>

@@ -639,4 +639,17 @@
     <string name="advice_model_poor">多くは窓の開放、日差し、手動変更が原因です。部屋の説明（窓、床材）が役立ち、モデルは毎週の再学習で改善します。</string>
     <string name="greybox_solar">日射: %s</string>
     <string name="greybox_solar_value">快晴時 +%.2f °C/h</string>
+    <string name="setup_source_cloud">Homematic IP Cloud</string>
+    <string name="setup_source_ha">Home Assistant</string>
+    <string name="setup_ha_hint">Homematic(IP) Local 統合を使い、https で接続できる Home Assistant（例: https://homeassistant.local:8123）。Home Assistant のプロフィールの「セキュリティ」で長期アクセストークンを作成してください。</string>
+    <string name="setup_ha_url">Home Assistant のアドレス</string>
+    <string name="setup_ha_token">アクセストークン</string>
+    <string name="setup_ha_url_invalid">https のアドレスを入力してください。http には対応していません。</string>
+    <string name="setup_ha_no_thermostats">Home Assistant に Homematic のサーモスタットが見つかりません。</string>
+    <string name="setup_ha_cert_title">不明な証明書</string>
+    <string name="setup_ha_cert_text">Android はこのサーバーの証明書を信頼していません（自己署名など）。このフィンガープリントがお使いの Home Assistant のものと一致する場合のみ信頼してください:</string>
+    <string name="setup_ha_cert_trust">信頼する</string>
+    <string name="setup_ha_rooms_title">見つかった部屋</string>
+    <string name="setup_ha_rooms_hint">サーモスタットごとに 1 部屋です。床暖房の回路は Home Assistant では見えないため、後で部屋に割り当てられます。</string>
+    <string name="setup_ha_confirm">これらの部屋を使う</string>
 </resources>

@@ -658,4 +658,17 @@
     <string name="advice_model_poor">Meist offene Fenster, Sonne oder manuelle Änderungen. Eine Raumbeschreibung (Fenster, Bodenbelag) hilft; das Modell wird mit dem wöchentlichen Fit besser.</string>
     <string name="greybox_solar">Sonne: %s</string>
     <string name="greybox_solar_value">+%.2f °C/h bei voller Sonne</string>
+    <string name="setup_source_cloud">Homematic IP Cloud</string>
+    <string name="setup_source_ha">Home Assistant</string>
+    <string name="setup_ha_hint">Home Assistant mit der Integration Homematic(IP) Local, erreichbar per https (z. B. https://homeassistant.local:8123). Erstelle in deinem Home-Assistant-Profil unter Sicherheit einen langlebigen Zugriffstoken.</string>
+    <string name="setup_ha_url">Home-Assistant-Adresse</string>
+    <string name="setup_ha_token">Zugriffstoken</string>
+    <string name="setup_ha_url_invalid">Bitte gib eine https-Adresse ein – reines http wird nicht unterstützt.</string>
+    <string name="setup_ha_no_thermostats">Keine Homematic-Thermostate in Home Assistant gefunden.</string>
+    <string name="setup_ha_cert_title">Unbekanntes Zertifikat</string>
+    <string name="setup_ha_cert_text">Android vertraut dem Zertifikat dieses Servers nicht (z. B. selbst signiert). Vertraue ihm nur, wenn dieser Fingerabdruck mit dem deines Home Assistant übereinstimmt:</string>
+    <string name="setup_ha_cert_trust">Vertrauen</string>
+    <string name="setup_ha_rooms_title">Gefundene Räume</string>
+    <string name="setup_ha_rooms_hint">Ein Raum pro Thermostat. Heizkreise der Fußbodenheizung sind in Home Assistant nicht sichtbar – du kannst sie den Räumen später zuordnen.</string>
+    <string name="setup_ha_confirm">Diese Räume übernehmen</string>
 </resources>

@@ -648,4 +648,17 @@
     <string name="advice_model_poor">Zwykle otwarte okna, słońce lub ręczne zmiany. Opis pomieszczenia (okna, podłoga) pomaga; model poprawia się z cotygodniowym dopasowaniem.</string>
     <string name="greybox_solar">Słońce: %s</string>
     <string name="greybox_solar_value">+%.2f °C/h przy pełnym słońcu</string>
+    <string name="setup_source_cloud">Homematic IP Cloud</string>
+    <string name="setup_source_ha">Home Assistant</string>
+    <string name="setup_ha_hint">Home Assistant z integracją Homematic(IP) Local, dostępny przez https (np. https://homeassistant.local:8123). Utwórz długoterminowy token dostępu w swoim profilu Home Assistant w sekcji Bezpieczeństwo.</string>
+    <string name="setup_ha_url">Adres Home Assistant</string>
+    <string name="setup_ha_token">Token dostępu</string>
+    <string name="setup_ha_url_invalid">Podaj adres https – zwykły http nie jest obsługiwany.</string>
+    <string name="setup_ha_no_thermostats">Nie znaleziono termostatów Homematic w Home Assistant.</string>
+    <string name="setup_ha_cert_title">Nieznany certyfikat</string>
+    <string name="setup_ha_cert_text">Android nie ufa certyfikatowi tego serwera (np. samopodpisanemu). Zaufaj mu tylko, jeśli ten odcisk zgadza się z odciskiem twojego Home Assistant:</string>
+    <string name="setup_ha_cert_trust">Zaufaj</string>
+    <string name="setup_ha_rooms_title">Znalezione pomieszczenia</string>
+    <string name="setup_ha_rooms_hint">Jedno pomieszczenie na termostat. Obiegi ogrzewania podłogowego nie są widoczne w Home Assistant – możesz przypisać je do pomieszczeń później.</string>
+    <string name="setup_ha_confirm">Użyj tych pomieszczeń</string>
 </resources>

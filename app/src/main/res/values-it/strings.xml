@@ -645,4 +645,17 @@
     <string name="advice_model_poor">Di solito finestre aperte, sole o modifiche manuali. Descrivere la stanza (finestre, pavimento) aiuta; il modello migliora con l’adattamento settimanale.</string>
     <string name="greybox_solar">Sole: %s</string>
     <string name="greybox_solar_value">+%.2f °C/h in pieno sole</string>
+    <string name="setup_source_cloud">Homematic IP Cloud</string>
+    <string name="setup_source_ha">Home Assistant</string>
+    <string name="setup_ha_hint">Home Assistant con l’integrazione Homematic(IP) Local, raggiungibile via https (ad es. https://homeassistant.local:8123). Crea un token di accesso a lunga durata nel tuo profilo Home Assistant, alla voce Sicurezza.</string>
+    <string name="setup_ha_url">Indirizzo di Home Assistant</string>
+    <string name="setup_ha_token">Token di accesso</string>
+    <string name="setup_ha_url_invalid">Inserisci un indirizzo https – http semplice non è supportato.</string>
+    <string name="setup_ha_no_thermostats">Nessun termostato Homematic trovato in Home Assistant.</string>
+    <string name="setup_ha_cert_title">Certificato sconosciuto</string>
+    <string name="setup_ha_cert_text">Android non considera attendibile il certificato di questo server (ad es. autofirmato). Fidati solo se questa impronta corrisponde a quella del tuo Home Assistant:</string>
+    <string name="setup_ha_cert_trust">Considera attendibile</string>
+    <string name="setup_ha_rooms_title">Stanze trovate</string>
+    <string name="setup_ha_rooms_hint">Una stanza per termostato. I circuiti del riscaldamento a pavimento non sono visibili in Home Assistant – potrai assegnarli alle stanze in seguito.</string>
+    <string name="setup_ha_confirm">Usa queste stanze</string>
 </resources>

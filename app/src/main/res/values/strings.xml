@@ -670,4 +670,17 @@
     <string name="advice_model_poor">Usually open windows, sun or manual changes. Describing the room (windows, floor covering) helps; the model improves with the weekly fit.</string>
     <string name="greybox_solar">Sun: %s</string>
     <string name="greybox_solar_value">+%.2f °C/h at full sun</string>
+    <string name="setup_source_cloud">Homematic IP Cloud</string>
+    <string name="setup_source_ha">Home Assistant</string>
+    <string name="setup_ha_hint">Home Assistant with the Homematic(IP) Local integration, reachable via https (e.g. https://homeassistant.local:8123). Create a long-lived access token in your Home Assistant profile under Security.</string>
+    <string name="setup_ha_url">Home Assistant address</string>
+    <string name="setup_ha_token">Access token</string>
+    <string name="setup_ha_url_invalid">Please enter an https address – plain http is not supported.</string>
+    <string name="setup_ha_no_thermostats">No Homematic thermostats found in Home Assistant.</string>
+    <string name="setup_ha_cert_title">Unknown certificate</string>
+    <string name="setup_ha_cert_text">Android does not trust this server’s certificate (e.g. self-signed). Only trust it if this fingerprint matches the one of your Home Assistant:</string>
+    <string name="setup_ha_cert_trust">Trust</string>
+    <string name="setup_ha_rooms_title">Rooms found</string>
+    <string name="setup_ha_rooms_hint">One room per thermostat. Floor heating circuits are not visible in Home Assistant – you can assign them to the rooms later.</string>
+    <string name="setup_ha_confirm">Use these rooms</string>
 </resources>

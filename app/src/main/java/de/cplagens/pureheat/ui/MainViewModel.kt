@@ -9,6 +9,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import de.cplagens.pureheat.PureHeatApp
+import de.cplagens.pureheat.R
 import de.cplagens.pureheat.data.Credentials
 import de.cplagens.pureheat.data.HistoryWorker
 import de.cplagens.pureheat.data.demo.DemoHome
@@ -20,9 +21,16 @@ import de.cplagens.pureheat.data.history.StalledHeating
 import de.cplagens.pureheat.data.history.WindowDetector
 import de.cplagens.pureheat.data.history.WindowEvent
 import de.cplagens.pureheat.data.model.RoomInsight
+import de.cplagens.pureheat.ha.CertFingerprint
+import de.cplagens.pureheat.ha.HaClient
+import de.cplagens.pureheat.ha.HaCredentials
+import de.cplagens.pureheat.ha.HaHttp
+import de.cplagens.pureheat.ha.HaMapping
+import de.cplagens.pureheat.ha.HaStateMapper
 import de.cplagens.pureheat.hmip.HeatingState
 import de.cplagens.pureheat.hmip.HmipClient
 import de.cplagens.pureheat.hmip.toUiText
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -40,7 +48,15 @@ data class RoomHistory(
 )
 
 sealed interface UiState {
-    data class Setup(val waitingForButton: Boolean = false, val busy: Boolean = false, val error: UiText? = null) : UiState
+    data class Setup(
+        val waitingForButton: Boolean = false,
+        val busy: Boolean = false,
+        val error: UiText? = null,
+        /** Home Assistant presented an untrusted certificate with this SHA-256 fingerprint → ask the user. */
+        val haFingerprint: String? = null,
+        /** Home Assistant connected; the user confirms these rooms before the login is stored. */
+        val haProposal: HaMapping? = null,
+    ) : UiState
     data class Dashboard(
         val state: HeatingState? = null,
         val loading: Boolean = false,
@@ -126,6 +142,71 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 _ui.value = UiState.Setup(error = e.toUiText())
             }
         }
+    }
+
+    /** Home Assistant login that is connected but not yet confirmed (fingerprint or rooms pending). */
+    private var haPending: HaCredentials? = null
+
+    /**
+     * Step 1 of the Home Assistant setup: reads `/api/states` once. An untrusted certificate asks the
+     * user for its fingerprint ([trustHaCertificate]); on success the rooms are proposed
+     * ([confirmHomeAssistant]). Nothing is stored before that confirmation.
+     */
+    fun connectHomeAssistant(urlInput: String, tokenInput: String) {
+        val url = HaClient.normalizeUrl(urlInput)
+        if (url == null) {
+            _ui.value = UiState.Setup(error = UiText.Res(R.string.setup_ha_url_invalid))
+            return
+        }
+        tryHomeAssistant(HaCredentials(url, tokenInput.trim()))
+    }
+
+    /** The user confirmed the shown fingerprint: pin it and connect again. */
+    fun trustHaCertificate() {
+        val creds = haPending ?: return
+        val fingerprint = (_ui.value as? UiState.Setup)?.haFingerprint ?: return
+        tryHomeAssistant(creds.copy(pin = fingerprint))
+    }
+
+    /** Leaves the fingerprint question or the room list; nothing is stored. */
+    fun cancelHomeAssistant() {
+        haPending = null
+        _ui.value = UiState.Setup()
+    }
+
+    private fun tryHomeAssistant(creds: HaCredentials) {
+        haPending = creds
+        _ui.value = UiState.Setup(busy = true)
+        viewModelScope.launch {
+            try {
+                val states = HaClient(creds.baseUrl, creds.token, HaHttp.client(creds.pin)).states()
+                val proposal = HaStateMapper.propose(states)
+                _ui.value = if (proposal.rooms.isEmpty()) {
+                    haPending = null
+                    UiState.Setup(error = UiText.Res(R.string.setup_ha_no_thermostats))
+                } else {
+                    UiState.Setup(haProposal = proposal)
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                val fingerprint = CertFingerprint.untrusted(e)
+                // A pinned certificate that no longer matches is asked again, never silently replaced.
+                _ui.value = if (fingerprint != null) UiState.Setup(haFingerprint = fingerprint)
+                else UiState.Setup(error = e.toUiText()).also { haPending = null }
+            }
+        }
+    }
+
+    /** Step 2: the user confirmed the proposed rooms → store the login and open the dashboard. */
+    fun confirmHomeAssistant() {
+        val creds = haPending ?: return
+        val mapping = (_ui.value as? UiState.Setup)?.haProposal ?: return
+        haPending = null
+        logins.saveHomeAssistant(creds, mapping)
+        HistoryWorker.schedule(getApplication())
+        _ui.value = UiState.Dashboard()
+        viewModelScope.launch { load() }
     }
 
     /** Sample flat without an access point (for reviewers, testers and a first look). */

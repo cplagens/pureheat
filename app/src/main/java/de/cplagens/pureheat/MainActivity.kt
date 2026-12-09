@@ -44,6 +44,7 @@ import de.cplagens.pureheat.ui.RoomPropertiesScreen
 import de.cplagens.pureheat.ui.RoomPropertiesViewModel
 import de.cplagens.pureheat.ui.SelfCheckScreen
 import de.cplagens.pureheat.ui.SelfCheckViewModel
+import de.cplagens.pureheat.ui.HaSetupActions
 import de.cplagens.pureheat.ui.SetupScreen
 import de.cplagens.pureheat.ui.UiState
 import kotlinx.coroutines.launch
@@ -80,7 +81,19 @@ class MainActivity : AppCompatActivity() {
                         return@Scaffold
                     }
                     when (val s = ui) {
-                        is UiState.Setup -> SetupScreen(s, viewModel::register, viewModel::startDemo, onOpenHelp = { showHelp = true }, modifier = screen)
+                        is UiState.Setup -> SetupScreen(
+                            s,
+                            viewModel::register,
+                            HaSetupActions(
+                                connect = viewModel::connectHomeAssistant,
+                                trustCertificate = viewModel::trustHaCertificate,
+                                confirm = viewModel::confirmHomeAssistant,
+                                cancel = viewModel::cancelHomeAssistant,
+                            ),
+                            viewModel::startDemo,
+                            onOpenHelp = { showHelp = true },
+                            modifier = screen,
+                        )
                         is UiState.Dashboard -> {
                             val rooms = s.state?.rooms.orEmpty()
                             val profileRoom = rooms.firstOrNull { it.id == profileRoomId }

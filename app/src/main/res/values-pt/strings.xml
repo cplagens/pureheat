@@ -645,4 +645,17 @@
     <string name="advice_model_poor">Normalmente janelas abertas, sol ou alterações manuais. Descrever a divisão (janelas, piso) ajuda; o modelo melhora com o ajuste semanal.</string>
     <string name="greybox_solar">Sol: %s</string>
     <string name="greybox_solar_value">+%.2f °C/h com sol pleno</string>
+    <string name="setup_source_cloud">Homematic IP Cloud</string>
+    <string name="setup_source_ha">Home Assistant</string>
+    <string name="setup_ha_hint">Home Assistant com a integração Homematic(IP) Local, acessível por https (p. ex. https://homeassistant.local:8123). Cria um token de acesso de longa duração no teu perfil do Home Assistant, em Segurança.</string>
+    <string name="setup_ha_url">Endereço do Home Assistant</string>
+    <string name="setup_ha_token">Token de acesso</string>
+    <string name="setup_ha_url_invalid">Introduz um endereço https – http simples não é suportado.</string>
+    <string name="setup_ha_no_thermostats">Nenhum termóstato Homematic encontrado no Home Assistant.</string>
+    <string name="setup_ha_cert_title">Certificado desconhecido</string>
+    <string name="setup_ha_cert_text">O Android não confia no certificado deste servidor (p. ex. autoassinado). Confia nele apenas se esta impressão digital corresponder à do teu Home Assistant:</string>
+    <string name="setup_ha_cert_trust">Confiar</string>
+    <string name="setup_ha_rooms_title">Divisões encontradas</string>
+    <string name="setup_ha_rooms_hint">Uma divisão por termóstato. Os circuitos do piso radiante não são visíveis no Home Assistant – podes atribuí-los às divisões mais tarde.</string>
+    <string name="setup_ha_confirm">Usar estas divisões</string>
 </resources>
