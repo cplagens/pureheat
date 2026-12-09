@@ -42,21 +42,20 @@ import de.cplagens.pureheat.data.diagnosis.SelfCheck
 import de.cplagens.pureheat.data.diagnosis.SelfCheckInput
 import de.cplagens.pureheat.hmip.ControlMode
 import de.cplagens.pureheat.hmip.Faults
-import de.cplagens.pureheat.hmip.HeatingCloud
+import de.cplagens.pureheat.data.source.HeatingSource
+import de.cplagens.pureheat.data.source.HmipCloudSource
+import de.cplagens.pureheat.data.source.RestServerCache
 import de.cplagens.pureheat.hmip.ManualMode
 import java.time.ZoneId
 import de.cplagens.pureheat.hmip.HeatingProfile
 import de.cplagens.pureheat.hmip.HeatingProfileCodec
 import de.cplagens.pureheat.hmip.HeatingState
-import de.cplagens.pureheat.hmip.HeatingStateParser
 import de.cplagens.pureheat.hmip.HmipClient
 import de.cplagens.pureheat.hmip.Room
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.jsonObject
 import java.io.File
 
@@ -77,33 +76,20 @@ class HeatingRepository(
     /** Offline sample flat; used instead of [client] when logged in with [DemoHome.SGTIN]. */
     private val demo by lazy { DemoCloud(context) }
 
-    private fun cloud(creds: Credentials): HeatingCloud = if (DemoHome.isDemo(creds.sgtin)) demo else client
+    private val server = RestServerCache(context)
 
-    /**
-     * REST server from the lookup, kept across processes: every app start and every background
-     * job used to do a lookup, and the lookup service answered 418 when asked too often.
-     */
-    private val serverPrefs = context.getSharedPreferences("hmip_server", Context.MODE_PRIVATE)
-
-    @Volatile private var restUrl: String? = serverPrefs.getString(KEY_REST_URL, null)
-        set(value) {
-            field = value
-            serverPrefs.edit().putString(KEY_REST_URL, value).apply()
-        }
+    /** Today always the Homematic IP cloud (the demo is a cloud variant). */
+    private fun source(creds: Credentials): HeatingSource = HmipCloudSource(
+        context, creds, cloud = if (DemoHome.isDemo(creds.sgtin)) demo else client, client = client, server = server,
+    )
 
     /** Throws on network/API errors; callers turn them into UI messages. */
-    suspend fun fetch(creds: Credentials): HeatingState = api(creds) { rest ->
-        val raw = cloud(creds).getCurrentState(creds.sgtin, creds.authToken, rest)
-        // Raw state for checking field names on real hardware: adb logcat -s PureHeat
-        if (BuildConfig.DEBUG) Log.d(TAG, raw.toString())
-        // Logcat truncates long lines; the full dump is readable with
-        // adb exec-out run-as de.cplagens.pureheat cat files/last_state.json
-        debugDump(DEBUG_DUMPS[0], raw)
-        val state = HeatingStateParser.parse(raw)
+    suspend fun fetch(creds: Credentials): HeatingState {
+        val state = source(creds).fetchState()
         val now = System.currentTimeMillis()
         record(state, now)
         refreshForecastIfDue(state, now, demo = DemoHome.isDemo(creds.sgtin))
-        state
+        return state
     }
 
     /**
@@ -322,7 +308,7 @@ class HeatingRepository(
     }
 
     suspend fun clear() {
-        restUrl = null
+        server.url = null
         dao.clearRooms()
         dao.clearCircuits()
         dao.clearWeather()
@@ -338,20 +324,14 @@ class HeatingRepository(
             backupDir().deleteRecursively()
             // Last export for the share sheet (history + room labels, see DataViewModel) and debug dumps.
             File(context.cacheDir, "exports").deleteRecursively()
-            DEBUG_DUMPS.forEach { File(context.filesDir, it).delete() }
+            HmipCloudSource.DEBUG_DUMPS.forEach { File(context.filesDir, it).delete() }
         }
     }
 
     // --- Heating profiles -------------------------------------------------------------------
 
-    suspend fun loadProfile(groupId: String, index: String, profileId: String): HeatingProfile {
-        val creds = requireCreds()
-        return api(creds) { rest ->
-            val raw = cloud(creds).getProfile(creds.sgtin, creds.authToken, rest, groupId, index, profileId)
-            debugDump(DEBUG_DUMPS[1], raw)
-            HeatingProfileCodec.parse(raw, groupId, index)
-        }
-    }
+    suspend fun loadProfile(groupId: String, index: String, profileId: String): HeatingProfile =
+        source(requireCreds()).loadProfile(groupId, index, profileId)
 
     /**
      * Saves [edited]: backs up the version currently in the cloud, writes the new one, then
@@ -361,11 +341,7 @@ class HeatingRepository(
         val creds = requireCreds()
         val current = loadProfile(edited.groupId, edited.index, profileId)
         writeBackup(current)
-        api(creds) { rest ->
-            cloud(creds).updateProfile(
-                creds.sgtin, creds.authToken, rest, edited.groupId, edited.index, HeatingProfileCodec.encode(edited),
-            )
-        }
+        source(creds).saveProfile(edited)
         val check = loadProfile(edited.groupId, edited.index, profileId)
         if (edited.days.any { (day, d) -> check.days[day] != d }) {
             throw HmipClient.HmipException(UiText.Res(R.string.err_profile_mismatch))
@@ -374,40 +350,30 @@ class HeatingRepository(
     }
 
     /**
-     * Renames a weekly profile. There is no documented rename endpoint; the name travels in the
-     * profile object of `updateProfile` (days unchanged). getProfile doesn't return the name, so the
-     * check reads it back from the current state. Throws if the cloud didn't store it.
+     * Renames a weekly profile. getProfile doesn't return the name, so the check reads it back
+     * from the current state. Throws if the cloud didn't store it.
      */
     suspend fun renameProfile(groupId: String, index: String, profileId: String, name: String) {
         val creds = requireCreds()
         val current = loadProfile(groupId, index, profileId)
         writeBackup(current)
-        api(creds) { rest ->
-            cloud(creds).updateProfile(
-                creds.sgtin, creds.authToken, rest, groupId, index, JsonObject(current.raw + ("name" to JsonPrimitive(name))),
-            )
-        }
+        source(creds).renameProfile(current, name)
         val stored = fetch(creds).rooms.firstOrNull { it.id == groupId }?.profiles?.firstOrNull { it.index == index }?.name
         if (stored != name) throw HmipClient.HmipException(UiText.Res(R.string.err_profile_name_not_stored))
     }
 
     suspend fun activateProfile(groupId: String, index: String) {
         val creds = requireCreds()
-        api(creds) { rest -> cloud(creds).setActiveProfile(creds.sgtin, creds.authToken, rest, groupId, index) }
+        source(creds).activateProfile(groupId, index)
     }
 
     /**
      * Manual mode (user 2026-12-09): fixed [temperature] that stays, the weekly profile paused.
-     * Mode first, then the setpoint (in automatic mode a setpoint would only last until the next
-     * profile switch); then read back and compare like a profile save.
+     * Then read back and compare like a profile save.
      */
     suspend fun setManual(groupId: String, temperature: Double): HeatingState {
         val creds = requireCreds()
-        api(creds) { rest ->
-            val c = cloud(creds)
-            c.setControlMode(creds.sgtin, creds.authToken, rest, groupId, ControlMode.MANUAL)
-            c.setSetPointTemperature(creds.sgtin, creds.authToken, rest, groupId, temperature)
-        }
+        source(creds).setManual(groupId, temperature)
         val state = fetch(creds)
         if (!ManualMode.applied(state.rooms.firstOrNull { it.id == groupId }, temperature)) {
             throw HmipClient.HmipException(UiText.Res(R.string.err_manual_not_stored))
@@ -418,7 +384,7 @@ class HeatingRepository(
     /** Back to the weekly profile. */
     suspend fun setAutomatic(groupId: String): HeatingState {
         val creds = requireCreds()
-        api(creds) { rest -> cloud(creds).setControlMode(creds.sgtin, creds.authToken, rest, groupId, ControlMode.AUTOMATIC) }
+        source(creds).setAutomatic(groupId)
         val state = fetch(creds)
         if (state.rooms.firstOrNull { it.id == groupId }?.controlMode != ControlMode.AUTOMATIC) {
             throw HmipClient.HmipException(UiText.Res(R.string.err_manual_not_stored))
@@ -438,25 +404,8 @@ class HeatingRepository(
 
     // --- internals --------------------------------------------------------------------------
 
-    private suspend fun <T> api(creds: Credentials, block: suspend (rest: String) -> T): T {
-        if (DemoHome.isDemo(creds.sgtin)) return block("demo")
-        try {
-            val rest = restUrl ?: client.lookup(creds.sgtin).rest.also { restUrl = it }
-            return block(rest)
-        } catch (e: Exception) {
-            // Look up the server again next time, in case the access point moved or DNS was stale.
-            restUrl = null
-            throw e
-        }
-    }
-
     private fun requireCreds(): Credentials =
         store.load() ?: throw HmipClient.HmipException(UiText.Res(R.string.err_not_logged_in))
-
-    private suspend fun debugDump(name: String, raw: JsonObject) {
-        if (!BuildConfig.DEBUG) return
-        withContext(Dispatchers.IO) { runCatching { File(context.filesDir, name).writeText(raw.toString()) } }
-    }
 
     private fun backupDir() = File(context.filesDir, "profile_backups")
     private fun backupFile(groupId: String, index: String) = File(backupDir(), "${groupId}_$index.json")
@@ -504,8 +453,6 @@ class HeatingRepository(
 
     private companion object {
         const val TAG = "PureHeat"
-        const val KEY_REST_URL = "rest_url"
-        val DEBUG_DUMPS = listOf("last_state.json", "last_profile.json")
         const val FORECAST_INTERVAL_MS = 6 * 3_600_000L
         const val PREDICTION_HORIZON_MS = 12 * 3_600_000L
         const val KEY_PROBE_RUN = "last_run"

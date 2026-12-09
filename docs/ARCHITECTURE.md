@@ -15,7 +15,7 @@ assumptions about the (unofficial) Homematic IP Cloud API apply.
  │  SetupScreen ──────────────┐                                                         │
  │  DashboardScreen ──────────┼──► MainViewModel ─────┐                                 │
  │   └ RoomHistoryChart       │    (5 min polling,     │                                 │
- │  RoomDetailScreen ─────────┼──► RoomDetailViewModel├──► HeatingRepository ──► HmipClient ──► HmIP Cloud
+ │  RoomDetailScreen ─────────┼──► RoomDetailViewModel├──► HeatingRepository ──► HmipCloudSource ──► HmipClient ──► HmIP Cloud
  │   └ TimeSeriesChart        │                       │     │  (fetch, record,        (OkHttp)
  │  ProfileScreen ────────────┼──► ProfileViewModel ──┘     │   load/save            
  │  AboutDialog               │                             │   profiles)            
@@ -77,6 +77,7 @@ Paths relative to `app/src/main/java/de/cplagens/pureheat/`.
 | `demo/DemoHome.kt` | Pure: invented flat (6 rooms, profiles, weather), deterministic simulation incl. aired bedroom and showers |
 | `demo/DemoCloud.kt` | Offline `HeatingCloud` for demo mode (raw JSON like the real cloud, profile edits in memory) + seed history (3 weeks, probe results, descriptions) |
 | `hmip/HeatingCloud.kt` | Interface of the cloud calls after login; `HmipClient` or `DemoCloud` (chosen by `DemoHome.SGTIN` in the repository) |
+| `data/source/HeatingSource.kt` | Domain-level source interface (`fetchState`, profiles, manual/automatic, `SourceCapabilities`); `HmipCloudSource` wraps `HeatingCloud` + parser + server lookup (`RestServerCache`) |
 | `room/RoomDescriber.kt` | Gemini Nano on the device (ML Kit Prompt API) + keywords; triggers the system download if needed |
 | `room/RoomDescriptionStore.kt` | Text + properties per room in SharedPreferences `room_descriptions` |
 | **ui/** | |
