@@ -78,6 +78,7 @@ Paths relative to `app/src/main/java/de/cplagens/pureheat/`.
 | `demo/DemoCloud.kt` | Offline `HeatingCloud` for demo mode (raw JSON like the real cloud, profile edits in memory) + seed history (3 weeks, probe results, descriptions) |
 | `hmip/HeatingCloud.kt` | Interface of the cloud calls after login; `HmipClient` or `DemoCloud` (chosen by `DemoHome.SGTIN` in the repository) |
 | `data/source/HeatingSource.kt` | Domain-level source interface (`fetchState`, profiles, manual/automatic, `SourceCapabilities`); `HmipCloudSource` wraps `HeatingCloud` + parser + server lookup (`RestServerCache`) |
+| `ha/HaStateMapper.kt`, `ha/HaClient.kt`, `data/source/HomeAssistantSource.kt` | Home Assistant (Homematic(IP) Local), read-only: `/api/states` + `HaMapping` (rooms/circuits by channel address) → `HeatingState`; https-only REST client with a service whitelist; not wired into the setup yet |
 | `room/RoomDescriber.kt` | Gemini Nano on the device (ML Kit Prompt API) + keywords; triggers the system download if needed |
 | `room/RoomDescriptionStore.kt` | Text + properties per room in SharedPreferences `room_descriptions` |
 | **ui/** | |
