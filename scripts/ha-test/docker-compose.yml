@@ -1,0 +1,41 @@
+# Test setup: Home Assistant + Homematic(IP) Local + virtual CCU (godevccu), https via Caddy.
+# Usage: see README.md in this folder. Only for development – nothing here talks to real devices.
+services:
+  ccu:
+    build:
+      context: .
+      dockerfile: ccu.Dockerfile
+    command:
+      - -mode=openccu
+      - -host=0.0.0.0
+      - -interfaces=HmIP-RF=2010
+      - -json-rpc-port=80
+      - -username=Admin
+      - -password=test
+      - -defaults
+      - -persistence
+      - -devices=HmIP-FAL230-C10,HmIP-FALMOT-C12,HmIP-WTH-2,HmIP-STHD
+    restart: "no"
+
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    volumes:
+      - ./data/config:/config
+    environment:
+      - TZ=Europe/Berlin
+    ports:
+      - "127.0.0.1:8123:8123"   # plain http only on the Mac itself (onboarding in the browser)
+    depends_on: [ccu]
+    restart: "no"
+
+  caddy:
+    image: caddy:2-alpine
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./data/caddy:/data
+    environment:
+      - HA_TEST_HOST=${HA_TEST_HOST:-localhost}
+    ports:
+      - "8443:8443"             # https for the app (emulator: https://10.0.2.2:8443)
+    depends_on: [homeassistant]
+    restart: "no"

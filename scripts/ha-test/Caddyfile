@@ -1,0 +1,9 @@
+{
+	# Requests to an IP (emulator 10.0.2.2) come without SNI – serve this certificate then.
+	default_sni 10.0.2.2
+}
+
+https://localhost:8443, https://10.0.2.2:8443, https://{$HA_TEST_HOST}:8443 {
+	tls internal
+	reverse_proxy homeassistant:8123
+}
