@@ -58,12 +58,12 @@ sealed interface UiState {
 
 class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val pureHeat = app as PureHeatApp
-    private val store = pureHeat.credentialStore
+    private val logins = pureHeat.logins
     private val repository = pureHeat.repository
     private val client = HmipClient()
 
     private val _ui = MutableStateFlow<UiState>(
-        store.load()?.let { UiState.Dashboard(demo = DemoHome.isDemo(it.sgtin)) } ?: UiState.Setup()
+        logins.load()?.let { UiState.Dashboard(demo = it.demo) } ?: UiState.Setup()
     )
     val ui: StateFlow<UiState> = _ui.asStateFlow()
 
@@ -118,7 +118,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                     pin = pin.ifBlank { null },
                     onWaitingForButton = { _ui.value = UiState.Setup(waitingForButton = true, busy = true) },
                 )
-                store.save(Credentials(sgtin, token))
+                logins.saveCloud(Credentials(sgtin, token))
                 HistoryWorker.schedule(getApplication())
                 _ui.value = UiState.Dashboard()
                 load()
@@ -134,7 +134,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             try {
                 repository.seedDemo()
-                store.save(Credentials(DemoHome.SGTIN, "demo"))
+                logins.saveCloud(Credentials(DemoHome.SGTIN, "demo"))
                 _ui.value = UiState.Dashboard(demo = true)
                 load()
             } catch (e: Exception) {
@@ -148,7 +148,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun logout() {
-        store.clear()
+        logins.clear()
         HistoryWorker.cancel(getApplication())
         viewModelScope.launch { repository.clear() }
         _ui.value = UiState.Setup()
@@ -166,10 +166,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private suspend fun load() {
-        val creds = store.load() ?: return
+        val login = logins.load() ?: return
         _ui.update { (it as? UiState.Dashboard)?.copy(loading = true, error = null) ?: it }
         try {
-            val parsed = repository.fetch(creds)
+            val parsed = repository.fetch(login)
             // The banner shows them now; no notification for these later.
             de.cplagens.pureheat.data.FaultNotifier.update(getApplication(), parsed.faults, background = false)
             // While the app is open the probe run may happen right away if it is due.

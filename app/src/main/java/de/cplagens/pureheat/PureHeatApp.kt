@@ -12,16 +12,20 @@ import de.cplagens.pureheat.data.HistoryWorker
 import de.cplagens.pureheat.data.ViewSettings
 import de.cplagens.pureheat.data.export.DataTransfer
 import de.cplagens.pureheat.data.history.HistoryDatabase
+import de.cplagens.pureheat.data.source.LoginStore
+import de.cplagens.pureheat.ha.HaCredentialStore
+import de.cplagens.pureheat.ha.HaMappingStore
 
 class PureHeatApp : Application() {
-    val credentialStore by lazy { CredentialStore(this) }
+    /** Cloud (incl. demo) or Home Assistant login – see [LoginStore]. */
+    val logins by lazy { LoginStore(CredentialStore(this), HaCredentialStore(this), HaMappingStore(this)) }
     private val database by lazy { HistoryDatabase.create(this) }
-    val repository by lazy { HeatingRepository(this, credentialStore, database.dao()) }
+    val repository by lazy { HeatingRepository(this, logins, database.dao()) }
     val viewSettings by lazy { ViewSettings(this) }
     val dataTransfer by lazy { DataTransfer(database.dao(), repository.descriptions, viewSettings) }
 
     override fun onCreate() {
         super.onCreate()
-        if (credentialStore.load() != null) HistoryWorker.schedule(this)
+        if (logins.load() != null) HistoryWorker.schedule(this)
     }
 }

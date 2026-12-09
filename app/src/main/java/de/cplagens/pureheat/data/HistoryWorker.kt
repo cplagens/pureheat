@@ -33,9 +33,9 @@ class HistoryWorker(context: Context, params: WorkerParameters) : CoroutineWorke
 
     override suspend fun doWork(): Result {
         val app = applicationContext as PureHeatApp
-        val creds = app.credentialStore.load() ?: return Result.success()
+        val login = app.logins.load() ?: return Result.success()
         val delay = try {
-            val state = app.repository.fetch(creds)
+            val state = app.repository.fetch(login)
             FaultNotifier.update(applicationContext, state.faults, background = true)
             // Daily probe run (step 5): preferably while charging, so it costs no battery.
             app.repository.maybeRunProbe(state, System.currentTimeMillis(), isCharging(), foreground = false)
@@ -103,7 +103,7 @@ class HistoryWorker(context: Context, params: WorkerParameters) : CoroutineWorke
 class HistoryWatchdogWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
         val app = applicationContext as PureHeatApp
-        if (app.credentialStore.load() != null) {
+        if (app.logins.load() != null) {
             // KEEP: no-op while the chain is enqueued or running.
             HistoryWorker.enqueueNext(applicationContext, 0, ExistingWorkPolicy.KEEP)
         }

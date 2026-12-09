@@ -44,6 +44,11 @@ import de.cplagens.pureheat.hmip.ControlMode
 import de.cplagens.pureheat.hmip.Faults
 import de.cplagens.pureheat.data.source.HeatingSource
 import de.cplagens.pureheat.data.source.HmipCloudSource
+import de.cplagens.pureheat.data.source.HomeAssistantSource
+import de.cplagens.pureheat.data.source.Login
+import de.cplagens.pureheat.data.source.LoginStore
+import de.cplagens.pureheat.ha.HaClient
+import de.cplagens.pureheat.ha.HaHttp
 import de.cplagens.pureheat.data.source.RestServerCache
 import de.cplagens.pureheat.hmip.ManualMode
 import java.time.ZoneId
@@ -66,7 +71,7 @@ import java.io.File
  */
 class HeatingRepository(
     private val context: Context,
-    private val store: CredentialStore,
+    private val logins: LoginStore,
     private val dao: HistoryDao,
     private val client: HmipClient = HmipClient(),
     private val forecastClient: ForecastClient = ForecastClient(),
@@ -78,17 +83,27 @@ class HeatingRepository(
 
     private val server = RestServerCache(context)
 
-    /** Today always the Homematic IP cloud (the demo is a cloud variant). */
-    private fun source(creds: Credentials): HeatingSource = HmipCloudSource(
-        context, creds, cloud = if (DemoHome.isDemo(creds.sgtin)) demo else client, client = client, server = server,
-    )
+    /** HA source of the current login; reused so the pinned OkHttp client keeps its connections. */
+    @Volatile private var haSource: Pair<Login.HomeAssistant, HomeAssistantSource>? = null
+
+    /** The Homematic IP cloud (the demo is a cloud variant) or Home Assistant. */
+    private fun source(login: Login): HeatingSource = when (login) {
+        is Login.Cloud -> HmipCloudSource(
+            context, login.creds, cloud = if (login.demo) demo else client, client = client, server = server,
+        )
+        is Login.HomeAssistant -> haSource?.takeIf { it.first == login }?.second
+            ?: HomeAssistantSource(
+                HaClient(login.creds.baseUrl, login.creds.token, HaHttp.client(login.creds.pin)),
+                mapping = { login.mapping },
+            ).also { haSource = login to it }
+    }
 
     /** Throws on network/API errors; callers turn them into UI messages. */
-    suspend fun fetch(creds: Credentials): HeatingState {
-        val state = source(creds).fetchState()
+    suspend fun fetch(login: Login): HeatingState {
+        val state = source(login).fetchState()
         val now = System.currentTimeMillis()
         record(state, now)
-        refreshForecastIfDue(state, now, demo = DemoHome.isDemo(creds.sgtin))
+        refreshForecastIfDue(state, now, demo = login.demo)
         return state
     }
 
@@ -309,6 +324,7 @@ class HeatingRepository(
 
     suspend fun clear() {
         server.url = null
+        haSource = null
         dao.clearRooms()
         dao.clearCircuits()
         dao.clearWeather()
@@ -331,17 +347,17 @@ class HeatingRepository(
     // --- Heating profiles -------------------------------------------------------------------
 
     suspend fun loadProfile(groupId: String, index: String, profileId: String): HeatingProfile =
-        source(requireCreds()).loadProfile(groupId, index, profileId)
+        source(requireLogin()).loadProfile(groupId, index, profileId)
 
     /**
      * Saves [edited]: backs up the version currently in the cloud, writes the new one, then
      * reads it back and checks that the cloud really stored what we sent.
      */
     suspend fun saveProfile(edited: HeatingProfile, profileId: String): HeatingProfile {
-        val creds = requireCreds()
+        val login = requireLogin()
         val current = loadProfile(edited.groupId, edited.index, profileId)
         writeBackup(current)
-        source(creds).saveProfile(edited)
+        source(login).saveProfile(edited)
         val check = loadProfile(edited.groupId, edited.index, profileId)
         if (edited.days.any { (day, d) -> check.days[day] != d }) {
             throw HmipClient.HmipException(UiText.Res(R.string.err_profile_mismatch))
@@ -354,17 +370,16 @@ class HeatingRepository(
      * from the current state. Throws if the cloud didn't store it.
      */
     suspend fun renameProfile(groupId: String, index: String, profileId: String, name: String) {
-        val creds = requireCreds()
+        val login = requireLogin()
         val current = loadProfile(groupId, index, profileId)
         writeBackup(current)
-        source(creds).renameProfile(current, name)
-        val stored = fetch(creds).rooms.firstOrNull { it.id == groupId }?.profiles?.firstOrNull { it.index == index }?.name
+        source(login).renameProfile(current, name)
+        val stored = fetch(login).rooms.firstOrNull { it.id == groupId }?.profiles?.firstOrNull { it.index == index }?.name
         if (stored != name) throw HmipClient.HmipException(UiText.Res(R.string.err_profile_name_not_stored))
     }
 
     suspend fun activateProfile(groupId: String, index: String) {
-        val creds = requireCreds()
-        source(creds).activateProfile(groupId, index)
+        source(requireLogin()).activateProfile(groupId, index)
     }
 
     /**
@@ -372,9 +387,9 @@ class HeatingRepository(
      * Then read back and compare like a profile save.
      */
     suspend fun setManual(groupId: String, temperature: Double): HeatingState {
-        val creds = requireCreds()
-        source(creds).setManual(groupId, temperature)
-        val state = fetch(creds)
+        val login = requireLogin()
+        source(login).setManual(groupId, temperature)
+        val state = fetch(login)
         if (!ManualMode.applied(state.rooms.firstOrNull { it.id == groupId }, temperature)) {
             throw HmipClient.HmipException(UiText.Res(R.string.err_manual_not_stored))
         }
@@ -383,9 +398,9 @@ class HeatingRepository(
 
     /** Back to the weekly profile. */
     suspend fun setAutomatic(groupId: String): HeatingState {
-        val creds = requireCreds()
-        source(creds).setAutomatic(groupId)
-        val state = fetch(creds)
+        val login = requireLogin()
+        source(login).setAutomatic(groupId)
+        val state = fetch(login)
         if (state.rooms.firstOrNull { it.id == groupId }?.controlMode != ControlMode.AUTOMATIC) {
             throw HmipClient.HmipException(UiText.Res(R.string.err_manual_not_stored))
         }
@@ -404,8 +419,8 @@ class HeatingRepository(
 
     // --- internals --------------------------------------------------------------------------
 
-    private fun requireCreds(): Credentials =
-        store.load() ?: throw HmipClient.HmipException(UiText.Res(R.string.err_not_logged_in))
+    private fun requireLogin(): Login =
+        logins.load() ?: throw HmipClient.HmipException(UiText.Res(R.string.err_not_logged_in))
 
     private fun backupDir() = File(context.filesDir, "profile_backups")
     private fun backupFile(groupId: String, index: String) = File(backupDir(), "${groupId}_$index.json")
@@ -420,7 +435,7 @@ class HeatingRepository(
         val last = dao.lastTimestamp()
         if (last != null && now - last < MIN_SAMPLE_INTERVAL_MS) return
         // Logged out while this fetch was in flight: don't leave samples behind after clear().
-        if (store.load() == null) return
+        if (logins.load() == null) return
 
         // While a valve or device of a room is faulty its valve value says nothing (stuck open at "0"):
         // store it as unknown, so the grey box skips those hours (it drops hours with a null valve).

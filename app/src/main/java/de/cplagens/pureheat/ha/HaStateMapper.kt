@@ -14,6 +14,7 @@ import de.cplagens.pureheat.hmip.HeatingCircuit
 import de.cplagens.pureheat.hmip.HeatingState
 import de.cplagens.pureheat.hmip.ProfileRef
 import de.cplagens.pureheat.hmip.Room
+import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
@@ -27,6 +28,7 @@ import kotlinx.serialization.json.intOrNull
  * Everything is keyed by Homematic channel address (`<device>:<channel>`), never by entity_id:
  * entity IDs and names are localised and can be renamed in HA.
  */
+@Serializable
 data class HaMapping(
     val rooms: List<HaRoom>,
     /** entity_id of a sensor with the outside temperature in °C. */
@@ -35,6 +37,7 @@ data class HaMapping(
     val outsideHumidity: String? = null,
 )
 
+@Serializable
 data class HaRoom(
     /** Channel address of the room's climate entity (wall thermostat), e.g. `000A1B2C3D4E5F:1`. */
     val climate: String,

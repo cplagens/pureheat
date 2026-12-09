@@ -25,7 +25,7 @@ class RoomModelWorker(context: Context, params: WorkerParameters) : CoroutineWor
 
     override suspend fun doWork(): Result {
         val app = applicationContext as PureHeatApp
-        if (app.credentialStore.load() == null) return Result.success()
+        if (app.logins.load() == null) return Result.success()
         try {
             app.repository.refitGreyBoxModels()
         } catch (e: kotlinx.coroutines.CancellationException) {
