@@ -14,6 +14,7 @@ services:
       - -password=test
       - -defaults
       - -persistence
+      - -realism   # real-CCU behaviour; without it the JSON-RPC rejects HA's requests (no version member)
       - -devices=HmIP-FAL230-C10,HmIP-FALMOT-C12,HmIP-WTH-2,HmIP-STHD
     restart: "no"
 

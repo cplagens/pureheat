@@ -1,0 +1,880 @@
+[
+ {
+  "entity_id": "sensor.hmip_wth_2_zeitplan",
+  "state": "84",
+  "attributes": {
+   "interface_id": "HATest-Instanz-HmIP-RF",
+   "address": "VCU2680226:1",
+   "model": "HmIP-WTH-2",
+   "schedule_type": "climate",
+   "max_entries": 546,
+   "schedule_channel_address": "VCU2680226:1",
+   "available_profiles": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+   ],
+   "active_profile": "P1",
+   "device_active_profile_index": 1,
+   "schedule_api_version": "v2.0",
+   "min_temp": 5.0,
+   "max_temp": 30.5,
+   "schedule_data": {
+    "FRIDAY": {
+     "base_temperature": 17.0,
+     "periods": [
+      {
+       "starttime": "06:00",
+       "endtime": "09:00",
+       "temperature": 21.0
+      },
+      {
+       "starttime": "17:00",
+       "endtime": "22:00",
+       "temperature": 21.0
+      }
+     ]
+    },
+    "MONDAY": {
+     "base_temperature": 17.0,
+     "periods": [
+      {
+       "starttime": "06:00",
+       "endtime": "09:00",
+       "temperature": 21.0
+      },
+      {
+       "starttime": "17:00",
+       "endtime": "22:00",
+       "temperature": 21.0
+      }
+     ]
+    },
+    "SATURDAY": {
+     "base_temperature": 21.0,
+     "periods": [
+      {
+       "starttime": "00:00",
+       "endtime": "06:00",
+       "temperature": 17.0
+      },
+      {
+       "starttime": "22:00",
+       "endtime": "24:00",
+       "temperature": 17.0
+      }
+     ]
+    },
+    "SUNDAY": {
+     "base_temperature": 21.0,
+     "periods": [
+      {
+       "starttime": "00:00",
+       "endtime": "06:00",
+       "temperature": 17.0
+      },
+      {
+       "starttime": "22:00",
+       "endtime": "24:00",
+       "temperature": 17.0
+      }
+     ]
+    },
+    "THURSDAY": {
+     "base_temperature": 17.0,
+     "periods": [
+      {
+       "starttime": "06:00",
+       "endtime": "09:00",
+       "temperature": 21.0
+      },
+      {
+       "starttime": "17:00",
+       "endtime": "22:00",
+       "temperature": 21.0
+      }
+     ]
+    },
+    "TUESDAY": {
+     "base_temperature": 17.0,
+     "periods": [
+      {
+       "starttime": "06:00",
+       "endtime": "09:00",
+       "temperature": 21.0
+      },
+      {
+       "starttime": "17:00",
+       "endtime": "22:00",
+       "temperature": 21.0
+      }
+     ]
+    },
+    "WEDNESDAY": {
+     "base_temperature": 17.0,
+     "periods": [
+      {
+       "starttime": "06:00",
+       "endtime": "09:00",
+       "temperature": 21.0
+      },
+      {
+       "starttime": "17:00",
+       "endtime": "22:00",
+       "temperature": 21.0
+      }
+     ]
+    }
+   },
+   "friendly_name": "HmIP-WTH-2 Zeitplan"
+  },
+  "last_changed": "2026-12-09T19:31:23.228429+00:00",
+  "last_reported": "2026-12-09T19:31:23.228429+00:00",
+  "last_updated": "2026-12-09T19:31:23.228429+00:00"
+ },
+ {
+  "entity_id": "sensor.hmip_sthd_zeitplan",
+  "state": "84",
+  "attributes": {
+   "interface_id": "HATest-Instanz-HmIP-RF",
+   "address": "VCU6354483:1",
+   "model": "HmIP-STHD",
+   "schedule_type": "climate",
+   "max_entries": 546,
+   "schedule_channel_address": "VCU6354483:1",
+   "available_profiles": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+   ],
+   "active_profile": "P1",
+   "device_active_profile_index": 1,
+   "schedule_api_version": "v2.0",
+   "min_temp": 5.0,
+   "max_temp": 30.5,
+   "schedule_data": {
+    "FRIDAY": {
+     "base_temperature": 17.0,
+     "periods": [
+      {
+       "starttime": "06:00",
+       "endtime": "09:00",
+       "temperature": 21.0
+      },
+      {
+       "starttime": "17:00",
+       "endtime": "22:00",
+       "temperature": 21.0
+      }
+     ]
+    },
+    "MONDAY": {
+     "base_temperature": 17.0,
+     "periods": [
+      {
+       "starttime": "06:00",
+       "endtime": "09:00",
+       "temperature": 21.0
+      },
+      {
+       "starttime": "17:00",
+       "endtime": "22:00",
+       "temperature": 21.0
+      }
+     ]
+    },
+    "SATURDAY": {
+     "base_temperature": 21.0,
+     "periods": [
+      {
+       "starttime": "00:00",
+       "endtime": "06:00",
+       "temperature": 17.0
+      },
+      {
+       "starttime": "22:00",
+       "endtime": "24:00",
+       "temperature": 17.0
+      }
+     ]
+    },
+    "SUNDAY": {
+     "base_temperature": 21.0,
+     "periods": [
+      {
+       "starttime": "00:00",
+       "endtime": "06:00",
+       "temperature": 17.0
+      },
+      {
+       "starttime": "22:00",
+       "endtime": "24:00",
+       "temperature": 17.0
+      }
+     ]
+    },
+    "THURSDAY": {
+     "base_temperature": 17.0,
+     "periods": [
+      {
+       "starttime": "06:00",
+       "endtime": "09:00",
+       "temperature": 21.0
+      },
+      {
+       "starttime": "17:00",
+       "endtime": "22:00",
+       "temperature": 21.0
+      }
+     ]
+    },
+    "TUESDAY": {
+     "base_temperature": 17.0,
+     "periods": [
+      {
+       "starttime": "06:00",
+       "endtime": "09:00",
+       "temperature": 21.0
+      },
+      {
+       "starttime": "17:00",
+       "endtime": "22:00",
+       "temperature": 21.0
+      }
+     ]
+    },
+    "WEDNESDAY": {
+     "base_temperature": 17.0,
+     "periods": [
+      {
+       "starttime": "06:00",
+       "endtime": "09:00",
+       "temperature": 21.0
+      },
+      {
+       "starttime": "17:00",
+       "endtime": "22:00",
+       "temperature": 21.0
+      }
+     ]
+    }
+   },
+   "friendly_name": "HmIP-STHD Zeitplan"
+  },
+  "last_changed": "2026-12-09T19:31:23.177474+00:00",
+  "last_reported": "2026-12-09T19:31:23.177474+00:00",
+  "last_updated": "2026-12-09T19:31:23.177474+00:00"
+ },
+ {
+  "entity_id": "binary_sensor.hmip_sthd_maintenance_batterie",
+  "state": "off",
+  "attributes": {
+   "interface_id": "HATest-Instanz-HmIP-RF",
+   "address": "VCU6354483:0",
+   "model": "HmIP-STHD",
+   "parameter": "LOW_BAT",
+   "function": null,
+   "value_state": "not valid",
+   "device_class": "battery",
+   "friendly_name": "HmIP-STHD MAINTENANCE Batterie"
+  },
+  "last_changed": "2026-12-09T19:31:23.098866+00:00",
+  "last_reported": "2026-12-09T19:31:23.099275+00:00",
+  "last_updated": "2026-12-09T19:31:23.098866+00:00"
+ },
+ {
+  "entity_id": "binary_sensor.hmip_fal230_c10_climatecontrol_floor_transceiver_ch4",
+  "state": "off",
+  "attributes": {
+   "interface_id": "HATest-Instanz-HmIP-RF",
+   "address": "VCU1954019:4",
+   "model": "HmIP-FAL230-C10",
+   "parameter": "STATE",
+   "function": null,
+   "value_state": "valid",
+   "friendly_name": "HmIP-FAL230-C10 CLIMATECONTROL_FLOOR_TRANSCEIVER ch4"
+  },
+  "last_changed": "2026-12-09T19:31:23.103230+00:00",
+  "last_reported": "2026-12-09T19:31:23.105034+00:00",
+  "last_updated": "2026-12-09T19:31:23.103230+00:00"
+ },
+ {
+  "entity_id": "binary_sensor.hmip_fal230_c10_climatecontrol_floor_transceiver_ch9",
+  "state": "off",
+  "attributes": {
+   "interface_id": "HATest-Instanz-HmIP-RF",
+   "address": "VCU1954019:9",
+   "model": "HmIP-FAL230-C10",
+   "parameter": "STATE",
+   "function": null,
+   "value_state": "valid",
+   "friendly_name": "HmIP-FAL230-C10 CLIMATECONTROL_FLOOR_TRANSCEIVER ch9"
+  },
+  "last_changed": "2026-12-09T19:31:23.106717+00:00",
+  "last_reported": "2026-12-09T19:31:23.109854+00:00",
+  "last_updated": "2026-12-09T19:31:23.106717+00:00"
+ },
+ {
+  "entity_id": "sensor.hmip_sthd_heating_climatecontrol_transceiver_temperatur",
+  "state": "0.0",
+  "attributes": {
+   "state_class": "measurement",
+   "interface_id": "HATest-Instanz-HmIP-RF",
+   "address": "VCU6354483:1",
+   "model": "HmIP-STHD",
+   "parameter": "ACTUAL_TEMPERATURE",
+   "function": null,
+   "value_state": "valid",
+   "unit_of_measurement": "°C",
+   "device_class": "temperature",
+   "friendly_name": "HmIP-STHD HEATING_CLIMATECONTROL_TRANSCEIVER Temperatur"
+  },
+  "last_changed": "2026-12-09T19:31:23.114056+00:00",
+  "last_reported": "2026-12-09T19:31:23.127928+00:00",
+  "last_updated": "2026-12-09T19:31:23.114056+00:00"
+ },
+ {
+  "entity_id": "binary_sensor.hmip_fal230_c10_climatecontrol_floor_transceiver_ch3",
+  "state": "off",
+  "attributes": {
+   "interface_id": "HATest-Instanz-HmIP-RF",
+   "address": "VCU1954019:3",
+   "model": "HmIP-FAL230-C10",
+   "parameter": "STATE",
+   "function": null,
+   "value_state": "valid",
+   "friendly_name": "HmIP-FAL230-C10 CLIMATECONTROL_FLOOR_TRANSCEIVER ch3"
+  },
+  "last_changed": "2026-12-09T19:31:23.129316+00:00",
+  "last_reported": "2026-12-09T19:31:23.131249+00:00",
+  "last_updated": "2026-12-09T19:31:23.129316+00:00"
+ },
+ {
+  "entity_id": "binary_sensor.hmip_fal230_c10_climatecontrol_floor_transceiver_ch5",
+  "state": "off",
+  "attributes": {
+   "interface_id": "HATest-Instanz-HmIP-RF",
+   "address": "VCU1954019:5",
+   "model": "HmIP-FAL230-C10",
+   "parameter": "STATE",
+   "function": null,
+   "value_state": "valid",
+   "friendly_name": "HmIP-FAL230-C10 CLIMATECONTROL_FLOOR_TRANSCEIVER ch5"
+  },
+  "last_changed": "2026-12-09T19:31:23.132991+00:00",
+  "last_reported": "2026-12-09T19:31:23.135103+00:00",
+  "last_updated": "2026-12-09T19:31:23.132991+00:00"
+ },
+ {
+  "entity_id": "sensor.hmip_wth_2_heating_climatecontrol_transceiver_rel_luftfeuchte",
+  "state": "0",
+  "attributes": {
+   "state_class": "measurement",
+   "interface_id": "HATest-Instanz-HmIP-RF",
+   "address": "VCU2680226:1",
+   "model": "HmIP-WTH-2",
+   "parameter": "HUMIDITY",
+   "function": null,
+   "value_state": "valid",
+   "unit_of_measurement": "%",
+   "device_class": "humidity",
+   "friendly_name": "HmIP-WTH-2 HEATING_CLIMATECONTROL_TRANSCEIVER Rel. Luftfeuchte"
+  },
+  "last_changed": "2026-12-09T19:31:23.136185+00:00",
+  "last_reported": "2026-12-09T19:31:23.139436+00:00",
+  "last_updated": "2026-12-09T19:31:23.136185+00:00"
+ },
+ {
+  "entity_id": "binary_sensor.hmip_fal230_c10_climatecontrol_floor_transceiver_ch10",
+  "state": "off",
+  "attributes": {
+   "interface_id": "HATest-Instanz-HmIP-RF",
+   "address": "VCU1954019:10",
+   "model": "HmIP-FAL230-C10",
+   "parameter": "STATE",
+   "function": null,
+   "value_state": "valid",
+   "friendly_name": "HmIP-FAL230-C10 CLIMATECONTROL_FLOOR_TRANSCEIVER ch10"
+  },
+  "last_changed": "2026-12-09T19:31:23.140929+00:00",
+  "last_reported": "2026-12-09T19:31:23.143251+00:00",
+  "last_updated": "2026-12-09T19:31:23.140929+00:00"
+ },
+ {
+  "entity_id": "binary_sensor.hmip_fal230_c10_climatecontrol_floor_transceiver_ch6",
+  "state": "off",
+  "attributes": {
+   "interface_id": "HATest-Instanz-HmIP-RF",
+   "address": "VCU1954019:6",
+   "model": "HmIP-FAL230-C10",
+   "parameter": "STATE",
+   "function": null,
+   "value_state": "valid",
+   "friendly_name": "HmIP-FAL230-C10 CLIMATECONTROL_FLOOR_TRANSCEIVER ch6"
+  },
+  "last_changed": "2026-12-09T19:31:23.148097+00:00",
+  "last_reported": "2026-12-09T19:31:23.151856+00:00",
+  "last_updated": "2026-12-09T19:31:23.148097+00:00"
+ },
+ {
+  "entity_id": "binary_sensor.hmip_fal230_c10_climatecontrol_floor_transceiver_ch7",
+  "state": "off",
+  "attributes": {
+   "interface_id": "HATest-Instanz-HmIP-RF",
+   "address": "VCU1954019:7",
+   "model": "HmIP-FAL230-C10",
+   "parameter": "STATE",
+   "function": null,
+   "value_state": "valid",
+   "friendly_name": "HmIP-FAL230-C10 CLIMATECONTROL_FLOOR_TRANSCEIVER ch7"
+  },
+  "last_changed": "2026-12-09T19:31:23.153780+00:00",
+  "last_reported": "2026-12-09T19:31:23.157497+00:00",
+  "last_updated": "2026-12-09T19:31:23.153780+00:00"
+ },
+ {
+  "entity_id": "sensor.hmip_sthd_heating_climatecontrol_transceiver_rel_luftfeuchte",
+  "state": "0",
+  "attributes": {
+   "state_class": "measurement",
+   "interface_id": "HATest-Instanz-HmIP-RF",
+   "address": "VCU6354483:1",
+   "model": "HmIP-STHD",
+   "parameter": "HUMIDITY",
+   "function": null,
+   "value_state": "valid",
+   "unit_of_measurement": "%",
+   "device_class": "humidity",
+   "friendly_name": "HmIP-STHD HEATING_CLIMATECONTROL_TRANSCEIVER Rel. Luftfeuchte"
+  },
+  "last_changed": "2026-12-09T19:31:23.159075+00:00",
+  "last_reported": "2026-12-09T19:31:23.163317+00:00",
+  "last_updated": "2026-12-09T19:31:23.159075+00:00"
+ },
+ {
+  "entity_id": "binary_sensor.hmip_fal230_c10_climatecontrol_floor_transceiver_ch8",
+  "state": "off",
+  "attributes": {
+   "interface_id": "HATest-Instanz-HmIP-RF",
+   "address": "VCU1954019:8",
+   "model": "HmIP-FAL230-C10",
+   "parameter": "STATE",
+   "function": null,
+   "value_state": "valid",
+   "friendly_name": "HmIP-FAL230-C10 CLIMATECONTROL_FLOOR_TRANSCEIVER ch8"
+  },
+  "last_changed": "2026-12-09T19:31:23.163915+00:00",
+  "last_reported": "2026-12-09T19:31:23.166288+00:00",
+  "last_updated": "2026-12-09T19:31:23.163915+00:00"
+ },
+ {
+  "entity_id": "climate.hmip_sthd_heating_climatecontrol_transceiver",
+  "state": "off",
+  "attributes": {
+   "hvac_modes": [
+    "auto",
+    "heat",
+    "off"
+   ],
+   "temperature_unit": "°C",
+   "min_temp": 5.0,
+   "max_temp": 30.0,
+   "target_temp_step": 0.5,
+   "preset_modes": [
+    "boost",
+    "none"
+   ],
+   "current_temperature": 0.0,
+   "temperature": 4.5,
+   "current_humidity": 0,
+   "preset_mode": "none",
+   "interface_id": "HATest-Instanz-HmIP-RF",
+   "address": "VCU6354483:1",
+   "model": "HmIP-STHD",
+   "value_state": "valid",
+   "schedule_data": {
+    "FRIDAY": {
+     "base_temperature": 17.0,
+     "periods": [
+      {
+       "starttime": "06:00",
+       "endtime": "09:00",
+       "temperature": 21.0
+      },
+      {
+       "starttime": "17:00",
+       "endtime": "22:00",
+       "temperature": 21.0
+      }
+     ]
+    },
+    "MONDAY": {
+     "base_temperature": 17.0,
+     "periods": [
+      {
+       "starttime": "06:00",
+       "endtime": "09:00",
+       "temperature": 21.0
+      },
+      {
+       "starttime": "17:00",
+       "endtime": "22:00",
+       "temperature": 21.0
+      }
+     ]
+    },
+    "SATURDAY": {
+     "base_temperature": 21.0,
+     "periods": [
+      {
+       "starttime": "00:00",
+       "endtime": "06:00",
+       "temperature": 17.0
+      },
+      {
+       "starttime": "22:00",
+       "endtime": "24:00",
+       "temperature": 17.0
+      }
+     ]
+    },
+    "SUNDAY": {
+     "base_temperature": 21.0,
+     "periods": [
+      {
+       "starttime": "00:00",
+       "endtime": "06:00",
+       "temperature": 17.0
+      },
+      {
+       "starttime": "22:00",
+       "endtime": "24:00",
+       "temperature": 17.0
+      }
+     ]
+    },
+    "THURSDAY": {
+     "base_temperature": 17.0,
+     "periods": [
+      {
+       "starttime": "06:00",
+       "endtime": "09:00",
+       "temperature": 21.0
+      },
+      {
+       "starttime": "17:00",
+       "endtime": "22:00",
+       "temperature": 21.0
+      }
+     ]
+    },
+    "TUESDAY": {
+     "base_temperature": 17.0,
+     "periods": [
+      {
+       "starttime": "06:00",
+       "endtime": "09:00",
+       "temperature": 21.0
+      },
+      {
+       "starttime": "17:00",
+       "endtime": "22:00",
+       "temperature": 21.0
+      }
+     ]
+    },
+    "WEDNESDAY": {
+     "base_temperature": 17.0,
+     "periods": [
+      {
+       "starttime": "06:00",
+       "endtime": "09:00",
+       "temperature": 21.0
+      },
+      {
+       "starttime": "17:00",
+       "endtime": "22:00",
+       "temperature": 21.0
+      }
+     ]
+    }
+   },
+   "temperature_offset": 0.0,
+   "optimum_start_stop": false,
+   "available_profiles": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+   ],
+   "current_schedule_profile": "P1",
+   "device_active_profile_index": 1,
+   "schedule_api_version": "v2.0",
+   "friendly_name": "HmIP-STHD HEATING_CLIMATECONTROL_TRANSCEIVER",
+   "supported_features": 401
+  },
+  "last_changed": "2026-12-09T19:31:23.176111+00:00",
+  "last_reported": "2026-12-09T19:31:23.178569+00:00",
+  "last_updated": "2026-12-09T19:31:23.176111+00:00"
+ },
+ {
+  "entity_id": "binary_sensor.hmip_fal230_c10_maintenance_feuchtigkeitsalarm",
+  "state": "off",
+  "attributes": {
+   "interface_id": "HATest-Instanz-HmIP-RF",
+   "address": "VCU1954019:0",
+   "model": "HmIP-FAL230-C10",
+   "parameter": "HUMIDITY_ALARM",
+   "function": null,
+   "value_state": "valid",
+   "friendly_name": "HmIP-FAL230-C10 MAINTENANCE Feuchtigkeitsalarm"
+  },
+  "last_changed": "2026-12-09T19:31:23.179056+00:00",
+  "last_reported": "2026-12-09T19:31:23.182706+00:00",
+  "last_updated": "2026-12-09T19:31:23.179056+00:00"
+ },
+ {
+  "entity_id": "sensor.hmip_wth_2_heating_climatecontrol_transceiver_temperatur",
+  "state": "0.0",
+  "attributes": {
+   "state_class": "measurement",
+   "interface_id": "HATest-Instanz-HmIP-RF",
+   "address": "VCU2680226:1",
+   "model": "HmIP-WTH-2",
+   "parameter": "ACTUAL_TEMPERATURE",
+   "function": null,
+   "value_state": "valid",
+   "unit_of_measurement": "°C",
+   "device_class": "temperature",
+   "friendly_name": "HmIP-WTH-2 HEATING_CLIMATECONTROL_TRANSCEIVER Temperatur"
+  },
+  "last_changed": "2026-12-09T19:31:23.184169+00:00",
+  "last_reported": "2026-12-09T19:31:23.186317+00:00",
+  "last_updated": "2026-12-09T19:31:23.184169+00:00"
+ },
+ {
+  "entity_id": "binary_sensor.hmip_falmot_c12_maintenance_feuchtigkeitsalarm",
+  "state": "off",
+  "attributes": {
+   "interface_id": "HATest-Instanz-HmIP-RF",
+   "address": "VCU9245535:0",
+   "model": "HmIP-FALMOT-C12",
+   "parameter": "HUMIDITY_ALARM",
+   "function": null,
+   "value_state": "valid",
+   "friendly_name": "HmIP-FALMOT-C12 MAINTENANCE Feuchtigkeitsalarm"
+  },
+  "last_changed": "2026-12-09T19:31:23.187082+00:00",
+  "last_reported": "2026-12-09T19:31:23.207483+00:00",
+  "last_updated": "2026-12-09T19:31:23.187082+00:00"
+ },
+ {
+  "entity_id": "binary_sensor.hmip_wth_2_maintenance_batterie",
+  "state": "off",
+  "attributes": {
+   "interface_id": "HATest-Instanz-HmIP-RF",
+   "address": "VCU2680226:0",
+   "model": "HmIP-WTH-2",
+   "parameter": "LOW_BAT",
+   "function": null,
+   "value_state": "not valid",
+   "device_class": "battery",
+   "friendly_name": "HmIP-WTH-2 MAINTENANCE Batterie"
+  },
+  "last_changed": "2026-12-09T19:31:23.199614+00:00",
+  "last_reported": "2026-12-09T19:31:23.200019+00:00",
+  "last_updated": "2026-12-09T19:31:23.199614+00:00"
+ },
+ {
+  "entity_id": "binary_sensor.hmip_fal230_c10_climatecontrol_floor_pump_transceiver",
+  "state": "off",
+  "attributes": {
+   "interface_id": "HATest-Instanz-HmIP-RF",
+   "address": "VCU1954019:1",
+   "model": "HmIP-FAL230-C10",
+   "parameter": "STATE",
+   "function": null,
+   "value_state": "valid",
+   "friendly_name": "HmIP-FAL230-C10 CLIMATECONTROL_FLOOR_PUMP_TRANSCEIVER"
+  },
+  "last_changed": "2026-12-09T19:31:23.208837+00:00",
+  "last_reported": "2026-12-09T19:31:23.213651+00:00",
+  "last_updated": "2026-12-09T19:31:23.208837+00:00"
+ },
+ {
+  "entity_id": "binary_sensor.hmip_fal230_c10_climatecontrol_floor_transceiver_ch2",
+  "state": "off",
+  "attributes": {
+   "interface_id": "HATest-Instanz-HmIP-RF",
+   "address": "VCU1954019:2",
+   "model": "HmIP-FAL230-C10",
+   "parameter": "STATE",
+   "function": null,
+   "value_state": "valid",
+   "friendly_name": "HmIP-FAL230-C10 CLIMATECONTROL_FLOOR_TRANSCEIVER ch2"
+  },
+  "last_changed": "2026-12-09T19:31:23.215263+00:00",
+  "last_reported": "2026-12-09T19:31:23.218119+00:00",
+  "last_updated": "2026-12-09T19:31:23.215263+00:00"
+ },
+ {
+  "entity_id": "climate.hmip_wth_2_heating_climatecontrol_transceiver",
+  "state": "off",
+  "attributes": {
+   "hvac_modes": [
+    "auto",
+    "heat",
+    "off"
+   ],
+   "temperature_unit": "°C",
+   "min_temp": 5.0,
+   "max_temp": 30.0,
+   "target_temp_step": 0.5,
+   "preset_modes": [
+    "boost",
+    "none"
+   ],
+   "current_temperature": 0.0,
+   "temperature": 4.5,
+   "current_humidity": 0,
+   "preset_mode": "none",
+   "interface_id": "HATest-Instanz-HmIP-RF",
+   "address": "VCU2680226:1",
+   "model": "HmIP-WTH-2",
+   "value_state": "valid",
+   "schedule_data": {
+    "FRIDAY": {
+     "base_temperature": 17.0,
+     "periods": [
+      {
+       "starttime": "06:00",
+       "endtime": "09:00",
+       "temperature": 21.0
+      },
+      {
+       "starttime": "17:00",
+       "endtime": "22:00",
+       "temperature": 21.0
+      }
+     ]
+    },
+    "MONDAY": {
+     "base_temperature": 17.0,
+     "periods": [
+      {
+       "starttime": "06:00",
+       "endtime": "09:00",
+       "temperature": 21.0
+      },
+      {
+       "starttime": "17:00",
+       "endtime": "22:00",
+       "temperature": 21.0
+      }
+     ]
+    },
+    "SATURDAY": {
+     "base_temperature": 21.0,
+     "periods": [
+      {
+       "starttime": "00:00",
+       "endtime": "06:00",
+       "temperature": 17.0
+      },
+      {
+       "starttime": "22:00",
+       "endtime": "24:00",
+       "temperature": 17.0
+      }
+     ]
+    },
+    "SUNDAY": {
+     "base_temperature": 21.0,
+     "periods": [
+      {
+       "starttime": "00:00",
+       "endtime": "06:00",
+       "temperature": 17.0
+      },
+      {
+       "starttime": "22:00",
+       "endtime": "24:00",
+       "temperature": 17.0
+      }
+     ]
+    },
+    "THURSDAY": {
+     "base_temperature": 17.0,
+     "periods": [
+      {
+       "starttime": "06:00",
+       "endtime": "09:00",
+       "temperature": 21.0
+      },
+      {
+       "starttime": "17:00",
+       "endtime": "22:00",
+       "temperature": 21.0
+      }
+     ]
+    },
+    "TUESDAY": {
+     "base_temperature": 17.0,
+     "periods": [
+      {
+       "starttime": "06:00",
+       "endtime": "09:00",
+       "temperature": 21.0
+      },
+      {
+       "starttime": "17:00",
+       "endtime": "22:00",
+       "temperature": 21.0
+      }
+     ]
+    },
+    "WEDNESDAY": {
+     "base_temperature": 17.0,
+     "periods": [
+      {
+       "starttime": "06:00",
+       "endtime": "09:00",
+       "temperature": 21.0
+      },
+      {
+       "starttime": "17:00",
+       "endtime": "22:00",
+       "temperature": 21.0
+      }
+     ]
+    }
+   },
+   "temperature_offset": 0.0,
+   "optimum_start_stop": false,
+   "available_profiles": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+   ],
+   "current_schedule_profile": "P1",
+   "device_active_profile_index": 1,
+   "schedule_api_version": "v2.0",
+   "friendly_name": "HmIP-WTH-2 HEATING_CLIMATECONTROL_TRANSCEIVER",
+   "supported_features": 401
+  },
+  "last_changed": "2026-12-09T19:31:23.227840+00:00",
+  "last_reported": "2026-12-09T19:31:23.229679+00:00",
+  "last_updated": "2026-12-09T19:31:23.227840+00:00"
+ }
+]
