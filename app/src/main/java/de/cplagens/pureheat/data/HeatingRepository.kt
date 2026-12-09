@@ -133,7 +133,9 @@ class HeatingRepository(
         val location = state.location
         if (location == null && !demo) return
         val last = dao.lastForecastFetch()
-        if (last != null && now - last < FORECAST_INTERVAL_MS) return
+        // No radiation yet (first run after the update to DB v10): fetch right away, not in 6 h.
+        val solarMissing = location != null && dao.lastSolarFetch() == null
+        if (last != null && now - last < FORECAST_INTERVAL_MS && !solarMissing) return
         runCatching {
             val hours = location?.let {
                 forecastClient.hourly(it, pastDays = ForecastClient.pastDaysFor(dao.lastSolarFetch(), now))
