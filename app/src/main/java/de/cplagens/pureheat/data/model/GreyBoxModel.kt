@@ -6,14 +6,24 @@
 package de.cplagens.pureheat.data.model
 
 import de.cplagens.pureheat.data.history.RoomSample
+import de.cplagens.pureheat.data.history.SolarSample
 import de.cplagens.pureheat.data.history.WeatherSample
 import kotlin.math.abs
 import kotlin.math.exp
 import kotlin.math.ln
 import kotlin.math.sqrt
 
-/** Hourly means of one room; the hour is `timestamp / 3 600 000`. */
-data class HourPoint(val hour: Long, val temperature: Double, val valve: Double, val outside: Double)
+/**
+ * Hourly means of one room; the hour is `timestamp / 3 600 000`. [radiation] is the global
+ * radiation of that hour in kW/m² (0 while no solar data exist).
+ */
+data class HourPoint(
+    val hour: Long,
+    val temperature: Double,
+    val valve: Double,
+    val outside: Double,
+    val radiation: Double = 0.0,
+)
 
 /**
  * Typical floor heating values the fit starts from; the data only pull the parameters away as
@@ -26,14 +36,29 @@ data class GreyBoxPrior(
     val powerSd: Double = 0.3,
     val gain: Double = 0.0,
     val gainSd: Double = 0.15,
-)
+    /** Solar gain in K/h per kW/m²; the room properties set [solarSd] (south/west windows → wide). */
+    val solar: Double = 0.0,
+    val solarSd: Double = SOLAR_SD_UNKNOWN,
+) {
+    companion object {
+        /** Window directions unknown. */
+        const val SOLAR_SD_UNKNOWN = 0.25
+
+        /** Windows facing south-east…west. */
+        const val SOLAR_SD_SUNNY = 0.5
+
+        /** Only windows facing north or east, or no windows. */
+        const val SOLAR_SD_SHADED = 0.08
+    }
+}
 
 /**
  * Grey-box room model fitted over all hourly data (T = room, Tₐ = outside, per hour):
  *
- *     ΔT = −k·(T − Tₐ) + P·valve(t − lag) + g
+ *     ΔT = −k·(T − Tₐ) + P·valve(t − lag) + g + S·radiation
  *
- * g is the heat from other sources (neighbours, screed, towel radiator, sun). The standard errors
+ * g is the heat from other sources (neighbours, screed, towel radiator), S the solar gain per
+ * kW/m² global radiation (through the windows, no lag). The standard errors
  * come from the posterior; a parameter counts as *measured* once the data have at least halved
  * the prior's uncertainty, otherwise it is only *estimated*. Pure Kotlin (no Android).
  */
@@ -54,14 +79,21 @@ data class GreyBoxModel(
     /** Number of hourly steps used. */
     val n: Int,
     val prior: GreyBoxPrior,
+    /** Solar gain in K/h per kW/m² global radiation; 0 for versions fitted without sun. */
+    val solar: Double = 0.0,
+    val solarSe: Double = 0.0,
 ) {
     val kMeasured: Boolean get() = kSe <= GreyBoxFitter.MEASURED_RATIO * prior.kSd
     val powerMeasured: Boolean get() = powerSe <= GreyBoxFitter.MEASURED_RATIO * prior.powerSd
     val gainMeasured: Boolean get() = gainSe <= GreyBoxFitter.MEASURED_RATIO * prior.gainSd
+    val solarMeasured: Boolean get() = prior.solarSd > 0 && solarSe <= GreyBoxFitter.MEASURED_RATIO * prior.solarSd
 
-    /** Expected temperature change in K/h. [laggedValve] is the valve opening [lagHours] ago. */
-    fun rate(temperature: Double, outside: Double, laggedValve: Double): Double =
-        -k * (temperature - outside) + power * laggedValve + gain
+    /**
+     * Expected temperature change in K/h. [laggedValve] is the valve opening [lagHours] ago,
+     * [radiation] the global radiation of the hour in kW/m².
+     */
+    fun rate(temperature: Double, outside: Double, laggedValve: Double, radiation: Double = 0.0): Double =
+        -k * (temperature - outside) + power * laggedValve + gain + solar * radiation
 
     /** Hours to heat from [from] to [to] at [outside] with the valve fully open, including the lag. */
     fun heatUp(from: Double, to: Double, outside: Double): Prediction =
@@ -111,22 +143,28 @@ object GreyBoxFitter {
 
     /**
      * Hourly means. An hour with a sample without temperature or valve is dropped: window and
-     * shower times are blanked that way (`withoutWindowTimes`, `withoutBathingTimes`).
+     * shower times are blanked that way (`withoutWindowTimes`, `withoutBathingTimes`). Without
+     * any [solar] data the radiation is 0 everywhere (the prior keeps S); with solar data an hour
+     * without radiation is dropped – a missing sunny hour would bias S.
      */
-    fun hourly(samples: List<RoomSample>, weather: List<WeatherSample>): List<HourPoint> {
+    fun hourly(samples: List<RoomSample>, weather: List<WeatherSample>, solar: List<SolarSample> = emptyList()): List<HourPoint> {
         val outside = weather.filter { it.outsideTemperature != null }
             .groupBy { it.timestamp / HOUR_MS }
             .mapValues { (_, ws) -> ws.mapNotNull { it.outsideTemperature }.average() }
+        val radiation = solar.groupBy { it.timestamp / HOUR_MS }
+            .mapValues { (_, rs) -> rs.map { it.radiation }.average() / 1000.0 }
         return samples.groupBy { it.timestamp / HOUR_MS }.mapNotNull { (hour, ss) ->
             if (ss.any { it.actualTemperature == null || it.valvePosition == null }) return@mapNotNull null
             val out = (0..WEATHER_REACH_HOURS).firstNotNullOfOrNull { d ->
                 outside[hour - d] ?: outside[hour + d]
             } ?: return@mapNotNull null
+            val sun = if (radiation.isEmpty()) 0.0 else radiation[hour] ?: return@mapNotNull null
             HourPoint(
                 hour = hour,
                 temperature = ss.map { it.actualTemperature!! }.average(),
                 valve = ss.map { it.valvePosition!! }.average(),
                 outside = out,
+                radiation = sun,
             )
         }.sortedBy { it.hour }
     }
@@ -142,42 +180,44 @@ object GreyBoxFitter {
     fun rmse(model: GreyBoxModel, points: List<HourPoint>): Double? {
         val rows = rows(points.associateBy { it.hour }, model.lagHours)
         if (rows.isEmpty()) return null
-        val theta = doubleArrayOf(model.k, model.power, model.gain)
+        val theta = doubleArrayOf(model.k, model.power, model.gain, model.solar)
         return sqrt(rows.sumOf { r -> sq(r.y - dot(r.x, theta)) } / rows.size)
     }
 
     private class Row(val x: DoubleArray, val y: Double)
 
-    /** x = (−(T − Tₐ), valve(h − lag), 1), y = T(h + 1) − T(h); only consecutive hours. */
+    /** x = (−(T − Tₐ), valve(h − lag), 1, radiation(h)), y = T(h + 1) − T(h); only consecutive hours. */
     private fun rows(byHour: Map<Long, HourPoint>, lag: Int): List<Row> =
         byHour.values.mapNotNull { p ->
             val next = byHour[p.hour + 1] ?: return@mapNotNull null
             val lagged = byHour[p.hour - lag] ?: return@mapNotNull null
-            Row(doubleArrayOf(-(p.temperature - p.outside), lagged.valve, 1.0), next.temperature - p.temperature)
+            Row(doubleArrayOf(-(p.temperature - p.outside), lagged.valve, 1.0, p.radiation), next.temperature - p.temperature)
         }
 
     private fun fitLag(rows: List<Row>, lag: Int, prior: GreyBoxPrior): GreyBoxModel? {
         if (rows.size < MIN_POINTS) return null
-        val theta0 = doubleArrayOf(prior.k, prior.power, prior.gain)
-        val precision = doubleArrayOf(1 / sq(prior.kSd), 1 / sq(prior.powerSd), 1 / sq(prior.gainSd))
-        val xtx = Array(3) { DoubleArray(3) }
-        val xty = DoubleArray(3)
-        for (r in rows) for (i in 0..2) {
+        val theta0 = doubleArrayOf(prior.k, prior.power, prior.gain, prior.solar)
+        val precision = doubleArrayOf(
+            1 / sq(prior.kSd), 1 / sq(prior.powerSd), 1 / sq(prior.gainSd), 1 / sq(prior.solarSd.coerceAtLeast(MIN_SD)),
+        )
+        val xtx = Array(N) { DoubleArray(N) }
+        val xty = DoubleArray(N)
+        for (r in rows) for (i in 0 until N) {
             xty[i] += r.x[i] * r.y
-            for (j in 0..2) xtx[i][j] += r.x[i] * r.x[j]
+            for (j in 0 until N) xtx[i][j] += r.x[i] * r.x[j]
         }
         // Noise variance and parameters depend on each other; a few rounds settle it.
         var noise = 0.01
         var theta = theta0
-        var cov = Array(3) { DoubleArray(3) }
+        var cov = Array(N) { DoubleArray(N) }
         repeat(4) {
-            val a = Array(3) { i -> DoubleArray(3) { j -> xtx[i][j] + if (i == j) noise * precision[i] else 0.0 } }
-            val inv = invert3(a) ?: return null
-            val b = DoubleArray(3) { i -> xty[i] + noise * precision[i] * theta0[i] }
-            theta = DoubleArray(3) { i -> dot(inv[i], b) }
-            cov = Array(3) { i -> DoubleArray(3) { j -> noise * inv[i][j] } }
+            val a = Array(N) { i -> DoubleArray(N) { j -> xtx[i][j] + if (i == j) noise * precision[i] else 0.0 } }
+            val inv = invert(a) ?: return null
+            val b = DoubleArray(N) { i -> xty[i] + noise * precision[i] * theta0[i] }
+            theta = DoubleArray(N) { i -> dot(inv[i], b) }
+            cov = Array(N) { i -> DoubleArray(N) { j -> noise * inv[i][j] } }
             val rss = rows.sumOf { r -> sq(r.y - dot(r.x, theta)) }
-            noise = (rss / (rows.size - 3).coerceAtLeast(1)).coerceAtLeast(1e-6)
+            noise = (rss / (rows.size - N).coerceAtLeast(1)).coerceAtLeast(1e-6)
         }
         val rss = rows.sumOf { r -> sq(r.y - dot(r.x, theta)) }
         return GreyBoxModel(
@@ -192,25 +232,40 @@ object GreyBoxFitter {
             rmse = sqrt(rss / rows.size),
             n = rows.size,
             prior = prior,
+            // Negative sun is unphysical too (shading is already in the other terms).
+            solar = theta[3].coerceAtLeast(0.0),
+            solarSe = sqrt(cov[3][3]),
         )
     }
 
-    private fun invert3(m: Array<DoubleArray>): Array<DoubleArray>? {
-        val (a, b, c) = m[0].let { Triple(it[0], it[1], it[2]) }
-        val (d, e, f) = m[1].let { Triple(it[0], it[1], it[2]) }
-        val (g, h, i) = m[2].let { Triple(it[0], it[1], it[2]) }
-        val ca = e * i - f * h
-        val cb = -(d * i - f * g)
-        val cc = d * h - e * g
-        val det = a * ca + b * cb + c * cc
-        if (abs(det) < 1e-12) return null
-        return arrayOf(
-            doubleArrayOf(ca / det, -(b * i - c * h) / det, (b * f - c * e) / det),
-            doubleArrayOf(cb / det, (a * i - c * g) / det, -(a * f - c * d) / det),
-            doubleArrayOf(cc / det, -(a * h - b * g) / det, (a * e - b * d) / det),
-        )
+    /** Number of parameters: k, P, g, S. */
+    private const val N = 4
+
+    /** Keeps the precision finite for a prior that pins a parameter. */
+    private const val MIN_SD = 1e-3
+
+    /** Gauss-Jordan with partial pivoting; null if (nearly) singular. */
+    private fun invert(m: Array<DoubleArray>): Array<DoubleArray>? {
+        val n = m.size
+        val a = Array(n) { i -> DoubleArray(2 * n) { j -> if (j < n) m[i][j] else if (j - n == i) 1.0 else 0.0 } }
+        for (col in 0 until n) {
+            val pivot = (col until n).maxBy { abs(a[it][col]) }
+            if (abs(a[pivot][col]) < 1e-12) return null
+            a[col] = a[pivot].also { a[pivot] = a[col] }
+            val p = a[col][col]
+            for (j in 0 until 2 * n) a[col][j] /= p
+            for (r in 0 until n) if (r != col) {
+                val f = a[r][col]
+                if (f != 0.0) for (j in 0 until 2 * n) a[r][j] -= f * a[col][j]
+            }
+        }
+        return Array(n) { i -> DoubleArray(n) { j -> a[i][n + j] } }
     }
 
-    private fun dot(a: DoubleArray, b: DoubleArray) = a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+    private fun dot(a: DoubleArray, b: DoubleArray): Double {
+        var s = 0.0
+        for (i in a.indices) s += a[i] * b[i]
+        return s
+    }
     private fun sq(x: Double) = x * x
 }

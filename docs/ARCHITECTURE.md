@@ -118,7 +118,7 @@ logo also exists as `docs/assets/logo.svg`.
 3. load the profile again and compare it with what was sent; difference → error message.
 "Undo" plays the backup back the same way.
 
-## Data model (Room, `history.db`, version 9)
+## Data model (Room, `history.db`, version 10)
 
 | Table | Key | Fields |
 |---|---|---|
@@ -127,12 +127,13 @@ logo also exists as `docs/assets/logo.svg`.
 | `weather_sample` | timestamp | outsideTemperature (`home.weather.temperature`), outsideAbsHumidity g/m³ (`home.weather.vaporAmount`, since v6) |
 | `prediction` | roomId + strategy + eventTime | Probe run: target, start temperature, predicted/actual reach time, model source (fit/prior), result (since v5) |
 | `forecast_sample` | timestamp | temperature (Open-Meteo, hourly), fetchedAt; replaced on every fetch (since v4) |
-| `room_model` | roomId + fittedAt | Grey-box versions: k, power, gain, lagHours, standard errors, rmse, n, holdoutRmse, previousHoldoutRmse, adopted, prior (since v7); in use = newest adopted row |
+| `solar_sample` | timestamp (start of the hour) | radiation W/m² (Open-Meteo `shortwave_radiation`, mean of the hour), fetchedAt; past hours overwritten by later fetches, kept like the history; the first fetch brings 92 past days (since v10) |
+| `room_model` | roomId + fittedAt | Grey-box versions: k, power, gain, lagHours, standard errors, rmse, n, holdoutRmse, previousHoldoutRmse, adopted, prior (since v7); solar, solarSe, priorSolar, priorSolarSd (K/h per kW/m², since v10, 0 = fitted without sun); in use = newest adopted row |
 | `comfort_day` | roomId + weekday | ecoTemperature (step 6 setback, since v8) |
 | `comfort_window` | roomId + weekday + start | end, temperature – "warm by" / "may cool from" in minutes of the day (since v8); local only, cleared on logout |
 
 Migration 1 → 2 creates `weather_sample`, 2 → 3 adds `room_sample.humidity`, 3 → 4 creates
-`forecast_sample`, 4 → 5 `prediction`, 5 → 6 adds `weather_sample.outsideAbsHumidity`, 6 → 7 creates `room_model`, 7 → 8 `comfort_day` + `comfort_window`, 8 → 9 adds `circuit_sample.valveState`; existing data is kept. The REST server address is cached in SharedPreferences
+`forecast_sample`, 4 → 5 `prediction`, 5 → 6 adds `weather_sample.outsideAbsHumidity`, 6 → 7 creates `room_model`, 7 → 8 `comfort_day` + `comfort_window`, 8 → 9 adds `circuit_sample.valveState`, 9 → 10 creates `solar_sample` and adds the solar columns of `room_model`; existing data is kept. The REST server address is cached in SharedPreferences
 `hmip_server` (new lookup only after an error – the lookup service answers 418 to too many
 requests).
 Measured size: about 710 rows or 120 KB/day → about 90 MB after 2 years.

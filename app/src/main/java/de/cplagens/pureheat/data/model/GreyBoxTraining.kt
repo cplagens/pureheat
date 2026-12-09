@@ -76,6 +76,10 @@ fun GreyBoxTrainingResult.toEntity(roomId: String, fittedAt: Long) = RoomModelEn
     priorPowerSd = model.prior.powerSd,
     priorGain = model.prior.gain,
     priorGainSd = model.prior.gainSd,
+    solar = model.solar,
+    solarSe = model.solarSe,
+    priorSolar = model.prior.solar,
+    priorSolarSd = model.prior.solarSd,
 )
 
 fun RoomModelEntity.toModel() = GreyBoxModel(
@@ -88,5 +92,7 @@ fun RoomModelEntity.toModel() = GreyBoxModel(
     gainSe = gainSe,
     rmse = rmse,
     n = n,
-    prior = GreyBoxPrior(priorK, priorKSd, priorPower, priorPowerSd, priorGain, priorGainSd),
+    prior = GreyBoxPrior(priorK, priorKSd, priorPower, priorPowerSd, priorGain, priorGainSd, priorSolar, priorSolarSd),
+    solar = solar,
+    solarSe = solarSe,
 )

@@ -171,6 +171,15 @@ class RoomPropertiesTest {
     }
 
     @Test
+    fun solarPriorFollowsTheWindowDirections() {
+        val p = de.cplagens.pureheat.data.model.GreyBoxPrior
+        assertEquals(p.SOLAR_SD_SUNNY, RoomPriors.greyBox(RoomProperties(windowDirections = listOf(Direction.N, Direction.SW))).solarSd, 0.0)
+        assertEquals(p.SOLAR_SD_SHADED, RoomPriors.greyBox(RoomProperties(windowDirections = listOf(Direction.N, Direction.E))).solarSd, 0.0)
+        assertEquals(p.SOLAR_SD_SHADED, RoomPriors.greyBox(RoomProperties(windowCount = 0)).solarSd, 0.0)
+        assertEquals(p.SOLAR_SD_UNKNOWN, RoomPriors.greyBox(RoomProperties(areaM2 = 20.0)).solarSd, 0.0)
+    }
+
+    @Test
     fun fittedModelWinsOverProperties() {
         val fitted = ProbeRun.PRIOR.copy(k = 0.05, power = 1.2, deadTimeHours = 2.0, coolingPhases = 5, heatingPhases = 5)
         val (m, source) = ProbeRun.modelFor(fitted, RoomProperties(floorCovering = FloorCovering.CARPET))

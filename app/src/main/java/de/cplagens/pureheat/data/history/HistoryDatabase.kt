@@ -6,6 +6,7 @@
 package de.cplagens.pureheat.data.history
 
 import android.content.Context
+import androidx.room.ColumnInfo
 import androidx.room.Dao
 import androidx.room.Database
 import androidx.room.Entity
@@ -66,6 +67,18 @@ data class ForecastSample(
 )
 
 /**
+ * Hourly global (shortwave) radiation on a horizontal surface from Open-Meteo, in W/m² (since DB v10).
+ * [timestamp] is the **start** of the hour the value is the mean of. Kept like the history (past
+ * hours are overwritten by later fetches), so the grey box can learn the solar gain.
+ */
+@Entity(tableName = "solar_sample")
+data class SolarSample(
+    @PrimaryKey val timestamp: Long,
+    val radiation: Double,
+    val fetchedAt: Long,
+)
+
+/**
  * One heat-up prediction of the probe run (step 5, since DB v5). [strategy] lets other models
  * (grey box, AI in simulation mode) predict side by side with the physics model.
  */
@@ -116,6 +129,12 @@ data class RoomModelEntity(
     val priorPowerSd: Double,
     val priorGain: Double,
     val priorGainSd: Double,
+    /** Solar gain in K/h per kW/m² global radiation (since DB v10; 0 in older versions). */
+    @ColumnInfo(defaultValue = "0") val solar: Double = 0.0,
+    @ColumnInfo(defaultValue = "0") val solarSe: Double = 0.0,
+    @ColumnInfo(defaultValue = "0") val priorSolar: Double = 0.0,
+    /** 0 = the version was fitted without a solar term. */
+    @ColumnInfo(defaultValue = "0") val priorSolarSd: Double = 0.0,
 )
 
 /** Step 6: setback temperature of a room on one weekday (since DB v8); [weekday] is a `Weekday` name. */
@@ -164,6 +183,21 @@ interface HistoryDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertForecast(samples: List<ForecastSample>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertSolar(samples: List<SolarSample>)
+
+    @Query("SELECT * FROM solar_sample WHERE timestamp >= :since ORDER BY timestamp")
+    suspend fun solarSince(since: Long): List<SolarSample>
+
+    @Query("SELECT MAX(fetchedAt) FROM solar_sample")
+    suspend fun lastSolarFetch(): Long?
+
+    @Query("DELETE FROM solar_sample WHERE timestamp < :before")
+    suspend fun deleteSolarBefore(before: Long)
+
+    @Query("DELETE FROM solar_sample")
+    suspend fun clearSolar()
 
     /** Old forecast hours are dropped; past hours are covered by the measured weather_sample. */
     @Query("DELETE FROM forecast_sample WHERE timestamp < :before OR fetchedAt < :olderFetchThan")
@@ -313,8 +347,8 @@ interface HistoryDao {
 
 @Database(
     entities = [RoomSample::class, CircuitSample::class, WeatherSample::class, ForecastSample::class, PredictionEntity::class, RoomModelEntity::class,
-        ComfortDayEntity::class, ComfortWindowEntity::class],
-    version = 9,
+        ComfortDayEntity::class, ComfortWindowEntity::class, SolarSample::class],
+    version = 10,
     exportSchema = false,
 )
 abstract class HistoryDatabase : RoomDatabase() {
@@ -406,11 +440,24 @@ abstract class HistoryDatabase : RoomDatabase() {
             }
         }
 
+        /** v10: solar radiation (Open-Meteo) + solar term of the grey box. */
+        private val MIGRATION_9_10 = object : Migration(9, 10) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `solar_sample` (`timestamp` INTEGER NOT NULL, " +
+                        "`radiation` REAL NOT NULL, `fetchedAt` INTEGER NOT NULL, PRIMARY KEY(`timestamp`))",
+                )
+                for (column in listOf("solar", "solarSe", "priorSolar", "priorSolarSd")) {
+                    db.execSQL("ALTER TABLE `room_model` ADD COLUMN `$column` REAL NOT NULL DEFAULT 0")
+                }
+            }
+        }
+
         fun create(context: Context): HistoryDatabase =
             Room.databaseBuilder(context, HistoryDatabase::class.java, "history.db")
                 .addMigrations(
                     MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7,
-                    MIGRATION_7_8, MIGRATION_8_9,
+                    MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10,
                 )
                 .build()
     }

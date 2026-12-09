@@ -6,6 +6,7 @@
 package de.cplagens.pureheat.data.model
 
 import de.cplagens.pureheat.data.history.RoomSample
+import de.cplagens.pureheat.data.history.SolarSample
 import de.cplagens.pureheat.data.history.WeatherSample
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -35,7 +36,19 @@ class GreyBoxFitterTest {
             ({ i: Int -> blocks[i / 12] })
         },
         outsideOf: (Double) -> Double = { h -> 5 + 5 * sin(2 * PI * h / 24) },
+        solar: Double = 0.0,
+        sunOut: MutableList<SolarSample> = mutableListOf(),
     ): Pair<List<RoomSample>, List<WeatherSample>> {
+        // Sunny and cloudy days in turn; radiation in kW/m², a bell from 8 to 16 h.
+        val peaks = Random(2).let { rnd -> List(days + 1) { listOf(0.1, 0.3, 0.6, 0.8)[rnd.nextInt(4)] } }
+        val sunOf = { h: Double ->
+            val hd = h % 24
+            if (hd in 8.0..16.0) peaks[(h / 24).toInt()] * sin(PI * (hd - 8) / 8) else 0.0
+        }
+        for (hour in 0 until days * 24) {
+            val mean = (0 until 4).map { sunOf(hour + it * stepH) }.average()
+            sunOut += SolarSample(hour * 3_600_000L, mean * 1000, 0)
+        }
         val rooms = mutableListOf<RoomSample>()
         val weather = mutableListOf<WeatherSample>()
         val lagSteps = (lagH / stepH).roundToInt()
@@ -46,7 +59,7 @@ class GreyBoxFitterTest {
             rooms += RoomSample("r", i * stepMs, (t * 10).roundToInt() / 10.0, 21.0, valveOf(i))
             weather += WeatherSample(i * stepMs, out)
             val lagged = if (i >= lagSteps) valveOf(i - lagSteps) else 0.0
-            t += stepH * (-k * (t - out) + p * lagged + g)
+            t += stepH * (-k * (t - out) + p * lagged + g + solar * sunOf(h))
         }
         return rooms to weather
     }
@@ -73,6 +86,32 @@ class GreyBoxFitterTest {
         val m = GreyBoxFitter.fit(GreyBoxFitter.hourly(rooms, weather), GreyBoxPrior(power = 0.4))!!
         assertEquals(0.4, m.power, 0.05)
         assertFalse(m.powerMeasured)
+    }
+
+    @Test
+    fun learnsTheSolarGainFromRadiation() {
+        val sun = mutableListOf<SolarSample>()
+        val (rooms, weather) = simulate(k = 0.03, p = 0.5, g = 0.05, lagH = 1.0, days = 21, solar = 0.6, sunOut = sun)
+        val m = GreyBoxFitter.fit(GreyBoxFitter.hourly(rooms, weather, sun), GreyBoxPrior(solarSd = GreyBoxPrior.SOLAR_SD_SUNNY))!!
+        assertEquals(0.6, m.solar, 0.15)
+        assertEquals(0.03, m.k, 0.01)
+        assertEquals(0.05, m.gain, 0.06)
+        assertTrue(m.solarMeasured)
+        // Without the radiation the sun ends up in g and the fit gets worse.
+        val blind = GreyBoxFitter.fit(GreyBoxFitter.hourly(rooms, weather))!!
+        assertEquals(0.0, blind.solar, 1e-9)
+        assertTrue(blind.rmse > m.rmse)
+    }
+
+    @Test
+    fun hoursWithoutRadiationAreDroppedOnceSolarDataExist() {
+        val sun = mutableListOf<SolarSample>()
+        val (rooms, weather) = simulate(k = 0.03, p = 0.5, g = 0.1, lagH = 1.0, days = 3, sunOut = sun)
+        val withoutDay2 = sun.filterNot { it.timestamp / 3_600_000L in 24L until 48L }
+        val hours = GreyBoxFitter.hourly(rooms, weather, withoutDay2).map { it.hour }
+        assertTrue(hours.none { it in 24L until 48L })
+        assertEquals(48, hours.size)
+        assertEquals(72, GreyBoxFitter.hourly(rooms, weather).size)
     }
 
     @Test

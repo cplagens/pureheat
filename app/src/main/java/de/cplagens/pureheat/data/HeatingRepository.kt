@@ -124,8 +124,10 @@ class HeatingRepository(
 
     /**
      * Piggybacks on the regular fetch (no extra wake-up): at most every [FORECAST_INTERVAL_MS]
-     * one small request (~5 KB) to Open-Meteo with the rounded location. Failures are ignored –
-     * the app then works with the measured outside temperature.
+     * one small request (~5–10 KB) to Open-Meteo with the rounded location. It also brings the
+     * radiation since the last fetch for the grey box's solar term (the very first one the last
+     * [ForecastClient.MAX_PAST_DAYS] days, ~60 KB once). Failures are ignored – the app then works
+     * with the measured outside temperature.
      */
     private suspend fun refreshForecastIfDue(state: HeatingState, now: Long, demo: Boolean) {
         val location = state.location
@@ -133,8 +135,11 @@ class HeatingRepository(
         val last = dao.lastForecastFetch()
         if (last != null && now - last < FORECAST_INTERVAL_MS) return
         runCatching {
-            val samples = if (location == null) this.demo.forecast(now)
-            else forecastClient.hourlyTemperature(location).map { (t, v) -> ForecastSample(t, v, now) }
+            val hours = location?.let {
+                forecastClient.hourly(it, pastDays = ForecastClient.pastDaysFor(dao.lastSolarFetch(), now))
+            }
+            val samples = if (hours == null) this.demo.forecast(now) else ForecastClient.forecastSamples(hours, now)
+            hours?.let { dao.insertSolar(ForecastClient.solarSamples(it, now)) }
             if (samples.isEmpty()) return
             dao.insertForecast(samples)
             dao.pruneForecast(before = now - FORECAST_KEEP_PAST_MS, olderFetchThan = now)
@@ -289,6 +294,7 @@ class HeatingRepository(
      */
     suspend fun refitGreyBoxModels(now: Long = System.currentTimeMillis()) {
         val weather = dao.weatherSamplesSinceOnce(0)
+        val solar = dao.solarSince(0)
         val outsideHumidity = WindowDetector.outsideHumidity(weather)
         for (roomId in dao.roomIds()) {
             if (!GreyBoxTraining.due(dao.lastRoomModelFit(roomId), now)) continue
@@ -299,7 +305,7 @@ class HeatingRepository(
                 else WindowDetector.detect(samples, outsideHumidity)
                 // Same exclusions as the physics model: open windows and hot water are not the heating.
                 val clean = BathingDetector.withoutBathingTimes(WindowDetector.withoutWindowTimes(samples, windows), BathingDetector.detect(samples))
-                GreyBoxTraining.train(GreyBoxFitter.hourly(clean, weather), dao.currentRoomModel(roomId)?.toModel(), RoomPriors.greyBox(properties))
+                GreyBoxTraining.train(GreyBoxFitter.hourly(clean, weather, solar), dao.currentRoomModel(roomId)?.toModel(), RoomPriors.greyBox(properties))
             } ?: continue
             dao.insertRoomModel(result.toEntity(roomId, now))
             if (BuildConfig.DEBUG) Log.d(TAG, "Grey box $roomId: n=${result.model.n} hold-out=${result.holdoutRmse} vs ${result.previousHoldoutRmse}, adopted=${result.adopted}")
@@ -319,6 +325,7 @@ class HeatingRepository(
         dao.clearCircuits()
         dao.clearWeather()
         dao.clearForecast()
+        dao.clearSolar()
         dao.clearPredictions()
         dao.clearRoomModels()
         dao.clearComfortDays()
@@ -481,6 +488,7 @@ class HeatingRepository(
         dao.deleteRoomSamplesBefore(now - RETENTION_MS)
         dao.deleteCircuitSamplesBefore(now - RETENTION_MS)
         dao.deleteWeatherSamplesBefore(now - RETENTION_MS)
+        dao.deleteSolarBefore(now - RETENTION_MS)
     }
 
     private fun Room.toSample(now: Long, faulty: Boolean) = RoomSample(

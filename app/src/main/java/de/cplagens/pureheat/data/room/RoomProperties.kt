@@ -163,11 +163,21 @@ object RoomPriors {
 
     /**
      * Prior of the grey-box fit: the typical values scaled like [model]. The standard deviations
-     * stay as they are, so "measured" means the same in every room.
+     * stay as they are, so "measured" means the same in every room – except the solar term: rooms
+     * with windows to the south/west may gain a lot from the sun, north/east-only rooms hardly.
      */
     fun greyBox(p: RoomProperties?, base: GreyBoxPrior = GreyBoxPrior()): GreyBoxPrior {
         if (p == null || p.isEmpty) return base
-        return base.copy(k = base.k * kFactor(p), power = base.power * powerFactor(p))
+        return base.copy(k = base.k * kFactor(p), power = base.power * powerFactor(p), solarSd = solarSd(p, base.solarSd))
+    }
+
+    private val SUNNY = setOf(Direction.SE, Direction.S, Direction.SW, Direction.W)
+
+    fun solarSd(p: RoomProperties, unknown: Double = GreyBoxPrior.SOLAR_SD_UNKNOWN): Double = when {
+        p.windowCount == 0 -> GreyBoxPrior.SOLAR_SD_SHADED
+        p.windowDirections.any { it in SUNNY } -> GreyBoxPrior.SOLAR_SD_SUNNY
+        p.windowDirections.isNotEmpty() -> GreyBoxPrior.SOLAR_SD_SHADED
+        else -> unknown
     }
 
     fun kFactor(p: RoomProperties): Double {
