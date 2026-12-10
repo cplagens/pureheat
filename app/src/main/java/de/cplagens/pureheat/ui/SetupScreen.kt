@@ -6,6 +6,7 @@
 package de.cplagens.pureheat.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
@@ -64,6 +65,7 @@ fun SetupScreen(
     ha: HaSetupActions,
     onStartDemo: () -> Unit,
     onOpenHelp: () -> Unit,
+    onOpenSourceHelp: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     state.haProposal?.let {
@@ -102,6 +104,10 @@ fun SetupScreen(
                 shape = SegmentedButtonDefaults.itemShape(1, 2),
                 enabled = !state.busy,
             ) { Text(stringResource(R.string.setup_source_ha)) }
+        }
+        // First use: explain the two sources and what each needs before the user picks one.
+        TextButton(onClick = onOpenSourceHelp, contentPadding = PaddingValues(0.dp)) {
+            Text(stringResource(R.string.help_source_link))
         }
         if (useHa) HaFields(state, ha.connect) else CloudFields(state, onRegister)
 

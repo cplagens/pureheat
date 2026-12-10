@@ -32,6 +32,7 @@ import de.cplagens.pureheat.ui.ComfortScreen
 import de.cplagens.pureheat.ui.ComfortViewModel
 import de.cplagens.pureheat.ui.DashboardScreen
 import de.cplagens.pureheat.ui.HelpScreen
+import de.cplagens.pureheat.ui.SourceHelpScreen
 import de.cplagens.pureheat.ui.InfoScreen
 import de.cplagens.pureheat.ui.MainViewModel
 import de.cplagens.pureheat.ui.ProfileScreen
@@ -72,15 +73,21 @@ class MainActivity : AppCompatActivity() {
                     var propertiesRoomId by rememberSaveable { mutableStateOf<String?>(null) }
                     var comfortRoomId by rememberSaveable { mutableStateOf<String?>(null) }
                     var showHelp by rememberSaveable { mutableStateOf(false) }
+                    var showSourceHelp by rememberSaveable { mutableStateOf(false) }
                     var showInfo by rememberSaveable { mutableStateOf(false) }
                     var showSelfCheck by rememberSaveable { mutableStateOf(false) }
                     var showOrder by rememberSaveable { mutableStateOf(false) }
                     var showHaMapping by rememberSaveable { mutableStateOf(false) }
                     val screen = Modifier.padding(padding)
 
+                    if (showSourceHelp) {
+                        BackHandler { showSourceHelp = false }
+                        SourceHelpScreen(onBack = { showSourceHelp = false }, modifier = screen)
+                        return@Scaffold
+                    }
                     if (showHelp) {
                         BackHandler { showHelp = false }
-                        HelpScreen(onBack = { showHelp = false }, modifier = screen)
+                        HelpScreen(onBack = { showHelp = false }, onOpenSourceHelp = { showSourceHelp = true }, modifier = screen)
                         return@Scaffold
                     }
                     when (val s = ui) {
@@ -95,6 +102,7 @@ class MainActivity : AppCompatActivity() {
                             ),
                             viewModel::startDemo,
                             onOpenHelp = { showHelp = true },
+                            onOpenSourceHelp = { showSourceHelp = true },
                             modifier = screen,
                         )
                         is UiState.Dashboard -> {
