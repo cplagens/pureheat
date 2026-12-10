@@ -21,6 +21,12 @@ interface HeatingSource {
 
     suspend fun fetchState(): HeatingState
 
+    /**
+     * Past states at the times [at] (ascending), handed to [sink] in chunks of at most a day so the
+     * caller can store them as they come. Returns false if the source keeps no history (the cloud).
+     */
+    suspend fun history(at: List<Long>, sink: suspend (List<Pair<Long, HeatingState>>) -> Unit): Boolean = false
+
     suspend fun loadProfile(roomId: String, index: String, profileId: String): HeatingProfile
 
     /** Writes the days of [profile]; the caller reads back and compares. */

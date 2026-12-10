@@ -39,6 +39,7 @@ class HistoryWorker(context: Context, params: WorkerParameters) : CoroutineWorke
             FaultNotifier.update(applicationContext, state.faults, background = true)
             // Daily probe run (step 5): preferably while charging, so it costs no battery.
             app.repository.maybeRunProbe(state, System.currentTimeMillis(), isCharging(), foreground = false)
+            app.repository.maybeBackfill()
             val (latest, previous) = app.repository.lastTwoRecordings()
             PollingPolicy.nextDelayMinutes(latest, previous, Calendar.getInstance().get(Calendar.HOUR_OF_DAY))
         } catch (e: kotlinx.coroutines.CancellationException) {

@@ -267,6 +267,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             de.cplagens.pureheat.data.FaultNotifier.update(getApplication(), parsed.faults, background = false)
             // While the app is open the probe run may happen right away if it is due.
             viewModelScope.launch { repository.maybeRunProbe(parsed, System.currentTimeMillis(), charging = false, foreground = true) }
+            // Home Assistant: gaps (and on the first connect the past weeks) from the HA recorder.
+            viewModelScope.launch { repository.maybeBackfill() }
             _ui.update {
                 (it as? UiState.Dashboard)?.copy(
                     state = parsed,

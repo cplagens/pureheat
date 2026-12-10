@@ -57,7 +57,10 @@ import de.cplagens.pureheat.hmip.HeatingProfileCodec
 import de.cplagens.pureheat.hmip.HeatingState
 import de.cplagens.pureheat.hmip.HmipClient
 import de.cplagens.pureheat.hmip.Room
+import de.cplagens.pureheat.ha.HaHistory
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -315,6 +318,47 @@ class HeatingRepository(
         }
     }
 
+    // --- History backfill (Home Assistant, concept phase 4) -----------------------------------
+
+    private val backfillPrefs = context.getSharedPreferences("backfill", Context.MODE_PRIVATE)
+    private val backfillLock = Mutex()
+
+    /**
+     * Fills gaps of the local history from the source's own history (only HA keeps one): on the first
+     * connect up to [BACKFILL_MAX_MS] back, later the times the phone didn't record (off, Doze).
+     * At most every [BACKFILL_INTERVAL_MS]; times already tried are not asked again, so a recorder
+     * that doesn't reach back that far costs nothing. Read-only; failures are retried next time.
+     */
+    suspend fun maybeBackfill(now: Long = System.currentTimeMillis()) {
+        val login = logins.load() as? Login.HomeAssistant ?: return
+        if (now - backfillPrefs.getLong(KEY_BACKFILL_RUN, 0L) < BACKFILL_INTERVAL_MS) return
+        if (!backfillLock.tryLock()) return
+        try {
+            backfillPrefs.edit().putLong(KEY_BACKFILL_RUN, now).apply()
+            val from = maxOf(backfillPrefs.getLong(KEY_BACKFILL_DONE, 0L), now - BACKFILL_MAX_MS)
+            // The last minutes are still being recorded live.
+            val to = now - BACKFILL_GAP_MS
+            val existing = dao.timestampsBetween(from - MIN_SAMPLE_INTERVAL_MS, to + MIN_SAMPLE_INTERVAL_MS)
+            val grid = HaHistory.gapGrid(from, to, existing, BACKFILL_STEP_MS, BACKFILL_GAP_MS, MIN_SAMPLE_INTERVAL_MS)
+            var stored = 0
+            source(login).history(grid) { chunk ->
+                // Logged out meanwhile: don't leave samples behind after clear().
+                check(logins.load() == login) { "logged out" }
+                chunk.forEach { (t, state) -> writeSamples(state, t, backfill = true) }
+                stored += chunk.size
+                chunk.lastOrNull()?.let { backfillPrefs.edit().putLong(KEY_BACKFILL_DONE, it.first).apply() }
+            }
+            if (to > from) backfillPrefs.edit().putLong(KEY_BACKFILL_DONE, to).apply()
+            if (BuildConfig.DEBUG && grid.isNotEmpty()) Log.d(TAG, "Backfill: ${grid.size} grid points, $stored stored")
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            if (BuildConfig.DEBUG) Log.d(TAG, "Backfill failed: $e")
+        } finally {
+            backfillLock.unlock()
+        }
+    }
+
     /** Room samples of the last two recordings (newest first) for [PollingPolicy]. */
     suspend fun lastTwoRecordings(): Pair<List<RoomSample>, List<RoomSample>> {
         val ts = dao.lastTimestamps(2)
@@ -335,6 +379,7 @@ class HeatingRepository(
         dao.clearComfortDays()
         dao.clearComfortWindows()
         probePrefs.edit().clear().apply()
+        backfillPrefs.edit().clear().apply()
         descriptions.clear()
         withContext(Dispatchers.IO) {
             backupDir().deleteRecursively()
@@ -436,11 +481,24 @@ class HeatingRepository(
         if (last != null && now - last < MIN_SAMPLE_INTERVAL_MS) return
         // Logged out while this fetch was in flight: don't leave samples behind after clear().
         if (logins.load() == null) return
+        writeSamples(state, now, backfill = false)
+        dao.deleteRoomSamplesBefore(now - RETENTION_MS)
+        dao.deleteCircuitSamplesBefore(now - RETENTION_MS)
+        dao.deleteWeatherSamplesBefore(now - RETENTION_MS)
+        dao.deleteSolarBefore(now - RETENTION_MS)
+    }
 
+    /**
+     * One recording at [now]. A [backfill] snapshot may miss entities the recorder had no value for:
+     * rooms and weather without any value are skipped instead of stored as empty rows.
+     */
+    private suspend fun writeSamples(state: HeatingState, now: Long, backfill: Boolean) {
         // While a valve or device of a room is faulty its valve value says nothing (stuck open at "0"):
         // store it as unknown, so the grey box skips those hours (it drops hours with a null valve).
         val untrusted = Faults.untrustedRooms(state)
-        dao.insertRooms(state.rooms.map { it.toSample(now, it.id in untrusted) })
+        val rooms = if (!backfill) state.rooms
+        else state.rooms.filter { it.actualTemperature != null || it.setPointTemperature != null || it.humidity != null }
+        dao.insertRooms(rooms.map { it.toSample(now, it.id in untrusted) })
         val circuits = state.rooms.flatMap { it.circuits } + state.unassignedCircuits
         dao.insertCircuits(
             circuits.distinctBy { it.deviceId to it.channelIndex }
@@ -450,11 +508,7 @@ class HeatingRepository(
         val outsideRh = state.outsideHumidity
         val vapour = state.outsideVapour
             ?: if (outsideTemp != null && outsideRh != null) WindowDetector.absoluteHumidity(outsideTemp, outsideRh) else null
-        dao.insertWeather(WeatherSample(now, outsideTemp, vapour))
-        dao.deleteRoomSamplesBefore(now - RETENTION_MS)
-        dao.deleteCircuitSamplesBefore(now - RETENTION_MS)
-        dao.deleteWeatherSamplesBefore(now - RETENTION_MS)
-        dao.deleteSolarBefore(now - RETENTION_MS)
+        if (!backfill || outsideTemp != null || vapour != null) dao.insertWeather(WeatherSample(now, outsideTemp, vapour))
     }
 
     private fun Room.toSample(now: Long, faulty: Boolean) = RoomSample(
@@ -477,6 +531,14 @@ class HeatingRepository(
         // Keep a few past hours so the probe run (step 5) can compare forecast and measurement.
         const val FORECAST_KEEP_PAST_MS = 6 * 3_600_000L
         const val MIN_SAMPLE_INTERVAL_MS = 4 * 60 * 1000L
+        const val KEY_BACKFILL_RUN = "last_run"
+        const val KEY_BACKFILL_DONE = "done_until"
+        const val BACKFILL_INTERVAL_MS = 30 * 60 * 1000L
+        // The HA recorder keeps 10 days by default; some keep more, and the grey box likes it.
+        const val BACKFILL_MAX_MS = 30 * 24 * 3_600_000L
+        // Longer than the 15-minute background rhythm, so normal operation never triggers a request.
+        const val BACKFILL_GAP_MS = 20 * 60 * 1000L
+        const val BACKFILL_STEP_MS = 5 * 60 * 1000L
         // Two years: training data for a later AI/grey-box model in simulation mode (whole heating
         // seasons). Measured ~120 KB/day → roughly 90 MB after two years.
         const val RETENTION_MS = 730 * 24 * 60 * 60 * 1000L

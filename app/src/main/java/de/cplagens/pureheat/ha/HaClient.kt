@@ -24,6 +24,7 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
+import java.time.Instant
 
 /**
  * Minimal Home Assistant REST client: reads `/api/states` and calls a fixed set of services.
@@ -47,6 +48,28 @@ class HaClient(
     /** All entity states. Filtering happens on the client (`/api/states` has no server filter). */
     suspend fun states(): JsonArray =
         json.parseToJsonElement(request(get("api/states"), R.string.ctx_state)).jsonArray
+
+    /**
+     * Recorder history of [entityIds] between [start] and [end] (read-only): one list per entity,
+     * starting with its state at [start]. Without [attributes] the minimal response (state +
+     * time only) keeps sensor histories small; climates need the attributes (temperatures).
+     */
+    suspend fun history(start: Instant, end: Instant, entityIds: Collection<String>, attributes: Boolean): JsonArray {
+        if (entityIds.isEmpty()) return JsonArray(emptyList())
+        val url = baseUrl.newBuilder().addPathSegments("api/history/period").addPathSegment(start.toString())
+            .addQueryParameter("filter_entity_id", entityIds.joinToString(","))
+            .addQueryParameter("end_time", end.toString())
+            // Attribute-only changes (a climate's current temperature) are "insignificant" otherwise.
+            .addQueryParameter("significant_changes_only", "0")
+            .apply {
+                if (!attributes) {
+                    addQueryParameter("minimal_response", null)
+                    addQueryParameter("no_attributes", null)
+                }
+            }
+            .build()
+        return json.parseToJsonElement(request(Request.Builder().url(url).get(), R.string.ctx_state)).jsonArray
+    }
 
     /**
      * Calls `<domain>.<service>` with [data]. [returnResponse] for services that answer (e.g.

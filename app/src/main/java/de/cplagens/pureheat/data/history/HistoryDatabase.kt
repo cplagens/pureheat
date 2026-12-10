@@ -241,6 +241,9 @@ interface HistoryDao {
     suspend fun lastTimestamp(): Long?
 
     /** Timestamps of the most recent recordings, newest first. */
+    @Query("SELECT DISTINCT timestamp FROM room_sample WHERE timestamp >= :from AND timestamp <= :to ORDER BY timestamp")
+    suspend fun timestampsBetween(from: Long, to: Long): List<Long>
+
     @Query("SELECT DISTINCT timestamp FROM room_sample ORDER BY timestamp DESC LIMIT :n")
     suspend fun lastTimestamps(n: Int): List<Long>
 
