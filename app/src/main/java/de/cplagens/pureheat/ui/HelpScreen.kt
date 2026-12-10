@@ -5,6 +5,7 @@
  */
 package de.cplagens.pureheat.ui
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -32,12 +33,23 @@ import de.cplagens.pureheat.SupportLinks
 @androidx.compose.ui.tooling.preview.Preview(name = "en", locale = "en", widthDp = 360, heightDp = 900)
 @Composable
 private fun HelpScreenPreview() {
-    androidx.compose.material3.Surface { HelpScreen(onBack = {}) }
+    androidx.compose.material3.Surface { HelpScreen(onBack = {}, onOpenSourceHelp = {}) }
+}
+
+/** One titled section of a help page. */
+@Composable
+internal fun HelpCard(@StringRes title: Int, @StringRes text: Int) {
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(stringResource(title), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(text), style = MaterialTheme.typography.bodyMedium)
+        }
+    }
 }
 
 /** Guide and explanation: what the app shows, how to read it and what it can't know. */
 @Composable
-fun HelpScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
+fun HelpScreen(onBack: () -> Unit, onOpenSourceHelp: () -> Unit, modifier: Modifier = Modifier) {
     val sections = listOf(
         R.string.help_start_title to R.string.help_start_text,
         R.string.help_overview_title to R.string.help_overview_text,
@@ -67,15 +79,11 @@ fun HelpScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 Text(stringResource(R.string.help_title), style = MaterialTheme.typography.titleLarge)
             }
             Text(stringResource(R.string.help_intro), style = MaterialTheme.typography.bodyMedium)
-        }
-        items(sections) { (title, text) ->
-            Card(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(stringResource(title), style = MaterialTheme.typography.titleMedium)
-                    Text(stringResource(text), style = MaterialTheme.typography.bodyMedium)
-                }
+            TextButton(onClick = onOpenSourceHelp, contentPadding = PaddingValues(0.dp)) {
+                Text(stringResource(R.string.help_source_link))
             }
         }
+        items(sections) { (title, text) -> HelpCard(title, text) }
         // Open source: link to the repository (issues, contributions, licence).
         item {
             val uri = LocalUriHandler.current
