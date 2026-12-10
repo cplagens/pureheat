@@ -665,4 +665,5 @@
     <string name="ha_mapping_outside_temperature">室外温度</string>
     <string name="ha_mapping_outside_humidity">室外湿度</string>
     <string name="ha_mapping_none">无</string>
+    <string name="ha_profiles_unavailable">每周配置文件和手动模式暂时无法通过 Home Assistant 使用。</string>
 </resources>

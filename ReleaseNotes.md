@@ -10,7 +10,7 @@ Newest version on top. The version is the git tag of the release (`vX.Y.Z`, see 
 - Setup: connect via Home Assistant (Homematic(IP) Local, https, access token) as an alternative to
   the cloud; self-signed certificates are trusted only after you confirm the fingerprint.
   "Assignment" on the dashboard assigns the floor heating circuits to rooms and picks the outside
-  sensors.
+  sensors. Weekly profiles and manual mode stay cloud-only for now (hint on the dashboard).
 - Room model learns the sun: the solar radiation (Open-Meteo, same rounded location) goes into the
   model, so rooms with south or west windows are no longer mistaken for rooms that heat badly.
   The room model card shows how much the sun warms the room.

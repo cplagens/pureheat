@@ -25,7 +25,9 @@ import de.cplagens.pureheat.ha.CertFingerprint
 import de.cplagens.pureheat.ha.HaClient
 import de.cplagens.pureheat.ha.HaCredentials
 import de.cplagens.pureheat.ha.HaHttp
+import de.cplagens.pureheat.data.source.HomeAssistantSource
 import de.cplagens.pureheat.data.source.Login
+import de.cplagens.pureheat.data.source.SourceCapabilities
 import de.cplagens.pureheat.ha.HaMapping
 import de.cplagens.pureheat.ha.HaStateMapper
 import de.cplagens.pureheat.hmip.HeatingState
@@ -72,7 +74,11 @@ sealed interface UiState {
         val demo: Boolean = false,
         /** Data via Home Assistant: the dashboard offers the mapping screen. */
         val homeAssistant: Boolean = false,
-    ) : UiState
+    ) : UiState {
+        /** Which features the screens may offer for the current source. */
+        val capabilities: SourceCapabilities
+            get() = if (homeAssistant) HomeAssistantSource.CAPABILITIES else SourceCapabilities.ALL
+    }
 }
 
 class MainViewModel(app: Application) : AndroidViewModel(app) {

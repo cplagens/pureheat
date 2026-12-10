@@ -99,10 +99,12 @@ class MainActivity : AppCompatActivity() {
                         )
                         is UiState.Dashboard -> {
                             val rooms = s.state?.rooms.orEmpty()
-                            val profileRoom = rooms.firstOrNull { it.id == profileRoomId }
+                            // Profile and comfort screens need profiles from the source (not via Home Assistant yet).
+                            val profiles = s.capabilities.readProfiles
+                            val profileRoom = rooms.firstOrNull { it.id == profileRoomId }?.takeIf { profiles }
                             val historyRoom = rooms.firstOrNull { it.id == historyRoomId }
                             val propertiesRoom = rooms.firstOrNull { it.id == propertiesRoomId }
-                            val comfortRoom = rooms.firstOrNull { it.id == comfortRoomId }
+                            val comfortRoom = rooms.firstOrNull { it.id == comfortRoomId }?.takeIf { profiles }
                             when {
                                 showHaMapping && s.homeAssistant -> {
                                     val mappingVm = viewModel(key = "ha-mapping") { HaMappingViewModel(application) }

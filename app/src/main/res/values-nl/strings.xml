@@ -668,4 +668,5 @@
     <string name="ha_mapping_outside_temperature">Buitentemperatuur</string>
     <string name="ha_mapping_outside_humidity">Buitenvochtigheid</string>
     <string name="ha_mapping_none">Geen</string>
+    <string name="ha_profiles_unavailable">Weekprofielen en handmatige modus zijn nog niet beschikbaar via Home Assistant.</string>
 </resources>

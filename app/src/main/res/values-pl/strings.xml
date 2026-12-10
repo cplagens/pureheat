@@ -674,4 +674,5 @@
     <string name="ha_mapping_outside_temperature">Temperatura zewnętrzna</string>
     <string name="ha_mapping_outside_humidity">Wilgotność zewnętrzna</string>
     <string name="ha_mapping_none">Brak</string>
+    <string name="ha_profiles_unavailable">Profile tygodniowe i tryb ręczny nie są jeszcze dostępne przez Home Assistant.</string>
 </resources>

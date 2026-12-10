@@ -104,6 +104,9 @@ fun DashboardScreen(
                     TextButton(onClick = onOpenHaMapping, contentPadding = PaddingValues(0.dp)) { Text(stringResource(R.string.ha_mapping)) }
                 }
             }
+            if (!state.capabilities.readProfiles) {
+                Text(stringResource(R.string.ha_profiles_unavailable), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             if (state.demo) {
                 Text(stringResource(R.string.demo_banner), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.tertiary)
             }
@@ -129,7 +132,7 @@ fun DashboardScreen(
                 state.history[room.id],
                 state.insights[room.id],
                 state.lastUpdated ?: System.currentTimeMillis(),
-                onOpenProfile = { onOpenProfile(room.id) },
+                onOpenProfile = { onOpenProfile(room.id) }.takeIf { state.capabilities.readProfiles },
                 onOpenHistory = { onOpenHistory(room.id) },
                 faults = faults,
                 onOpenFault = { openFault = it },
@@ -156,7 +159,8 @@ private fun RoomCard(
     history: RoomHistory?,
     insight: RoomInsight?,
     now: Long,
-    onOpenProfile: () -> Unit,
+    /** Null when the source can't read profiles (Home Assistant for now). */
+    onOpenProfile: (() -> Unit)?,
     onOpenHistory: () -> Unit,
     faults: List<Fault>,
     onOpenFault: (Fault) -> Unit,
@@ -228,7 +232,7 @@ private fun RoomCard(
             }
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 TextButton(onClick = onOpenHistory, contentPadding = PaddingValues(0.dp)) { Text(stringResource(R.string.history_link)) }
-                if (room.profiles.isNotEmpty()) {
+                if (onOpenProfile != null && room.profiles.isNotEmpty()) {
                     TextButton(onClick = onOpenProfile, contentPadding = PaddingValues(0.dp)) {
                         Text(stringResource(R.string.profile_link))
                     }

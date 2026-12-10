@@ -665,4 +665,5 @@
     <string name="ha_mapping_outside_temperature">外気温</string>
     <string name="ha_mapping_outside_humidity">外気湿度</string>
     <string name="ha_mapping_none">なし</string>
+    <string name="ha_profiles_unavailable">週間プロファイルと手動モードは、Home Assistant 経由ではまだ利用できません。</string>
 </resources>

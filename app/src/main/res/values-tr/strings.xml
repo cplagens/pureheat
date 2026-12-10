@@ -668,4 +668,5 @@
     <string name="ha_mapping_outside_temperature">Dış sıcaklık</string>
     <string name="ha_mapping_outside_humidity">Dış nem</string>
     <string name="ha_mapping_none">Yok</string>
+    <string name="ha_profiles_unavailable">Haftalık profiller ve manuel mod henüz Home Assistant üzerinden kullanılamıyor.</string>
 </resources>
