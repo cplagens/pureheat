@@ -65,4 +65,39 @@ class HaMappingEditTest {
         assertNull(temps[2].value)
         assertEquals(listOf("sensor.hum"), HaMappingEdit.sensors(s, HaSensorKind.HUMIDITY).map { it.entityId })
     }
+
+    @Test
+    fun restoreWithoutSavedKeepsBase() {
+        assertEquals(mapping, HaMappingEdit.restore(mapping, null))
+    }
+
+    @Test
+    fun restoreTakesSavedRoomsForKnownThermostatsOnly() {
+        val proposal = HaMapping(
+            rooms = listOf(HaRoom("A:1", "Bad"), HaRoom("B:1", "Küche", listOf("F:2")), HaRoom("C:1", "Hall")),
+            outsideHumidity = "sensor.hum",
+        )
+        val saved = mapping.copy(
+            rooms = mapping.rooms + HaRoom("Z:1", "Gone", listOf("F:9")),
+            outsideTemperature = "sensor.out",
+        )
+        val r = HaMappingEdit.restore(proposal, saved)
+        assertEquals(
+            listOf(
+                HaRoom("A:1", "Bath", listOf("F:2", "F:10")),
+                HaRoom("B:1", "Kitchen", listOf("F:4")),
+                HaRoom("C:1", "Hall"),
+            ),
+            r.rooms,
+        )
+        assertEquals("sensor.out", r.outsideTemperature)
+        assertEquals("sensor.hum", r.outsideHumidity)
+    }
+
+    @Test
+    fun restoreRemovesSavedCircuitsFromUnsavedRooms() {
+        val base = HaMapping(rooms = listOf(HaRoom("A:1", "Bath"), HaRoom("C:1", "Hall", listOf("F:2", "F:7"))))
+        val r = HaMappingEdit.restore(base, mapping)
+        assertEquals(listOf("F:7"), r.rooms.single { it.climate == "C:1" }.circuits)
+    }
 }

@@ -22,7 +22,7 @@ class PureHeatApp : Application() {
     private val database by lazy { HistoryDatabase.create(this) }
     val repository by lazy { HeatingRepository(this, logins, database.dao()) }
     val viewSettings by lazy { ViewSettings(this) }
-    val dataTransfer by lazy { DataTransfer(database.dao(), repository.descriptions, viewSettings) }
+    val dataTransfer by lazy { DataTransfer(database.dao(), repository.descriptions, viewSettings, logins) }
 
     override fun onCreate() {
         super.onCreate()

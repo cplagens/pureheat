@@ -11,6 +11,7 @@ import de.cplagens.pureheat.data.demo.DemoHome
 import de.cplagens.pureheat.ha.HaCredentialStore
 import de.cplagens.pureheat.ha.HaCredentials
 import de.cplagens.pureheat.ha.HaMapping
+import de.cplagens.pureheat.ha.HaMappingEdit
 import de.cplagens.pureheat.ha.HaMappingStore
 
 /** The active data source with what it needs to connect. At most one is stored at a time. */
@@ -56,6 +57,20 @@ class LoginStore(
     /** Mapping screen: replaces the mapping of the stored Home Assistant login (no-op without one). */
     fun saveHaMapping(mapping: HaMapping) {
         if (ha.load() != null && mapping.rooms.isNotEmpty()) haMapping.save(mapping)
+    }
+
+    /** The stored mapping, also without a Home Assistant login (restored from an export). */
+    fun haMapping(): HaMapping? = haMapping.load()
+
+    /**
+     * Import: with a Home Assistant login the saved mapping is laid over the current one (only
+     * known thermostats); without one it is kept as is for the next setup. Cleared on logout and
+     * on a cloud login.
+     */
+    fun restoreHaMapping(saved: HaMapping) {
+        val current = if (ha.load() != null) haMapping.load() else null
+        val merged = current?.let { HaMappingEdit.restore(it, saved) } ?: saved
+        if (merged.rooms.isNotEmpty()) haMapping.save(merged)
     }
 
     fun clear() {

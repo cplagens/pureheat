@@ -10,6 +10,8 @@ import de.cplagens.pureheat.data.ViewSettings
 import de.cplagens.pureheat.data.history.HistoryDao
 import de.cplagens.pureheat.data.room.RoomDescription
 import de.cplagens.pureheat.data.room.RoomDescriptionStore
+import de.cplagens.pureheat.data.source.LoginStore
+import de.cplagens.pureheat.ha.HaMapping
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
@@ -38,6 +40,8 @@ data class SettingsBackup(
     val hiddenSections: List<String> = emptyList(),
     val roomOrder: List<String> = emptyList(),
     val roomDescriptions: Map<String, RoomDescription> = emptyMap(),
+    /** Home Assistant room/circuit/outside-sensor mapping (channel addresses, no URL or token). */
+    val haMapping: HaMapping? = null,
 ) {
     companion object {
         const val FORMAT = 1
@@ -55,6 +59,7 @@ class DataTransfer(
     private val dao: HistoryDao,
     private val descriptions: RoomDescriptionStore,
     private val view: ViewSettings,
+    private val logins: LoginStore,
 ) {
     private val json = Json { ignoreUnknownKeys = true; prettyPrint = true; encodeDefaults = true }
 
@@ -157,6 +162,7 @@ class DataTransfer(
             hidden = s.hiddenSections.mapNotNull { name -> DetailSection.entries.firstOrNull { it.name == name } }.toSet(),
             roomOrder = s.roomOrder,
         )
+        s.haMapping?.let(logins::restoreHaMapping)
     }
 
     private fun settings(now: Long, appVersion: String, language: String) = SettingsBackup(
@@ -166,6 +172,7 @@ class DataTransfer(
         hiddenSections = view.hidden.value.map { it.name },
         roomOrder = view.roomOrder.value,
         roomDescriptions = descriptions.all.value,
+        haMapping = logins.haMapping(),
     )
 
     private suspend inline fun slices(first: Long, now: Long, block: suspend (Long, Long) -> Unit) {
@@ -180,7 +187,7 @@ class DataTransfer(
     private fun readme(now: Long, appVersion: String) = """
         PureHeat export (${java.time.Instant.ofEpochMilli(now)}, app $appVersion)
 
-        settings.json     settings (room descriptions, view, language) – no access data
+        settings.json     settings (room descriptions, view, language, Home Assistant mapping) – no access data
         room_names.csv    room id -> name at export time
         rooms.csv         per room: actual/target temperature (°C), valve 0..1, humidity (%RH)
         circuits.csv      per floor heating channel: valve 0..1

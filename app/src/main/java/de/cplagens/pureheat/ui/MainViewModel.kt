@@ -29,6 +29,7 @@ import de.cplagens.pureheat.data.source.HomeAssistantSource
 import de.cplagens.pureheat.data.source.Login
 import de.cplagens.pureheat.data.source.SourceCapabilities
 import de.cplagens.pureheat.ha.HaMapping
+import de.cplagens.pureheat.ha.HaMappingEdit
 import de.cplagens.pureheat.ha.HaStateMapper
 import de.cplagens.pureheat.hmip.HeatingState
 import de.cplagens.pureheat.hmip.HmipClient
@@ -189,7 +190,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             try {
                 val states = HaClient(creds.baseUrl, creds.token, HaHttp.client(creds.pin)).states()
-                val proposal = HaStateMapper.propose(states)
+                // A mapping restored from an export keeps its circuit assignments for known thermostats.
+                val proposal = HaMappingEdit.restore(HaStateMapper.propose(states), logins.haMapping())
                 _ui.value = if (proposal.rooms.isEmpty()) {
                     haPending = null
                     UiState.Setup(error = UiText.Res(R.string.setup_ha_no_thermostats))

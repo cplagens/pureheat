@@ -20,6 +20,26 @@ enum class HaSensorKind(val deviceClass: String, val units: Set<String>) {
 /** Edits of the [HaMapping] on the mapping screen. Pure Kotlin. */
 object HaMappingEdit {
 
+    /**
+     * Lays a [saved] mapping (from an export) over [base] (a fresh proposal or the current mapping):
+     * rooms of [base] whose thermostat is in [saved] get the saved label and circuits; rooms only
+     * in [saved] are dropped (thermostat not in this HA), rooms only in [base] stay as they are.
+     * A circuit stays in one room only (the saved assignment wins). Outside sensors: saved first.
+     */
+    fun restore(base: HaMapping, saved: HaMapping?): HaMapping {
+        if (saved == null) return base
+        val byClimate = saved.rooms.associateBy { it.climate }
+        val savedCircuits = base.rooms.mapNotNull { byClimate[it.climate] }.flatMap { it.circuits }.toSet()
+        return HaMapping(
+            rooms = base.rooms.map { r ->
+                byClimate[r.climate]?.let { s -> r.copy(label = s.label, circuits = s.circuits) }
+                    ?: r.copy(circuits = r.circuits - savedCircuits)
+            },
+            outsideTemperature = saved.outsideTemperature ?: base.outsideTemperature,
+            outsideHumidity = saved.outsideHumidity ?: base.outsideHumidity,
+        )
+    }
+
     /** The room (climate address) a circuit is assigned to, or null. */
     fun roomOf(mapping: HaMapping, circuit: String): String? =
         mapping.rooms.firstOrNull { circuit in it.circuits }?.climate
