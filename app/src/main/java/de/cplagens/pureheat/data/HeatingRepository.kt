@@ -17,6 +17,7 @@ import de.cplagens.pureheat.data.history.CircuitSample
 import de.cplagens.pureheat.data.history.HistoryDao
 import de.cplagens.pureheat.data.history.RoomModelEntity
 import de.cplagens.pureheat.data.history.RoomSample
+import de.cplagens.pureheat.data.history.SolarSample
 import de.cplagens.pureheat.data.history.WeatherSample
 import de.cplagens.pureheat.data.history.ForecastSample
 import de.cplagens.pureheat.data.history.BathingDetector
@@ -156,6 +157,9 @@ class HeatingRepository(
 
     fun forecastSince(since: Long): Flow<List<ForecastSample>> = dao.forecastSince(since)
 
+    /** Hourly radiation (W/m², past and forecast) since [since]. */
+    suspend fun solarSince(since: Long): List<SolarSample> = dao.solarSince(since)
+
     // --- Probe run (step 5) -----------------------------------------------------------------
 
     private val probePrefs = context.getSharedPreferences("probe", Context.MODE_PRIVATE)
@@ -202,6 +206,8 @@ class HeatingRepository(
             forecast.minByOrNull { kotlin.math.abs(it.timestamp - t) }
                 ?.takeIf { kotlin.math.abs(it.timestamp - t) <= 2 * 3_600_000L }?.temperature ?: fallbackOutside
         }
+        // Forecast radiation for the grey box's sun term (0 where none was fetched).
+        val radiationAt = GreyBoxFitter.radiationAt(dao.solarSince(now - 3_600_000L))
         val predictions = state.rooms.flatMap { room ->
             val temp = room.actualTemperature ?: return@flatMap emptyList()
             val ref = room.profiles.firstOrNull { it.index == room.activeProfile } ?: return@flatMap emptyList()
@@ -225,7 +231,7 @@ class HeatingRepository(
             // Side by side: the grey box in use (after its first weekly fit); "starting values" while k or P is only estimated.
             val greyBox = dao.currentRoomModel(room.id)?.toModel()?.let { gb ->
                 val src = if (gb.kMeasured && gb.powerMeasured) ModelSource.FIT else ModelSource.PRIOR
-                ProbeRun.predictGreyBox(gb, temp, now, profile.days, zone, outsideAt).map { entity(it, Strategy.GREYBOX, src) }
+                ProbeRun.predictGreyBox(gb, temp, now, profile.days, zone, outsideAt, radiationAt).map { entity(it, Strategy.GREYBOX, src) }
             }.orEmpty()
             physics + greyBox
         }

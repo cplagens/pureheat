@@ -34,6 +34,7 @@ import de.cplagens.pureheat.data.history.PredictionEntity
 import de.cplagens.pureheat.data.probe.ProbeScore
 import de.cplagens.pureheat.data.probe.Strategy
 import kotlinx.coroutines.launch
+import de.cplagens.pureheat.data.model.GreyBoxFitter
 import de.cplagens.pureheat.data.model.RoomInsight
 import de.cplagens.pureheat.data.model.RoomOutlook
 import de.cplagens.pureheat.data.model.SimParams
@@ -170,6 +171,7 @@ class RoomDetailViewModel(app: Application, private val roomId: String) : Androi
         val profile = repository.loadProfile(room.id, ref.index, ref.profileId)
         val now = System.currentTimeMillis()
         val forecast = repository.forecastSince(now - 3_600_000L).first()
+        val radiation = GreyBoxFitter.radiationAt(repository.solarSince(now - 3_600_000L))
         val fallback = insight.outside ?: 5.0
         val zone = ZoneId.systemDefault()
         return RoomOutlook.build(
@@ -184,6 +186,7 @@ class RoomDetailViewModel(app: Application, private val roomId: String) : Androi
             },
             stepError = stepError,
             zone = zone,
+            radiationAt = radiation,
         )
     }
 

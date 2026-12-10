@@ -31,7 +31,10 @@ data class RoomOutlook(
         const val BAND_HOURS = 12
         private const val HOUR_MS = 3_600_000L
 
-        /** [stepError]: the model's 1-h prediction error in K (hold-out week); null = no band. */
+        /**
+         * [stepError]: the model's 1-h prediction error in K (hold-out week); null = no band.
+         * [radiationAt]: forecast radiation in kW/m² for the grey box's sun term.
+         */
         fun build(
             active: ActiveModel,
             comparison: SimParams?,
@@ -41,9 +44,10 @@ data class RoomOutlook(
             outsideAt: (Long) -> Double,
             stepError: Double? = null,
             zone: ZoneId = ZoneId.systemDefault(),
+            radiationAt: (Long) -> Double = { 0.0 },
         ): RoomOutlook {
             val end = Instant.ofEpochMilli(now).atZone(zone).toLocalDate().plusDays(2).atStartOfDay(zone).toInstant().toEpochMilli()
-            val run: (SimParams) -> List<SimPoint> = { ModelCurve.simulate(it, startTemperature, now, end, setPointAt, outsideAt) }
+            val run: (SimParams) -> List<SimPoint> = { ModelCurve.simulate(it, startTemperature, now, end, setPointAt, outsideAt, radiationAt) }
             val points = run(active.params)
             return RoomOutlook(
                 now = now,

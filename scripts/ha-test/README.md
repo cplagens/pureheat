@@ -25,3 +25,7 @@ in the LAN).
    The certificate comes from Caddy's internal CA (`data/caddy/pki/authorities/local/root.crt`).
 
 Reset: `down`, then delete `data/`.
+
+Devices missing in HA (no `climate.*`)? Homematic(IP) Local may hold them as "new devices" waiting
+for confirmation: Settings → Repairs → confirm each device (or `POST /api/repairs/issues/fix` with
+`handler` `homematicip_local` and the `devices_delayed|…` issue id, then post `{}` to the flow).

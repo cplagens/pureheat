@@ -67,8 +67,11 @@ class ProbeRunTest {
             k = 0.02, power = 0.8, gain = gain, lagHours = 1, kSe = 0.001, powerSe = 0.01, gainSe = 0.01,
             rmse = 0.05, n = 500, prior = GreyBoxPrior(),
         )
-        val without = ProbeRun.predictGreyBox(greyBox(0.0), 19.0, monday, days, zone) { 5.0 }.single()
-        val with = ProbeRun.predictGreyBox(greyBox(0.2), 19.0, monday, days, zone) { 5.0 }.single()
+        val without = ProbeRun.predictGreyBox(greyBox(0.0), 19.0, monday, days, zone, outsideAt = { 5.0 }).single()
+        val with = ProbeRun.predictGreyBox(greyBox(0.2), 19.0, monday, days, zone, outsideAt = { 5.0 }).single()
+        // The forecast sun acts like g while it shines (S = 0.4 K/h per kW/m² × 0.5 kW/m²).
+        val sunny = ProbeRun.predictGreyBox(greyBox(0.0).copy(solar = 0.4), 19.0, monday, days, zone, { 5.0 }) { 0.5 }.single()
+        assertEquals(with, sunny)
         // Without g it is the physics model with the lag as dead time.
         val physics = ProbeRun.predict(model, 19.0, monday, days, zone) { 5.0 }.single()
         assertEquals(physics, without)

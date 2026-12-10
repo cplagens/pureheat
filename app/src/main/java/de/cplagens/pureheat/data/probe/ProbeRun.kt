@@ -105,10 +105,13 @@ object ProbeRun {
     ): List<HeatUpPrediction> {
         val k = model.k ?: return emptyList()
         val p = model.power ?: return emptyList()
-        return predict(k, p, model.deadTimeHours ?: 0.0, 0.0, startTemperature, now, days, zone, outsideAt)
+        return predict(k, p, model.deadTimeHours ?: 0.0, 0.0, 0.0, startTemperature, now, days, zone, outsideAt) { 0.0 }
     }
 
-    /** Same as [predict] with the grey-box model: its lag is the dead time, g heats all the time. */
+    /**
+     * Same as [predict] with the grey-box model: its lag is the dead time, g heats all the time,
+     * S with the forecast radiation [radiationAt] (kW/m²).
+     */
     fun predictGreyBox(
         model: GreyBoxModel,
         startTemperature: Double,
@@ -116,22 +119,25 @@ object ProbeRun {
         days: Map<Weekday, ProfileDay>,
         zone: ZoneId,
         outsideAt: (Long) -> Double,
+        radiationAt: (Long) -> Double = { 0.0 },
     ): List<HeatUpPrediction> =
-        predict(model.k, model.power, model.lagHours.toDouble(), model.gain, startTemperature, now, days, zone, outsideAt)
+        predict(model.k, model.power, model.lagHours.toDouble(), model.gain, model.solar, startTemperature, now, days, zone, outsideAt, radiationAt)
 
     private fun predict(
         k: Double,
         p: Double,
         deadTimeHours: Double,
         gain: Double,
+        solar: Double,
         startTemperature: Double,
         now: Long,
         days: Map<Weekday, ProfileDay>,
         zone: ZoneId,
         outsideAt: (Long) -> Double,
+        radiationAt: (Long) -> Double,
     ): List<HeatUpPrediction> {
         val sp: (Long) -> Double? = { setPointAt(days, it, zone) }
-        val sim = RoomSimulator.simulate(k, p, deadTimeHours, startTemperature, now, now + HORIZON_MS + REACH_WINDOW_MS, sp, outsideAt, gain)
+        val sim = RoomSimulator.simulate(k, p, deadTimeHours, startTemperature, now, now + HORIZON_MS + REACH_WINDOW_MS, sp, outsideAt, gain, solar, radiationAt)
 
         val result = mutableListOf<HeatUpPrediction>()
         var t = now - now % GRID_MS + GRID_MS

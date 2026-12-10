@@ -6,7 +6,14 @@
 package de.cplagens.pureheat.data.model
 
 /** Parameters of either model as [RoomSimulator] needs them. */
-data class SimParams(val k: Double, val power: Double, val deadTimeHours: Double, val gain: Double = 0.0) {
+data class SimParams(
+    val k: Double,
+    val power: Double,
+    val deadTimeHours: Double,
+    val gain: Double = 0.0,
+    /** Grey box's sun term in K/h per kW/m²; 0 for the physics model. */
+    val solar: Double = 0.0,
+) {
     companion object {
         /** Physics model; null while it is still learning (same as the card's text). */
         fun of(model: RoomModel): SimParams? {
@@ -16,7 +23,7 @@ data class SimParams(val k: Double, val power: Double, val deadTimeHours: Double
             return SimParams(k, power, model.deadTimeHours ?: DEFAULT_DEAD_TIME_HOURS)
         }
 
-        fun of(model: GreyBoxModel) = SimParams(model.k, model.power, model.lagHours.toDouble(), model.gain)
+        fun of(model: GreyBoxModel) = SimParams(model.k, model.power, model.lagHours.toDouble(), model.gain, model.solar)
 
         /** Same default as the probe run's starting values. */
         private const val DEFAULT_DEAD_TIME_HOURS = 1.5
@@ -67,6 +74,7 @@ object ModelCurve {
         end: Long,
         setPointAt: (Long) -> Double?,
         outsideAt: (Long) -> Double,
+        radiationAt: (Long) -> Double = { 0.0 },
     ): List<SimPoint> = RoomSimulator.simulate(
         k = params.k,
         power = params.power,
@@ -77,5 +85,7 @@ object ModelCurve {
         setPointAt = setPointAt,
         outsideAt = outsideAt,
         gain = params.gain,
+        solar = params.solar,
+        radiationAt = radiationAt,
     )
 }

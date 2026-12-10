@@ -169,6 +169,17 @@ object GreyBoxFitter {
         }.sortedBy { it.hour }
     }
 
+    /**
+     * Radiation lookup for simulations: kW/m² of the hour containing the time (forecast hours of
+     * `solar_sample` included), 0 where no value exists – the same as a model without sun.
+     */
+    fun radiationAt(solar: List<SolarSample>): (Long) -> Double {
+        if (solar.isEmpty()) return { 0.0 }
+        val byHour = solar.groupBy { it.timestamp / HOUR_MS }
+            .mapValues { (_, rs) -> rs.map { it.radiation }.average() / 1000.0 }
+        return { t -> byHour[t / HOUR_MS] ?: 0.0 }
+    }
+
     /** Best model over the lags 0…[MAX_LAG], or null with fewer than [MIN_POINTS] steps. */
     fun fit(points: List<HourPoint>, prior: GreyBoxPrior = GreyBoxPrior()): GreyBoxModel? {
         val byHour = points.associateBy { it.hour }

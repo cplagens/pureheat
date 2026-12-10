@@ -5,6 +5,7 @@
  */
 package de.cplagens.pureheat.data.model
 
+import de.cplagens.pureheat.data.history.SolarSample
 import de.cplagens.pureheat.data.probe.ProbeScore
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -86,5 +87,31 @@ class RoomOutlookTest {
             assertEquals(p.temperature, (b.second + b.third) / 2, 1e-9)
         }
         assertNotNull(outlook.comparison)
+    }
+
+    @Test
+    fun radiationLookupByHourInKw() {
+        val at = GreyBoxFitter.radiationAt(
+            listOf(SolarSample(now, 400.0, now), SolarSample(now + hour, 600.0, now)),
+        )
+        assertEquals(0.4, at(now + 30 * 60_000L), 1e-9)
+        assertEquals(0.6, at(now + hour), 1e-9)
+        assertEquals(0.0, at(now + 5 * hour), 1e-9)
+        assertEquals(0.0, GreyBoxFitter.radiationAt(emptyList())(now), 1e-9)
+    }
+
+    @Test
+    fun forecastSunWarmsTheOutlookOnlyWithASolarTerm() {
+        val sunny: (Long) -> Double = { 0.5 }
+        val noHeating: (Long) -> Double? = { null }
+        val withSun = greyBox().copy(solar = 0.4)
+        val dark = RoomOutlook.build(ActiveModel.Grey(withSun), null, 20.0, now, noHeating, { 5.0 }, zone = zone)
+        val lit = RoomOutlook.build(ActiveModel.Grey(withSun), null, 20.0, now, noHeating, { 5.0 }, zone = zone, radiationAt = sunny)
+        // 0.2 K/h extra for the first hour.
+        val after1h = { o: RoomOutlook -> o.points.first { it.time >= now + hour }.temperature }
+        assertEquals(0.2, after1h(lit) - after1h(dark), 0.02)
+        // Without S the radiation changes nothing.
+        val plain = RoomOutlook.build(ActiveModel.Grey(greyBox()), null, 20.0, now, noHeating, { 5.0 }, zone = zone, radiationAt = sunny)
+        assertEquals(after1h(dark), after1h(plain), 1e-9)
     }
 }
