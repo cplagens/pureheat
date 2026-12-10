@@ -686,4 +686,7 @@
     <string name="err_ha_room_unmapped">Questa stanza non ha un\'entità climate in Home Assistant – controlla l\'assegnazione.</string>
     <string name="err_ha_profile_switch_unavailable">Home Assistant non offre questo profilo per questo termostato (manca il preset week_program_n).</string>
     <string name="err_ha_profile_not_activated">Home Assistant non ha segnalato il nuovo profilo in tempo. Aggiorna e controlla.</string>
+    <string name="setup_ha_search">Cerca nella rete</string>
+    <string name="setup_ha_none_found">Nessun Home Assistant trovato in questa rete.</string>
+    <string name="setup_ha_found_guess">Indirizzo dedotto dalla rete – correggilo se la tua porta https è diversa.</string>
 </resources>

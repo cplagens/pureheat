@@ -686,4 +686,7 @@
     <string name="err_ha_room_unmapped">Esta divisão não tem entidade climate no Home Assistant – verifica a atribuição.</string>
     <string name="err_ha_profile_switch_unavailable">O Home Assistant não oferece este perfil para este termóstato (falta o preset week_program_n).</string>
     <string name="err_ha_profile_not_activated">O Home Assistant não indicou o novo perfil a tempo. Atualiza e verifica.</string>
+    <string name="setup_ha_search">Procurar na rede</string>
+    <string name="setup_ha_none_found">Nenhum Home Assistant encontrado nesta rede.</string>
+    <string name="setup_ha_found_guess">Endereço deduzido da rede – ajusta-o se a tua porta https for diferente.</string>
 </resources>

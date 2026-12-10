@@ -683,4 +683,7 @@
     <string name="err_ha_room_unmapped">Deze ruimte heeft geen climate-entiteit in Home Assistant – controleer de toewijzing.</string>
     <string name="err_ha_profile_switch_unavailable">Home Assistant biedt dit profiel niet aan voor deze thermostaat (preset week_program_n ontbreekt).</string>
     <string name="err_ha_profile_not_activated">Home Assistant heeft het nieuwe profiel niet op tijd gemeld. Vernieuw en controleer.</string>
+    <string name="setup_ha_search">Zoeken in het netwerk</string>
+    <string name="setup_ha_none_found">Geen Home Assistant gevonden in dit netwerk.</string>
+    <string name="setup_ha_found_guess">Adres afgeleid uit het netwerk – pas het aan als je https-poort anders is.</string>
 </resources>

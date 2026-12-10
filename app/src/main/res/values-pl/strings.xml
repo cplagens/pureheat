@@ -689,4 +689,7 @@
     <string name="err_ha_room_unmapped">To pomieszczenie nie ma encji climate w Home Assistant – sprawdź przypisanie.</string>
     <string name="err_ha_profile_switch_unavailable">Home Assistant nie oferuje tego profilu dla tego termostatu (brak presetu week_program_n).</string>
     <string name="err_ha_profile_not_activated">Home Assistant nie zgłosił nowego profilu na czas. Odśwież i sprawdź.</string>
+    <string name="setup_ha_search">Szukaj w sieci</string>
+    <string name="setup_ha_none_found">Nie znaleziono Home Assistant w tej sieci.</string>
+    <string name="setup_ha_found_guess">Adres odgadnięty z sieci – popraw go, jeśli twój port https jest inny.</string>
 </resources>

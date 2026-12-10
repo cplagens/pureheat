@@ -680,4 +680,7 @@
     <string name="err_ha_room_unmapped">この部屋には Home Assistant の climate エンティティがありません。割り当てを確認してください。</string>
     <string name="err_ha_profile_switch_unavailable">Home Assistant はこのサーモスタットでこのプロファイルを提供していません (プリセット week_program_n がありません)。</string>
     <string name="err_ha_profile_not_activated">Home Assistant が新しいプロファイルを時間内に報告しませんでした。更新して確認してください。</string>
+    <string name="setup_ha_search">ネットワークで検索</string>
+    <string name="setup_ha_none_found">このネットワークで Home Assistant が見つかりません。</string>
+    <string name="setup_ha_found_guess">ネットワークから推測したアドレスです。https のポートが異なる場合は修正してください。</string>
 </resources>

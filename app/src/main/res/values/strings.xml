@@ -711,4 +711,7 @@
     <string name="err_ha_room_unmapped">This room has no climate entity in Home Assistant – check the assignment.</string>
     <string name="err_ha_profile_switch_unavailable">Home Assistant does not offer this profile for this thermostat (preset week_program_n missing).</string>
     <string name="err_ha_profile_not_activated">Home Assistant did not report the new profile in time. Refresh and check.</string>
+    <string name="setup_ha_search">Search the network</string>
+    <string name="setup_ha_none_found">No Home Assistant found in this network.</string>
+    <string name="setup_ha_found_guess">Address guessed from the network – adjust it if your https port differs.</string>
 </resources>

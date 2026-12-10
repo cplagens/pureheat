@@ -683,4 +683,7 @@
     <string name="err_ha_room_unmapped">Bu odanın Home Assistant\'ta climate varlığı yok – atamayı kontrol et.</string>
     <string name="err_ha_profile_switch_unavailable">Home Assistant bu termostat için bu profili sunmuyor (week_program_n ön ayarı yok).</string>
     <string name="err_ha_profile_not_activated">Home Assistant yeni profili zamanında bildirmedi. Yenile ve kontrol et.</string>
+    <string name="setup_ha_search">Ağda ara</string>
+    <string name="setup_ha_none_found">Bu ağda Home Assistant bulunamadı.</string>
+    <string name="setup_ha_found_guess">Adres ağdan tahmin edildi – https bağlantı noktan farklıysa düzelt.</string>
 </resources>

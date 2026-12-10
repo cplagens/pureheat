@@ -13,7 +13,8 @@ Newest version on top. The version is the git tag of the release (`vX.Y.Z`, see 
   sensors and window contacts. Manual mode (fixed setpoint / back to automatic) also works via Home
   Assistant. Weekly profiles P1–P6 can be viewed and edited via Home Assistant too (same
   confirmation, backup and undo as with the cloud) and activated where the thermostat offers them;
-  renaming stays cloud-only.
+  renaming stays cloud-only. "Search the network" finds Home Assistant in the local network and
+  fills in the address.
   The assignment is part of the export; after an import it is reused for known thermostats.
   The setup and "Suggest assignment" propose circuits, window contacts and the outside sensor from
   the Home Assistant areas and channel names; you check and save.
