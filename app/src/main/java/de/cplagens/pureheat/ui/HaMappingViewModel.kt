@@ -10,6 +10,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import de.cplagens.pureheat.PureHeatApp
 import de.cplagens.pureheat.data.source.Login
+import de.cplagens.pureheat.ha.HaAutoMapping
 import de.cplagens.pureheat.ha.HaClient
 import de.cplagens.pureheat.ha.HaHttp
 import de.cplagens.pureheat.ha.HaMapping
@@ -40,6 +41,10 @@ data class HaMappingState(
     val temperatureSensors: List<HaSensor> = emptyList(),
     val humiditySensors: List<HaSensor> = emptyList(),
     val changed: Boolean = false,
+    /** Auto-mapping from areas and names; [HaMappingViewModel.suggest] fills the gaps from it. */
+    val proposal: HaMapping? = null,
+    /** Assignments added by the last [HaMappingViewModel.suggest] (0: nothing found), null: not run. */
+    val suggested: Int? = null,
 )
 
 /**
@@ -61,8 +66,10 @@ class HaMappingViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             try {
                 val c = login.creds
-                val states = HaClient(c.baseUrl, c.token, HaHttp.client(c.pin)).states()
+                val client = HaClient(c.baseUrl, c.token, HaHttp.client(c.pin))
+                val states = client.states()
                 val entities = states.mapNotNull { it as? JsonObject }
+                val proposal = HaAutoMapping.propose(states, client.areas())
                 val reported = HaStateMapper.circuits(entities)
                 val windows = HaStateMapper.windows(entities)
                 // Keep edits made before a reload.
@@ -71,6 +78,7 @@ class HaMappingViewModel(app: Application) : AndroidViewModel(app) {
                     it.copy(
                         loading = false,
                         mapping = mapping,
+                        proposal = proposal,
                         circuits = HaMappingEdit.circuitAddresses(mapping, reported.keys).map { a -> a to reported[a] },
                         windows = HaMappingEdit.windowKeys(mapping, windows.keys).map { k -> k to windows[k] }
                             .sortedBy { (k, w) -> (w?.label ?: k).lowercase() },
@@ -95,6 +103,19 @@ class HaMappingViewModel(app: Application) : AndroidViewModel(app) {
     fun assign(circuit: String, roomClimate: String?) = edit { HaMappingEdit.assign(it, circuit, roomClimate) }
 
     fun assignWindow(window: String, roomClimate: String?) = edit { HaMappingEdit.assignWindow(it, window, roomClimate) }
+
+    /** Fills unassigned circuits, contacts and empty outside sensors from the proposal; keeps the rest. */
+    fun suggest() {
+        val s = _ui.value
+        val current = s.mapping ?: return
+        val proposal = s.proposal ?: return
+        val filled = HaAutoMapping.fillGaps(current, proposal)
+        val added = assignments(filled) - assignments(current)
+        _ui.update { it.copy(mapping = filled, changed = it.changed || added > 0, suggested = added) }
+    }
+
+    private fun assignments(m: HaMapping) = m.rooms.sumOf { it.circuits.size + it.windows.size } +
+        listOfNotNull(m.outsideTemperature, m.outsideHumidity).size
 
     fun setOutsideTemperature(entityId: String?) = edit { it.copy(outsideTemperature = entityId) }
 

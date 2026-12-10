@@ -703,4 +703,8 @@
     <string name="ha_mapping_window_open">Open</string>
     <string name="ha_mapping_window_tilted">Tilted</string>
     <string name="ha_mapping_window_closed">Closed</string>
+    <string name="ha_mapping_suggest">Suggest assignment</string>
+    <string name="ha_mapping_suggest_hint">Fills only open fields – from the HA areas and the names of the channels.</string>
+    <string name="ha_mapping_suggest_none">Nothing more found – the areas or names in Home Assistant do not match the rooms.</string>
+    <string name="ha_mapping_suggest_done">%1$d assignments suggested – check them and save.</string>
 </resources>

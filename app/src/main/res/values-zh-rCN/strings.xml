@@ -672,4 +672,8 @@
     <string name="ha_mapping_window_open">打开</string>
     <string name="ha_mapping_window_tilted">倾斜</string>
     <string name="ha_mapping_window_closed">关闭</string>
+    <string name="ha_mapping_suggest">建议分配</string>
+    <string name="ha_mapping_suggest_hint">仅填充空白项 – 依据 HA 区域和通道名称。</string>
+    <string name="ha_mapping_suggest_none">未找到更多 – Home Assistant 中的区域或名称与房间不匹配。</string>
+    <string name="ha_mapping_suggest_done">已建议 %1$d 项分配 – 请检查并保存。</string>
 </resources>

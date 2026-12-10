@@ -675,4 +675,8 @@
     <string name="ha_mapping_window_open">Open</string>
     <string name="ha_mapping_window_tilted">Gekanteld</string>
     <string name="ha_mapping_window_closed">Gesloten</string>
+    <string name="ha_mapping_suggest">Toewijzing voorstellen</string>
+    <string name="ha_mapping_suggest_hint">Vult alleen lege velden – op basis van de HA-ruimtes en de kanaalnamen.</string>
+    <string name="ha_mapping_suggest_none">Niets meer gevonden – de ruimtes of namen in Home Assistant passen niet bij de kamers.</string>
+    <string name="ha_mapping_suggest_done">%1$d toewijzingen voorgesteld – controleer ze en sla op.</string>
 </resources>

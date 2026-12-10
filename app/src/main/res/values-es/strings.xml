@@ -678,4 +678,8 @@
     <string name="ha_mapping_window_open">Abierta</string>
     <string name="ha_mapping_window_tilted">Inclinada</string>
     <string name="ha_mapping_window_closed">Cerrada</string>
+    <string name="ha_mapping_suggest">Sugerir asignación</string>
+    <string name="ha_mapping_suggest_hint">Solo rellena los campos vacíos – a partir de las áreas de HA y los nombres de los canales.</string>
+    <string name="ha_mapping_suggest_none">No se encontró nada más – las áreas o nombres en Home Assistant no coinciden con las habitaciones.</string>
+    <string name="ha_mapping_suggest_done">%1$d asignaciones sugeridas – revísalas y guarda.</string>
 </resources>

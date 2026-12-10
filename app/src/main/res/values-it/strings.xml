@@ -678,4 +678,8 @@
     <string name="ha_mapping_window_open">Aperta</string>
     <string name="ha_mapping_window_tilted">A vasistas</string>
     <string name="ha_mapping_window_closed">Chiusa</string>
+    <string name="ha_mapping_suggest">Suggerisci assegnazione</string>
+    <string name="ha_mapping_suggest_hint">Compila solo i campi vuoti – dalle aree di HA e dai nomi dei canali.</string>
+    <string name="ha_mapping_suggest_none">Nient\'altro trovato – le aree o i nomi in Home Assistant non corrispondono alle stanze.</string>
+    <string name="ha_mapping_suggest_done">%1$d assegnazioni suggerite – controllale e salva.</string>
 </resources>

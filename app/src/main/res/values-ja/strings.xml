@@ -672,4 +672,8 @@
     <string name="ha_mapping_window_open">開</string>
     <string name="ha_mapping_window_tilted">傾斜開</string>
     <string name="ha_mapping_window_closed">閉</string>
+    <string name="ha_mapping_suggest">割り当てを提案</string>
+    <string name="ha_mapping_suggest_hint">空欄のみを埋めます – HA のエリアとチャンネル名から。</string>
+    <string name="ha_mapping_suggest_none">これ以上見つかりません – Home Assistant のエリアや名前が部屋と一致しません。</string>
+    <string name="ha_mapping_suggest_done">%1$d 件の割り当てを提案しました – 確認して保存してください。</string>
 </resources>

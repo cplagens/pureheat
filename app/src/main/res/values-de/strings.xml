@@ -691,4 +691,8 @@
     <string name="ha_mapping_window_open">Offen</string>
     <string name="ha_mapping_window_tilted">Gekippt</string>
     <string name="ha_mapping_window_closed">Geschlossen</string>
+    <string name="ha_mapping_suggest">Zuordnung vorschlagen</string>
+    <string name="ha_mapping_suggest_hint">Füllt nur offene Felder – aus den HA-Bereichen und den Kanalnamen.</string>
+    <string name="ha_mapping_suggest_none">Nichts weiter gefunden – Bereiche oder Namen in Home Assistant passen nicht zu den Räumen.</string>
+    <string name="ha_mapping_suggest_done">%1$d Zuordnungen vorgeschlagen – prüfe sie und speichere.</string>
 </resources>

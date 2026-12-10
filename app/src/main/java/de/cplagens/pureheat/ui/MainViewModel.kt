@@ -22,6 +22,7 @@ import de.cplagens.pureheat.data.history.WindowDetector
 import de.cplagens.pureheat.data.history.WindowEvent
 import de.cplagens.pureheat.data.model.RoomInsight
 import de.cplagens.pureheat.ha.CertFingerprint
+import de.cplagens.pureheat.ha.HaAutoMapping
 import de.cplagens.pureheat.ha.HaClient
 import de.cplagens.pureheat.ha.HaCredentials
 import de.cplagens.pureheat.ha.HaHttp
@@ -30,7 +31,6 @@ import de.cplagens.pureheat.data.source.Login
 import de.cplagens.pureheat.data.source.SourceCapabilities
 import de.cplagens.pureheat.ha.HaMapping
 import de.cplagens.pureheat.ha.HaMappingEdit
-import de.cplagens.pureheat.ha.HaStateMapper
 import de.cplagens.pureheat.hmip.HeatingState
 import de.cplagens.pureheat.hmip.HmipClient
 import de.cplagens.pureheat.hmip.toUiText
@@ -189,9 +189,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         _ui.value = UiState.Setup(busy = true)
         viewModelScope.launch {
             try {
-                val states = HaClient(creds.baseUrl, creds.token, HaHttp.client(creds.pin)).states()
+                val client = HaClient(creds.baseUrl, creds.token, HaHttp.client(creds.pin))
+                val states = client.states()
                 // A mapping restored from an export keeps its circuit assignments for known thermostats.
-                val proposal = HaMappingEdit.restore(HaStateMapper.propose(states), logins.haMapping())
+                val proposal = HaMappingEdit.restore(HaAutoMapping.propose(states, client.areas()), logins.haMapping())
                 _ui.value = if (proposal.rooms.isEmpty()) {
                     haPending = null
                     UiState.Setup(error = UiText.Res(R.string.setup_ha_no_thermostats))

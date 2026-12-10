@@ -21,6 +21,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -63,6 +64,21 @@ fun HaMappingScreen(vm: HaMappingViewModel, onBack: () -> Unit, onSaved: () -> U
             s.error?.let { Text(it.asString(), color = MaterialTheme.colorScheme.error) }
         }
         if (mapping == null) return@LazyColumn
+
+        if (s.proposal != null) {
+            item {
+                OutlinedButton(onClick = vm::suggest) { Text(stringResource(R.string.ha_mapping_suggest)) }
+                Text(
+                    when (val n = s.suggested) {
+                        null -> stringResource(R.string.ha_mapping_suggest_hint)
+                        0 -> stringResource(R.string.ha_mapping_suggest_none)
+                        else -> stringResource(R.string.ha_mapping_suggest_done, n)
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
 
         item {
             Text(stringResource(R.string.ha_mapping_circuits), style = MaterialTheme.typography.titleMedium)

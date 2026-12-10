@@ -43,9 +43,10 @@ class HaLiveTest {
         // 3. Confirmed pin → states load and map.
         val client = HaClient(url, token, HaHttp.client(fingerprint))
         val states = client.states()
-        val mapping = HaStateMapper.propose(states)
+        val areas = client.areas()
+        val mapping = HaAutoMapping.propose(states, areas)
         val state = HaStateMapper.map(states, mapping)
-        println("HA live: ${states.size} states, ${mapping.rooms.size} rooms proposed, outside=${mapping.outsideTemperature}")
+        println("HA live: ${states.size} states, ${areas.size} entities with area, ${mapping.rooms.size} rooms proposed, outside=${mapping.outsideTemperature}")
         state.rooms.forEach { r ->
             println("HA live: room ${r.id} T=${r.actualTemperature} set=${r.setPointTemperature} rh=${r.humidity} valve=${r.valvePosition} circuits=${r.circuits.size}")
         }

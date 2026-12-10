@@ -12,6 +12,8 @@ Newest version on top. The version is the git tag of the release (`vX.Y.Z`, see 
   "Assignment" on the dashboard assigns the floor heating circuits to rooms and picks the outside
   sensors and window contacts. Weekly profiles and manual mode stay cloud-only for now (hint on the dashboard).
   The assignment is part of the export; after an import it is reused for known thermostats.
+  The setup and "Suggest assignment" propose circuits, window contacts and the outside sensor from
+  the Home Assistant areas and channel names; you check and save.
 - Room model learns the sun: the solar radiation (Open-Meteo, same rounded location) goes into the
   model, so rooms with south or west windows are no longer mistaken for rooms that heat badly.
   The room model card shows how much the sun warms the room.

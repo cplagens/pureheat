@@ -681,4 +681,8 @@
     <string name="ha_mapping_window_open">Открыто</string>
     <string name="ha_mapping_window_tilted">Откинуто</string>
     <string name="ha_mapping_window_closed">Закрыто</string>
+    <string name="ha_mapping_suggest">Предложить назначение</string>
+    <string name="ha_mapping_suggest_hint">Заполняет только пустые поля – по зонам HA и названиям каналов.</string>
+    <string name="ha_mapping_suggest_none">Больше ничего не найдено – зоны или названия в Home Assistant не совпадают с комнатами.</string>
+    <string name="ha_mapping_suggest_done">Предложено назначений: %1$d – проверьте и сохраните.</string>
 </resources>

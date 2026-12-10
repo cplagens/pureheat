@@ -119,20 +119,6 @@ object HaStateMapper {
         )
     }
 
-    /**
-     * Mapping proposal for the setup: one room per thermostat, labelled with its HA name, no circuits
-     * (the link is not in HA – the user assigns them).
-     */
-    fun propose(states: JsonArray): HaMapping = HaMapping(
-        rooms = states.mapNotNull { it as? JsonObject }
-            .filter { it.entityId?.startsWith("climate.") == true }
-            .mapNotNull { c ->
-                val address = c.attrs.str("address") ?: return@mapNotNull null
-                HaRoom(climate = address, label = c.attrs.str("friendly_name") ?: address)
-            }
-            .sortedBy { it.label.lowercase() },
-    )
-
     /** All floor heating outputs, keyed by channel address. A valve level wins over an on/off state. */
     fun circuits(entities: List<JsonObject>): Map<String, HeatingCircuit> {
         val result = linkedMapOf<String, HeatingCircuit>()

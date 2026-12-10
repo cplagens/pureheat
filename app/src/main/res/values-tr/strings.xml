@@ -675,4 +675,8 @@
     <string name="ha_mapping_window_open">Açık</string>
     <string name="ha_mapping_window_tilted">Vasistas</string>
     <string name="ha_mapping_window_closed">Kapalı</string>
+    <string name="ha_mapping_suggest">Atama öner</string>
+    <string name="ha_mapping_suggest_hint">Yalnızca boş alanları doldurur – HA alanlarından ve kanal adlarından.</string>
+    <string name="ha_mapping_suggest_none">Başka bir şey bulunamadı – Home Assistant\'taki alanlar veya adlar odalarla eşleşmiyor.</string>
+    <string name="ha_mapping_suggest_done">%1$d atama önerildi – kontrol edip kaydedin.</string>
 </resources>

@@ -58,8 +58,8 @@ class HaStateMapperTest {
     }
 
     @Test
-    fun `propose has one room per thermostat and no circuits`() {
-        val m = HaStateMapper.propose(fixture())
+    fun `propose has one room per thermostat and no guessed circuits without areas or room names`() {
+        val m = HaAutoMapping.propose(fixture())
         assertEquals(setOf("VCU6354483:1", "VCU2680226:1"), m.rooms.map { it.climate }.toSet())
         assertTrue(m.rooms.all { it.circuits.isEmpty() && it.label.isNotBlank() })
     }

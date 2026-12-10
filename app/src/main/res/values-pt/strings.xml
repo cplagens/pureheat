@@ -678,4 +678,8 @@
     <string name="ha_mapping_window_open">Aberta</string>
     <string name="ha_mapping_window_tilted">Basculada</string>
     <string name="ha_mapping_window_closed">Fechada</string>
+    <string name="ha_mapping_suggest">Sugerir atribuição</string>
+    <string name="ha_mapping_suggest_hint">Preenche apenas campos vazios – a partir das áreas do HA e dos nomes dos canais.</string>
+    <string name="ha_mapping_suggest_none">Nada mais encontrado – as áreas ou nomes no Home Assistant não correspondem às divisões.</string>
+    <string name="ha_mapping_suggest_done">%1$d atribuições sugeridas – verifique-as e guarde.</string>
 </resources>

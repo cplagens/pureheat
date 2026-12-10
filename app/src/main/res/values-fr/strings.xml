@@ -678,4 +678,8 @@
     <string name="ha_mapping_window_open">Ouverte</string>
     <string name="ha_mapping_window_tilted">Basculée</string>
     <string name="ha_mapping_window_closed">Fermée</string>
+    <string name="ha_mapping_suggest">Proposer l\'affectation</string>
+    <string name="ha_mapping_suggest_hint">Remplit uniquement les champs vides – à partir des pièces HA et des noms des canaux.</string>
+    <string name="ha_mapping_suggest_none">Rien de plus trouvé – les pièces ou noms dans Home Assistant ne correspondent pas aux pièces.</string>
+    <string name="ha_mapping_suggest_done">%1$d affectations proposées – vérifiez-les et enregistrez.</string>
 </resources>

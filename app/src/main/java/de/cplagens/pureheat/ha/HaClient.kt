@@ -9,12 +9,14 @@ import de.cplagens.pureheat.R
 import de.cplagens.pureheat.hmip.HmipClient
 import de.cplagens.pureheat.hmip.httpError
 import de.cplagens.pureheat.ui.UiText
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.jsonArray
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
@@ -59,6 +61,22 @@ class HaClient(
         return json.parseToJsonElement(request(req, R.string.ctx_state))
     }
 
+    /**
+     * Entity → area name, rendered by HA (`POST /api/template`, read-only: `area_name` falls back to
+     * the device's area). Only for the mapping proposal, so it never fails: newer HA versions allow
+     * the template API for admins only, and some users have no areas → empty map.
+     */
+    suspend fun areas(): Map<String, String> = try {
+        val body = JsonObject(mapOf("template" to JsonPrimitive(AREA_TEMPLATE))).toString()
+        val req = Request.Builder().url(baseUrl.newBuilder().addPathSegments("api/template").build())
+            .post(body.toRequestBody(JSON_TYPE))
+        parseAreas(request(req, R.string.ctx_state))
+    } catch (e: CancellationException) {
+        throw e
+    } catch (_: Exception) {
+        emptyMap()
+    }
+
     private fun get(path: String) = Request.Builder().url(baseUrl.newBuilder().addPathSegments(path).build()).get()
 
     private suspend fun request(builder: Request.Builder, context: Int): String = withContext(Dispatchers.IO) {
@@ -82,6 +100,17 @@ class HaClient(
             "homematicip_local.get_schedule_profile",
             "homematicip_local.set_schedule_profile",
         )
+
+        /** One `entity_id|area` line per entity that has an area. */
+        private const val AREA_TEMPLATE =
+            "{% for s in states %}{% set a = area_name(s.entity_id) %}{% if a %}{{ s.entity_id }}|{{ a }}\n{% endif %}{% endfor %}"
+
+        /** Lines of [AREA_TEMPLATE] → map; anything malformed is skipped. */
+        fun parseAreas(text: String): Map<String, String> = text.lineSequence().mapNotNull { line ->
+            val id = line.substringBefore('|', "").trim()
+            val area = line.substringAfter('|', "").trim()
+            if ('.' in id && area.isNotEmpty()) id to area else null
+        }.toMap()
 
         fun checkAllowed(domain: String, service: String) {
             require("$domain.$service" in ALLOWED_SERVICES) { "Service $domain.$service is not allowed" }
