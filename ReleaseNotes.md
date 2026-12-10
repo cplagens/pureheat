@@ -7,6 +7,7 @@ Newest version on top. The version is the git tag of the release (`vX.Y.Z`, see 
 
 ## Unreleased
 
+- "Valve open in n rooms" counts a room again when only its towel radiator is open.
 - Comfort times: copy a day (or the whole week) to other rooms.
 - Export/import now also carries the comfort times (per room and weekday); older export files
   leave the comfort times on the phone untouched.

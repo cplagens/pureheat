@@ -76,7 +76,7 @@ fun DashboardScreen(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineSmall)
-                    val open = state.state?.floorRoomsHeating
+                    val open = state.state?.roomsHeating
                     val subtitle = listOfNotNull(
                         open?.let { pluralStringResource(R.plurals.rooms_valve_open, it, it) },
                         state.lastUpdated?.let { DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(it)) },

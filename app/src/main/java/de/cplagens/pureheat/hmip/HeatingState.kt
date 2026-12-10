@@ -5,6 +5,7 @@
  */
 package de.cplagens.pureheat.hmip
 
+import de.cplagens.pureheat.data.RoomOrder
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
@@ -83,11 +84,16 @@ data class HeatingState(
     val home: HomeDiagnostics = HomeDiagnostics(),
 ) {
     /**
-     * Floor-heating rooms with at least one open circuit. Towel radiators with a radiator thermostat
-     * are groups of their own without floor circuits and are not counted as rooms (bug 2026-12-09:
-     * "open in 6 rooms" with towel radiators included).
+     * Physical rooms with an open valve. A towel radiator with its own thermostat is a group of its
+     * own; it is counted with the room whose name it contains ([RoomOrder.roots], "Towel radiator
+     * Bath" → "Bath"), so a room counts as open when its floor circuit or its radiator is open, but
+     * only once (bugs 2026-12-09: radiators counted as extra rooms; 2026-12-10: not counted at all).
      */
-    val floorRoomsHeating: Int get() = rooms.count { r -> r.circuits.any { it.isHeating } }
+    val roomsHeating: Int
+        get() {
+            val root = RoomOrder.roots(rooms) { it.label }
+            return rooms.filter { it.isHeating }.map { root.getValue(it).id }.distinct().size
+        }
 }
 
 /**

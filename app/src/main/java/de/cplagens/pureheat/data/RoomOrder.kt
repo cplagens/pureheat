@@ -24,12 +24,7 @@ object RoomOrder {
 
     fun <T> grouped(items: List<T>, label: (T) -> String): List<T> {
         val sorted = items.sortedBy { norm(label(it)) }
-        // Each item's "parent": the room with the longest name that occurs in its name as a word.
-        val parent = sorted.associateWith { item ->
-            val name = norm(label(item))
-            sorted.filter { it !== item && norm(label(it)).length < name.length && containsWord(name, norm(label(it))) }
-                .maxByOrNull { norm(label(it)).length }
-        }
+        val parent = parents(sorted, label)
         val out = mutableListOf<T>()
         fun add(item: T) {
             if (item in out) return
@@ -39,6 +34,27 @@ object RoomOrder {
         sorted.filter { parent[it] == null }.forEach { add(it) }
         sorted.forEach { add(it) } // safety net for cycles
         return out
+    }
+
+    /**
+     * The room each item belongs to: follows the name parents up to a group without parent
+     * ("Towel radiator Bath" → "Bath"). Items without parent map to themselves.
+     */
+    fun <T> roots(items: List<T>, label: (T) -> String): Map<T, T> {
+        val parent = parents(items, label)
+        return items.associateWith { item ->
+            var r = item
+            val seen = mutableSetOf<T>()
+            while (seen.add(r)) r = parent[r] ?: break
+            r
+        }
+    }
+
+    /** Each item's "parent": the room with the longest name that occurs in its name as a word. */
+    private fun <T> parents(items: List<T>, label: (T) -> String): Map<T, T?> = items.associateWith { item ->
+        val name = norm(label(item))
+        items.filter { it !== item && norm(label(it)).length < name.length && containsWord(name, norm(label(it))) }
+            .maxByOrNull { norm(label(it)).length }
     }
 
     private fun norm(s: String) = s.trim().lowercase(Locale.ROOT)
