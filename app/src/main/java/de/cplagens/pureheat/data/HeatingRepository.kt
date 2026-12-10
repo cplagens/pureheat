@@ -344,8 +344,8 @@ class HeatingRepository(
             source(login).history(grid) { chunk ->
                 // Logged out meanwhile: don't leave samples behind after clear().
                 check(logins.load() == login) { "logged out" }
-                chunk.forEach { (t, state) -> writeSamples(state, t, backfill = true) }
-                stored += chunk.size
+                // Grid points before the recorder's first state yield no rooms: don't count them.
+                stored += chunk.count { (t, state) -> writeSamples(state, t, backfill = true) > 0 }
                 chunk.lastOrNull()?.let { backfillPrefs.edit().putLong(KEY_BACKFILL_DONE, it.first).apply() }
             }
             if (to > from) backfillPrefs.edit().putLong(KEY_BACKFILL_DONE, to).apply()
@@ -491,8 +491,9 @@ class HeatingRepository(
     /**
      * One recording at [now]. A [backfill] snapshot may miss entities the recorder had no value for:
      * rooms and weather without any value are skipped instead of stored as empty rows.
+     * Returns the number of room rows written.
      */
-    private suspend fun writeSamples(state: HeatingState, now: Long, backfill: Boolean) {
+    private suspend fun writeSamples(state: HeatingState, now: Long, backfill: Boolean): Int {
         // While a valve or device of a room is faulty its valve value says nothing (stuck open at "0"):
         // store it as unknown, so the grey box skips those hours (it drops hours with a null valve).
         val untrusted = Faults.untrustedRooms(state)
@@ -509,6 +510,7 @@ class HeatingRepository(
         val vapour = state.outsideVapour
             ?: if (outsideTemp != null && outsideRh != null) WindowDetector.absoluteHumidity(outsideTemp, outsideRh) else null
         if (!backfill || outsideTemp != null || vapour != null) dao.insertWeather(WeatherSample(now, outsideTemp, vapour))
+        return rooms.size
     }
 
     private fun Room.toSample(now: Long, faulty: Boolean) = RoomSample(
