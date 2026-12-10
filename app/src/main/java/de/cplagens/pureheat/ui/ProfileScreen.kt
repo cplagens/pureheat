@@ -161,13 +161,15 @@ fun ProfileScreen(
             }
             state.selected?.let { sel ->
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (sel.index != room.activeProfile && !state.dirty) {
+                    if (capabilities.activateProfile && sel.index != room.activeProfile && !state.dirty) {
                         OutlinedButton(onClick = { confirmActivate = sel }, enabled = !busy) {
                             Text(stringResource(R.string.profile_activate, sel.displayName.asString()))
                         }
                     }
                     if (!state.dirty) {
-                        TextButton(onClick = { renaming = sel }, enabled = !busy) { Text(stringResource(R.string.profile_rename)) }
+                        if (capabilities.renameProfiles) {
+                            TextButton(onClick = { renaming = sel }, enabled = !busy) { Text(stringResource(R.string.profile_rename)) }
+                        }
                         TextButton(onClick = onOpenComfort, enabled = !busy) { Text(stringResource(R.string.comfort_link)) }
                     }
                 }

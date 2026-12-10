@@ -53,7 +53,6 @@ import de.cplagens.pureheat.data.source.RestServerCache
 import de.cplagens.pureheat.hmip.ManualMode
 import java.time.ZoneId
 import de.cplagens.pureheat.hmip.HeatingProfile
-import de.cplagens.pureheat.hmip.HeatingProfileCodec
 import de.cplagens.pureheat.hmip.HeatingState
 import de.cplagens.pureheat.hmip.HmipClient
 import de.cplagens.pureheat.hmip.Room
@@ -459,7 +458,7 @@ class HeatingRepository(
         val raw = withContext(Dispatchers.IO) {
             Json.parseToJsonElement(backupFile(groupId, index).readText()).jsonObject
         }
-        return saveProfile(HeatingProfileCodec.parse(raw, groupId, index), profileId)
+        return saveProfile(source(requireLogin()).parseBackup(raw, groupId, index), profileId)
     }
 
     // --- internals --------------------------------------------------------------------------

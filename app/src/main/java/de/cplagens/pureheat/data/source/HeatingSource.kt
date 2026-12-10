@@ -6,7 +6,9 @@
 package de.cplagens.pureheat.data.source
 
 import de.cplagens.pureheat.hmip.HeatingProfile
+import de.cplagens.pureheat.hmip.HeatingProfileCodec
 import de.cplagens.pureheat.hmip.HeatingState
+import kotlinx.serialization.json.JsonObject
 
 /**
  * Where the heating state comes from, at domain level: everything below [HeatingState] (history,
@@ -32,6 +34,10 @@ interface HeatingSource {
     /** Writes the days of [profile]; the caller reads back and compares. */
     suspend fun saveProfile(profile: HeatingProfile)
 
+    /** A profile backup ([HeatingProfile.raw] as stored before a save) → profile, for undo. */
+    fun parseBackup(raw: JsonObject, roomId: String, index: String): HeatingProfile =
+        HeatingProfileCodec.parse(raw, roomId, index)
+
     /** Writes [current] unchanged except for its name. */
     suspend fun renameProfile(current: HeatingProfile, name: String)
 
@@ -49,6 +55,7 @@ data class SourceCapabilities(
     val circuitValves: Boolean,
     val readProfiles: Boolean,
     val writeProfiles: Boolean,
+    val renameProfiles: Boolean,
     val activateProfile: Boolean,
     val manualMode: Boolean,
     val faults: Boolean,
@@ -56,7 +63,7 @@ data class SourceCapabilities(
 ) {
     companion object {
         val ALL = SourceCapabilities(
-            circuitValves = true, readProfiles = true, writeProfiles = true, activateProfile = true,
+            circuitValves = true, readProfiles = true, writeProfiles = true, renameProfiles = true, activateProfile = true,
             manualMode = true, faults = true, deviceDiagnostics = true,
         )
     }

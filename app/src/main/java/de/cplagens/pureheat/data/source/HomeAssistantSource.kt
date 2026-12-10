@@ -9,6 +9,7 @@ import de.cplagens.pureheat.R
 import de.cplagens.pureheat.ha.HaClient
 import de.cplagens.pureheat.ha.HaHistory
 import de.cplagens.pureheat.ha.HaMapping
+import de.cplagens.pureheat.ha.HaSchedule
 import de.cplagens.pureheat.ha.HaStateMapper
 import de.cplagens.pureheat.ha.HaWrites
 import de.cplagens.pureheat.hmip.ControlMode
@@ -20,12 +21,13 @@ import de.cplagens.pureheat.hmip.Room
 import de.cplagens.pureheat.ui.UiText
 import kotlinx.coroutines.delay
 import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
 import java.time.Instant
 
 /**
- * Home Assistant with the Homematic(IP) Local integration. Writes: manual mode and back to automatic
- * only (concept phase 5, via the whitelist in [HaClient]); profiles follow later, so the UI hides
- * them via [capabilities] and those calls refuse.
+ * Home Assistant with the Homematic(IP) Local integration. Writes (whitelist in [HaClient]): manual
+ * mode / back to automatic (concept phase 5) and week profile edits (phase 6). Renaming and
+ * activating a profile are not offered; [capabilities] hides them and those calls refuse.
  */
 class HomeAssistantSource(
     private val client: HaClient,
@@ -55,8 +57,35 @@ class HomeAssistantSource(
         return true
     }
 
-    override suspend fun loadProfile(roomId: String, index: String, profileId: String): HeatingProfile = unsupported()
-    override suspend fun saveProfile(profile: HeatingProfile) = unsupported()
+    /** `get_schedule_profile` of the room's thermostat (the room ID is its device address). */
+    override suspend fun loadProfile(roomId: String, index: String, profileId: String): HeatingProfile {
+        val response = client.callService(
+            "homematicip_local", "get_schedule_profile", HaSchedule.request(mappedDevice(roomId), index),
+            returnResponse = true,
+        )
+        val days = (response as? JsonObject)?.get("service_response") as? JsonObject
+            ?: throw HmipClient.HmipException(UiText.Res(R.string.err_profile_mismatch))
+        return HaSchedule.parse(days, roomId, index)
+    }
+
+    /**
+     * `set_schedule_profile`; the integration writes to the CCU in the background, so this waits
+     * until a read gives the new days (or the time is up) before the repository's read-back compare.
+     */
+    override suspend fun saveProfile(profile: HeatingProfile) {
+        val device = mappedDevice(profile.groupId)
+        client.callService("homematicip_local", "set_schedule_profile", HaSchedule.saveRequest(device, profile))
+        repeat(READ_BACK_TRIES) {
+            val stored = loadProfile(profile.groupId, profile.index, profile.profileId.orEmpty())
+            if (profile.days.all { (day, d) -> stored.days[day] == d }) return
+            delay(READ_BACK_DELAY_MS)
+        }
+    }
+
+    override fun parseBackup(raw: JsonObject, roomId: String, index: String): HeatingProfile =
+        HaSchedule.parse(raw, roomId, index)
+
+    /** Homematic(IP) Local keeps no profile names (`P1`…`P6` only). */
     override suspend fun renameProfile(current: HeatingProfile, name: String) = unsupported()
 
     /** Homematic(IP) Local offers no service to switch the active profile (checked 2026-12-10). */
@@ -75,6 +104,10 @@ class HomeAssistantSource(
         client.callService("climate", "set_hvac_mode", HaWrites.hvacMode(climateEntity(roomId), HaWrites.AUTO))
         awaitRoom(roomId) { it?.controlMode == ControlMode.AUTOMATIC }
     }
+
+    private fun mappedDevice(roomId: String): String =
+        roomId.takeIf { id -> mapping().rooms.any { HaStateMapper.roomId(it.climate) == id } }
+            ?: throw HmipClient.HmipException(UiText.Res(R.string.err_ha_room_unmapped))
 
     private suspend fun climateEntity(roomId: String): String =
         HaStateMapper.climateEntity(client.states(), mapping(), roomId)
@@ -102,7 +135,7 @@ class HomeAssistantSource(
         private const val MAX_SETPOINT = 30.5
 
         val CAPABILITIES = SourceCapabilities(
-            circuitValves = true, readProfiles = false, writeProfiles = false, activateProfile = false,
+            circuitValves = true, readProfiles = true, writeProfiles = true, renameProfiles = false, activateProfile = false,
             manualMode = true, faults = true, deviceDiagnostics = false,
         )
     }
