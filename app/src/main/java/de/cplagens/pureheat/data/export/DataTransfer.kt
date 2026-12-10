@@ -42,6 +42,11 @@ data class SettingsBackup(
     val roomDescriptions: Map<String, RoomDescription> = emptyMap(),
     /** Home Assistant room/circuit/outside-sensor mapping (channel addresses, no URL or token). */
     val haMapping: HaMapping? = null,
+    /**
+     * Step 6 comfort windows: room id → weekday name → day. Null in exports before 1.2 – then the
+     * comfort windows on the phone are kept on import.
+     */
+    val comfort: Map<String, Map<String, ComfortDayBackup>>? = null,
 ) {
     companion object {
         const val FORMAT = 1
@@ -110,7 +115,7 @@ class DataTransfer(
         if (n > 0) stream.unread(magic, 0, n)
         if (n == 2 && magic[0] == 'P'.code.toByte() && magic[1] == 'K'.code.toByte()) importZip(stream) else {
             val settings = parseSettings(stream.readBytes().toString(Charsets.UTF_8))
-            settings?.let(::applySettings)
+            if (settings != null) applySettings(settings)
             ImportResult(settings, 0)
         }
     }
@@ -133,7 +138,7 @@ class DataTransfer(
                 }
             }
         }
-        settings?.let(::applySettings)
+        settings?.let { applySettings(it) }
         return ImportResult(settings, rows)
     }
 
@@ -156,16 +161,20 @@ class DataTransfer(
     private fun parseSettings(text: String): SettingsBackup? =
         runCatching { json.decodeFromString(SettingsBackup.serializer(), text) }.getOrNull()?.takeIf { it.format <= SettingsBackup.FORMAT }
 
-    private fun applySettings(s: SettingsBackup) {
+    private suspend fun applySettings(s: SettingsBackup) {
         descriptions.replaceAll(s.roomDescriptions)
         view.replaceAll(
             hidden = s.hiddenSections.mapNotNull { name -> DetailSection.entries.firstOrNull { it.name == name } }.toSet(),
             roomOrder = s.roomOrder,
         )
         s.haMapping?.let(logins::restoreHaMapping)
+        s.comfort?.let { comfort ->
+            val (days, windows) = ComfortBackup.toEntities(comfort)
+            dao.replaceAllComfort(days, windows)
+        }
     }
 
-    private fun settings(now: Long, appVersion: String, language: String) = SettingsBackup(
+    private suspend fun settings(now: Long, appVersion: String, language: String) = SettingsBackup(
         exportedAt = now,
         appVersion = appVersion,
         language = language,
@@ -173,6 +182,7 @@ class DataTransfer(
         roomOrder = view.roomOrder.value,
         roomDescriptions = descriptions.all.value,
         haMapping = logins.haMapping(),
+        comfort = ComfortBackup.fromEntities(dao.allComfortDays(), dao.allComfortWindows()),
     )
 
     private suspend inline fun slices(first: Long, now: Long, block: suspend (Long, Long) -> Unit) {
@@ -187,7 +197,7 @@ class DataTransfer(
     private fun readme(now: Long, appVersion: String) = """
         PureHeat export (${java.time.Instant.ofEpochMilli(now)}, app $appVersion)
 
-        settings.json     settings (room descriptions, view, language, Home Assistant mapping) – no access data
+        settings.json     settings (room descriptions, view, language, Home Assistant mapping, comfort times) – no access data
         room_names.csv    room id -> name at export time
         rooms.csv         per room: actual/target temperature (°C), valve 0..1, humidity (%RH)
         circuits.csv      per floor heating channel: valve 0..1

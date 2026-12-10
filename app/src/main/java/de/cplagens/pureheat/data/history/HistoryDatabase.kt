@@ -346,6 +346,21 @@ interface HistoryDao {
 
     @Query("DELETE FROM comfort_window")
     suspend fun clearComfortWindows()
+
+    @Query("SELECT * FROM comfort_day")
+    suspend fun allComfortDays(): List<ComfortDayEntity>
+
+    @Query("SELECT * FROM comfort_window ORDER BY roomId, weekday, start")
+    suspend fun allComfortWindows(): List<ComfortWindowEntity>
+
+    /** Import: replaces the comfort settings of all rooms at once. */
+    @Transaction
+    suspend fun replaceAllComfort(days: List<ComfortDayEntity>, windows: List<ComfortWindowEntity>) {
+        clearComfortDays()
+        clearComfortWindows()
+        insertComfortDays(days)
+        insertComfortWindows(windows)
+    }
 }
 
 @Database(

@@ -74,6 +74,7 @@ Paths relative to `app/src/main/java/de/cplagens/pureheat/`.
 | `ai/OnDeviceAi.kt` | Gemini Nano via ML Kit: availability, system download, JSON answer (shared) |
 | `profile/ProfileFromText.kt` / `ProfileDescriber.kt` | Text → heating profile suggestion (Nano or keywords), validation against grid/limits |
 | `export/Csv.kt` / `DataTransfer.kt` | Export (ZIP with CSV + settings.json) and import |
+| `export/ComfortBackup.kt` | Pure: comfort windows (DB rows) ↔ the `comfort` map in settings.json (null in old exports = keep) |
 | `demo/DemoHome.kt` | Pure: invented flat (6 rooms, profiles, weather), deterministic simulation incl. aired bedroom and showers |
 | `demo/DemoCloud.kt` | Offline `HeatingCloud` for demo mode (raw JSON like the real cloud, profile edits in memory) + seed history (3 weeks, probe results, descriptions) |
 | `hmip/HeatingCloud.kt` | Interface of the cloud calls after login; `HmipClient` or `DemoCloud` (chosen by `DemoHome.SGTIN` in the repository) |
