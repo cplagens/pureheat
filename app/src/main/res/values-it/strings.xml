@@ -700,4 +700,10 @@
     <string name="help_source_ha_setup_text">1. In Home Assistant installa «Homematic(IP) Local» (tramite HACS) e aggiungi la tua centrale. I termostati compaiono quindi come entità climate.\n2. Attiva i sensori di apertura valvola dell’attuatore del riscaldamento a pavimento (disattivati di default) – altrimenti l’app non vede i circuiti.\n3. Rendi Home Assistant raggiungibile via https, ad es. con l’add-on Let’s Encrypt o NGINX, un reverse proxy o Home Assistant Cloud. Va bene anche un certificato autofirmato: l’app ne mostra una volta l’impronta da confermare.\n4. In Home Assistant apri il tuo profilo → Sicurezza → Token di accesso a lunga durata, crea un token e copialo.\n5. Qui scegli «Home Assistant», tocca «Cerca nella rete» o inserisci l’indirizzo (ad es. https://homeassistant.local:8123), incolla il token e tocca «Collega».\n6. Conferma le stanze trovate. Poi, in «Assegnazione» nella panoramica, assegna circuiti, sensori esterni e contatti finestra alle stanze – «Suggerisci assegnazione» compila ciò che riconosce.</string>
     <string name="help_source_safety_title">Accesso e sicurezza</string>
     <string name="help_source_safety_text">In entrambi i casi i dati di accesso restano su questo telefono. PureHeat modifica il riscaldamento solo dove lo confermi (profili di riscaldamento, modalità manuale). Un token di Home Assistant potrebbe fare molto di più – l’app chiama solo i pochi servizi di riscaldamento che le servono.</string>
+    <string name="comfort_copy_rooms">Copia in altre stanze…</string>
+    <string name="comfort_copy_rooms_title">Copia orari di comfort</string>
+    <string name="comfort_copy_rooms_whole_week">Tutta la settimana invece di solo %1$s</string>
+    <string name="comfort_copy_rooms_note">Sostituisce gli orari di comfort salvati delle stanze scelte in questi giorni. Nulla viene scritto sul riscaldamento.</string>
+    <string name="comfort_copy_rooms_confirm">Copia</string>
+    <string name="comfort_copy_rooms_done">Stanze aggiornate: %1$d</string>
 </resources>

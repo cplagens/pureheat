@@ -700,4 +700,10 @@
     <string name="help_source_ha_setup_text">1. No Home Assistant, instala «Homematic(IP) Local» (através do HACS) e adiciona a tua central. Os termóstatos aparecem então como entidades climate.\n2. Ativa os sensores de abertura da válvula do atuador do piso radiante (desativados por predefinição) – caso contrário a app não vê os circuitos.\n3. Torna o Home Assistant acessível por https, p. ex. com o add-on Let’s Encrypt ou NGINX, um proxy inverso ou o Home Assistant Cloud. Um certificado autoassinado também serve: a app mostra uma vez a sua impressão digital para confirmares.\n4. No Home Assistant abre o teu perfil → Segurança → Tokens de acesso de longa duração, cria um token e copia-o.\n5. Aqui escolhe «Home Assistant», toca em «Procurar na rede» ou introduz o endereço (p. ex. https://homeassistant.local:8123), cola o token e toca em «Ligar».\n6. Confirma as divisões encontradas. Depois, em «Atribuição» na vista geral, atribui circuitos, sensores exteriores e contactos de janela às divisões – «Sugerir atribuição» preenche o que reconhece.</string>
     <string name="help_source_safety_title">Acesso e segurança</string>
     <string name="help_source_safety_text">Em ambos os casos, os dados de acesso ficam neste telemóvel. O PureHeat só altera o aquecimento onde tu confirmas (perfis de aquecimento, modo manual). Um token do Home Assistant poderia fazer muito mais – a app só chama os poucos serviços de aquecimento de que precisa.</string>
+    <string name="comfort_copy_rooms">Copiar para outros cômodos…</string>
+    <string name="comfort_copy_rooms_title">Copiar horários de conforto</string>
+    <string name="comfort_copy_rooms_whole_week">Semana inteira em vez de só %1$s</string>
+    <string name="comfort_copy_rooms_note">Substitui os horários de conforto salvos dos cômodos escolhidos nesses dias. Nada é gravado no aquecimento.</string>
+    <string name="comfort_copy_rooms_confirm">Copiar</string>
+    <string name="comfort_copy_rooms_done">Cômodos atualizados: %1$d</string>
 </resources>

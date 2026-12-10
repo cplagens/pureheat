@@ -725,4 +725,10 @@
     <string name="help_source_ha_setup_text">1. In Home Assistant, install “Homematic(IP) Local” (via HACS) and add your central unit. The thermostats then appear as climate entities.\n2. Enable the valve level sensors of the floor heating actuator (they are disabled by default) – otherwise the app can’t see the heating circuits.\n3. Make Home Assistant reachable via https, e.g. with the Let’s Encrypt or NGINX add-on, a reverse proxy or Home Assistant Cloud. A self-signed certificate works too: the app shows its fingerprint once for you to confirm.\n4. In Home Assistant open your profile → Security → Long-lived access tokens, create a token and copy it.\n5. Here choose “Home Assistant”, tap “Search the network” or enter the address (e.g. https://homeassistant.local:8123), paste the token and tap “Connect”.\n6. Confirm the rooms found. Then assign heating circuits, outside sensors and window contacts to the rooms under “Assignment” on the overview – “Suggest assignment” fills in what it can.</string>
     <string name="help_source_safety_title">Access and safety</string>
     <string name="help_source_safety_text">Either way, the access data stays on this phone. PureHeat only changes the heating where you confirm it (heating profiles, manual mode). A Home Assistant token could do much more – the app only calls the few heating services it needs.</string>
+    <string name="comfort_copy_rooms">Copy to other rooms…</string>
+    <string name="comfort_copy_rooms_title">Copy comfort times</string>
+    <string name="comfort_copy_rooms_whole_week">Whole week instead of only %1$s</string>
+    <string name="comfort_copy_rooms_note">Replaces the saved comfort times of the chosen rooms on these days. Nothing is written to the heating.</string>
+    <string name="comfort_copy_rooms_confirm">Copy</string>
+    <string name="comfort_copy_rooms_done">Rooms updated: %1$d</string>
 </resources>

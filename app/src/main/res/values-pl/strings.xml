@@ -703,4 +703,10 @@
     <string name="help_source_ha_setup_text">1. Zainstaluj w Home Assistant „Homematic(IP) Local” (przez HACS) i dodaj swoją centralę. Termostaty pojawią się jako encje climate.\n2. Włącz czujniki otwarcia zaworów siłownika ogrzewania podłogowego (domyślnie wyłączone) – inaczej aplikacja nie widzi obiegów.\n3. Udostępnij Home Assistant przez https, np. dodatkiem Let’s Encrypt lub NGINX, reverse proxy albo Home Assistant Cloud. Certyfikat samopodpisany też działa: aplikacja raz pokaże jego odcisk do potwierdzenia.\n4. W Home Assistant otwórz swój profil → Bezpieczeństwo → Tokeny dostępu długoterminowego, utwórz token i skopiuj go.\n5. Tutaj wybierz „Home Assistant”, dotknij „Szukaj w sieci” lub wpisz adres (np. https://homeassistant.local:8123), wklej token i dotknij „Połącz”.\n6. Potwierdź znalezione pomieszczenia. Następnie w „Przypisanie” na przeglądzie przypisz obiegi, czujniki zewnętrzne i kontaktrony okienne do pomieszczeń – „Zaproponuj przypisanie” uzupełni to, co rozpozna.</string>
     <string name="help_source_safety_title">Dostęp i bezpieczeństwo</string>
     <string name="help_source_safety_text">W obu przypadkach dane dostępowe zostają na tym telefonie. PureHeat zmienia ogrzewanie tylko tam, gdzie to potwierdzisz (profile ogrzewania, tryb ręczny). Token Home Assistant mógłby znacznie więcej – aplikacja wywołuje tylko kilka potrzebnych usług ogrzewania.</string>
+    <string name="comfort_copy_rooms">Kopiuj do innych pomieszczeń…</string>
+    <string name="comfort_copy_rooms_title">Kopiuj godziny komfortu</string>
+    <string name="comfort_copy_rooms_whole_week">Cały tydzień zamiast tylko %1$s</string>
+    <string name="comfort_copy_rooms_note">Zastępuje zapisane godziny komfortu wybranych pomieszczeń w tych dniach. Nic nie jest zapisywane w ogrzewaniu.</string>
+    <string name="comfort_copy_rooms_confirm">Kopiuj</string>
+    <string name="comfort_copy_rooms_done">Zaktualizowane pomieszczenia: %1$d</string>
 </resources>

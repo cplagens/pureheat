@@ -694,4 +694,10 @@
     <string name="help_source_ha_setup_text">1. 在 Home Assistant 中（通过 HACS）安装“Homematic(IP) Local”并添加你的中央控制器。恒温器随后会显示为 climate 实体。\n2. 启用地暖执行器的阀门开度传感器（默认禁用）– 否则应用看不到供暖回路。\n3. 让 Home Assistant 可通过 https 访问，例如使用 Let’s Encrypt 或 NGINX 加载项、反向代理或 Home Assistant Cloud。自签名证书也可以：应用会显示一次其指纹供你确认。\n4. 在 Home Assistant 中打开个人资料 → 安全 → 长期访问令牌，创建令牌并复制。\n5. 在这里选择“Home Assistant”，点击“在网络中搜索”或输入地址（例如 https://homeassistant.local:8123），粘贴令牌并点击“连接”。\n6. 确认找到的房间。然后在概览中的“分配”里，把供暖回路、室外传感器和门窗传感器分配到各房间 – “建议分配”会填写能识别的部分。</string>
     <string name="help_source_safety_title">访问与安全</string>
     <string name="help_source_safety_text">无论哪种方式，访问数据都只保存在这部手机上。PureHeat 只在你确认的地方修改供暖（供暖方案、手动模式）。Home Assistant 令牌本可以做更多事 – 应用只调用它需要的少数几个供暖服务。</string>
+    <string name="comfort_copy_rooms">复制到其他房间…</string>
+    <string name="comfort_copy_rooms_title">复制舒适时段</string>
+    <string name="comfort_copy_rooms_whole_week">整周，而不只是%1$s</string>
+    <string name="comfort_copy_rooms_note">替换所选房间在这些日子已保存的舒适时段。不会向供暖系统写入任何内容。</string>
+    <string name="comfort_copy_rooms_confirm">复制</string>
+    <string name="comfort_copy_rooms_done">已更新房间：%1$d</string>
 </resources>

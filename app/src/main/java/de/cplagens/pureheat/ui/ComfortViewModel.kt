@@ -124,6 +124,19 @@ class ComfortViewModel(app: Application, private val roomId: String) : AndroidVi
 
     fun copyDay(from: Weekday, to: Set<Weekday>) = edit { ComfortEditing.copyDay(it, from, to) }
 
+    /**
+     * Local only: copies [days] of the edited week into the saved windows of [rooms] (same
+     * weekdays). Their saved weeks are changed right away; this room's draft stays unsaved.
+     */
+    fun copyToRooms(rooms: List<Room>, days: Set<Weekday>) {
+        val source = _ui.value.edited ?: return
+        if (rooms.isEmpty() || days.isEmpty()) return
+        viewModelScope.launch {
+            rooms.forEach { r -> repository.saveComfort(r.id, ComfortEditing.copyToRoom(source, repository.comfort(r.id), days)) }
+            _ui.update { it.copy(message = UiText.Res(R.string.comfort_copy_rooms_done, listOf(rooms.size)), error = null) }
+        }
+    }
+
     fun discard() = _ui.update {
         it.copy(edited = it.original?.takeIf { o -> o.isNotEmpty() } ?: it.edited, message = null)
     }

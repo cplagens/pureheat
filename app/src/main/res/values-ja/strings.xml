@@ -694,4 +694,10 @@
     <string name="help_source_ha_setup_text">1. Home Assistant に「Homematic(IP) Local」を（HACS 経由で）インストールし、セントラルユニットを追加します。サーモスタットが climate エンティティとして表示されます。\n2. 床暖房アクチュエーターのバルブ開度センサーを有効にします（既定では無効）– そうしないとアプリが暖房回路を認識できません。\n3. Home Assistant に https でアクセスできるようにします（例：Let’s Encrypt や NGINX アドオン、リバースプロキシ、Home Assistant Cloud）。自己署名証明書でも構いません：アプリが一度だけフィンガープリントを表示するので確認してください。\n4. Home Assistant でプロフィール → セキュリティ → 長期アクセストークン を開き、トークンを作成してコピーします。\n5. ここで「Home Assistant」を選び、「ネットワークで検索」をタップするかアドレス（例：https://homeassistant.local:8123）を入力し、トークンを貼り付けて「接続」をタップします。\n6. 見つかった部屋を確認します。その後、概要画面の「割り当て」で暖房回路、外気センサー、窓センサーを部屋に割り当てます – 「割り当てを提案」で認識できた分が入力されます。</string>
     <string name="help_source_safety_title">アクセスと安全性</string>
     <string name="help_source_safety_text">どちらの方法でも、アクセス情報はこのスマートフォンに残ります。PureHeat が暖房を変更するのは、あなたが確認した場合だけです（暖房プロファイル、手動モード）。Home Assistant のトークンはもっと多くのことができますが、アプリは必要な少数の暖房サービスしか呼び出しません。</string>
+    <string name="comfort_copy_rooms">他の部屋にコピー…</string>
+    <string name="comfort_copy_rooms_title">快適時間をコピー</string>
+    <string name="comfort_copy_rooms_whole_week">%1$sだけでなく1週間すべて</string>
+    <string name="comfort_copy_rooms_note">選んだ部屋の、これらの曜日に保存された快適時間を置き換えます。暖房には何も書き込みません。</string>
+    <string name="comfort_copy_rooms_confirm">コピー</string>
+    <string name="comfort_copy_rooms_done">更新した部屋: %1$d</string>
 </resources>

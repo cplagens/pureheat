@@ -62,4 +62,14 @@ object ComfortEditing {
         val source = days[from] ?: return days
         return days + to.associateWith { source }
     }
+
+    /**
+     * Copies [days] of [source] into another room's saved week [target]. A room without saved
+     * windows starts from [defaultWeek], so it never ends up with only the copied days.
+     */
+    fun copyToRoom(
+        source: Map<Weekday, ComfortDay>,
+        target: Map<Weekday, ComfortDay>,
+        days: Set<Weekday>,
+    ): Map<Weekday, ComfortDay> = target.ifEmpty { defaultWeek() } + source.filterKeys { it in days }
 }

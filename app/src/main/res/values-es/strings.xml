@@ -700,4 +700,10 @@
     <string name="help_source_ha_setup_text">1. En Home Assistant, instala «Homematic(IP) Local» (mediante HACS) y añade tu central. Los termostatos aparecen entonces como entidades climate.\n2. Activa los sensores de apertura de válvula del actuador de suelo radiante (desactivados por defecto) – si no, la app no ve los circuitos.\n3. Haz que Home Assistant sea accesible por https, p. ej. con el complemento Let’s Encrypt o NGINX, un proxy inverso o Home Assistant Cloud. Un certificado autofirmado también sirve: la app muestra una vez su huella para que la confirmes.\n4. En Home Assistant abre tu perfil → Seguridad → Tokens de acceso de larga duración, crea un token y cópialo.\n5. Aquí elige «Home Assistant», toca «Buscar en la red» o introduce la dirección (p. ej. https://homeassistant.local:8123), pega el token y toca «Conectar».\n6. Confirma las habitaciones encontradas. Después, en «Asignación» de la vista general, asigna circuitos, sensores exteriores y contactos de ventana a las habitaciones – «Sugerir asignación» rellena lo que reconoce.</string>
     <string name="help_source_safety_title">Acceso y seguridad</string>
     <string name="help_source_safety_text">En ambos casos, los datos de acceso se quedan en este teléfono. PureHeat solo cambia la calefacción donde tú lo confirmas (perfiles de calefacción, modo manual). Un token de Home Assistant podría hacer mucho más – la app solo llama a los pocos servicios de calefacción que necesita.</string>
+    <string name="comfort_copy_rooms">Copiar a otras habitaciones…</string>
+    <string name="comfort_copy_rooms_title">Copiar horarios de confort</string>
+    <string name="comfort_copy_rooms_whole_week">Toda la semana en lugar de solo %1$s</string>
+    <string name="comfort_copy_rooms_note">Sustituye los horarios de confort guardados de las habitaciones elegidas en esos días. No se escribe nada en la calefacción.</string>
+    <string name="comfort_copy_rooms_confirm">Copiar</string>
+    <string name="comfort_copy_rooms_done">Habitaciones actualizadas: %1$d</string>
 </resources>

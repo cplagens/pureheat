@@ -697,4 +697,10 @@
     <string name="help_source_ha_setup_text">1. Home Assistant’ta “Homematic(IP) Local”ı (HACS ile) kur ve merkez üniteni ekle. Termostatlar climate varlıkları olarak görünür.\n2. Yerden ısıtma aktüatörünün vana açıklığı sensörlerini etkinleştir (varsayılan olarak kapalı) – aksi halde uygulama ısıtma devrelerini göremez.\n3. Home Assistant’ı https ile erişilebilir yap, ör. Let’s Encrypt veya NGINX eklentisi, bir ters vekil sunucu ya da Home Assistant Cloud ile. Kendinden imzalı sertifika da olur: uygulama onaylaman için parmak izini bir kez gösterir.\n4. Home Assistant’ta profilini aç → Güvenlik → Uzun ömürlü erişim belirteçleri, bir belirteç oluştur ve kopyala.\n5. Burada “Home Assistant”ı seç, “Ağda ara”ya dokun veya adresi gir (ör. https://homeassistant.local:8123), belirteci yapıştır ve “Bağlan”a dokun.\n6. Bulunan odaları onayla. Ardından genel bakıştaki “Atama” altında ısıtma devrelerini, dış sensörleri ve pencere kontaklarını odalara ata – “Atama öner” tanıyabildiklerini doldurur.</string>
     <string name="help_source_safety_title">Erişim ve güvenlik</string>
     <string name="help_source_safety_text">Her iki yolda da erişim bilgileri bu telefonda kalır. PureHeat ısıtmayı yalnızca senin onayladığın yerde değiştirir (ısıtma profilleri, manuel mod). Bir Home Assistant belirteci çok daha fazlasını yapabilir – uygulama yalnızca ihtiyaç duyduğu birkaç ısıtma hizmetini çağırır.</string>
+    <string name="comfort_copy_rooms">Diğer odalara kopyala…</string>
+    <string name="comfort_copy_rooms_title">Konfor saatlerini kopyala</string>
+    <string name="comfort_copy_rooms_whole_week">Yalnızca %1$s yerine tüm hafta</string>
+    <string name="comfort_copy_rooms_note">Seçilen odaların bu günlerdeki kayıtlı konfor saatlerini değiştirir. Isıtmaya hiçbir şey yazılmaz.</string>
+    <string name="comfort_copy_rooms_confirm">Kopyala</string>
+    <string name="comfort_copy_rooms_done">Güncellenen odalar: %1$d</string>
 </resources>

@@ -31,6 +31,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Checkbox
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -61,6 +63,8 @@ import kotlin.math.roundToInt
 @Composable
 fun ComfortScreen(
     room: Room,
+    /** All rooms; the others are targets for "Copy to other rooms". */
+    allRooms: List<Room>,
     vm: ComfortViewModel,
     onBack: () -> Unit,
     /** Hands the suggested days of the active profile to the profile editor (not saved there yet). */
@@ -70,7 +74,21 @@ fun ComfortScreen(
     val state by vm.ui.collectAsStateWithLifecycle()
     LaunchedEffect(room.id) { vm.start(room) }
     var expandedDay by rememberSaveable { mutableStateOf<Weekday?>(null) }
+    var copyDay by rememberSaveable { mutableStateOf<Weekday?>(null) }
     val week = state.edited
+    val otherRooms = allRooms.filter { it.id != room.id }
+
+    copyDay?.let { day ->
+        CopyToRoomsDialog(
+            day = day,
+            otherRooms = otherRooms,
+            onConfirm = { rooms, wholeWeek ->
+                vm.copyToRooms(rooms, if (wholeWeek) Weekday.entries.toSet() else setOf(day))
+                copyDay = null
+            },
+            onDismiss = { copyDay = null },
+        )
+    }
 
     LazyColumn(
         modifier = modifier,
@@ -137,6 +155,11 @@ fun ComfortScreen(
                                         onCopy = { targets -> vm.copyDay(day, targets) },
                                         comfort = true,
                                     )
+                                    if (otherRooms.isNotEmpty()) {
+                                        TextButton(onClick = { copyDay = day }, contentPadding = PaddingValues(0.dp)) {
+                                            Text(stringResource(R.string.comfort_copy_rooms))
+                                        }
+                                    }
                                 }
                                 HorizontalDivider()
                             }
@@ -252,6 +275,59 @@ private fun ComparisonCard(suggestion: ComfortSuggestion?, missing: UiText?, onA
             }
         }
     }
+}
+
+/** Picks the rooms that get [day] (or the whole week) of this room's comfort windows. Local only. */
+@Composable
+private fun CopyToRoomsDialog(
+    day: Weekday,
+    otherRooms: List<Room>,
+    onConfirm: (List<Room>, Boolean) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    var selected by rememberSaveable { mutableStateOf(emptyList<String>()) }
+    var wholeWeek by rememberSaveable { mutableStateOf(false) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.comfort_copy_rooms_title)) },
+        text = {
+            LazyColumn(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                items(otherRooms.size) { i ->
+                    val r = otherRooms[i]
+                    val toggle = { selected = if (r.id in selected) selected - r.id else selected + r.id }
+                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().clickable(onClick = toggle)) {
+                        Checkbox(checked = r.id in selected, onCheckedChange = { toggle() })
+                        Text(r.label.trim())
+                    }
+                }
+                item { HorizontalDivider(Modifier.padding(vertical = 4.dp)) }
+                item {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.fillMaxWidth().clickable { wholeWeek = !wholeWeek },
+                    ) {
+                        Checkbox(checked = wholeWeek, onCheckedChange = { wholeWeek = it })
+                        Text(stringResource(R.string.comfort_copy_rooms_whole_week, stringResource(day.shortRes)))
+                    }
+                }
+                item {
+                    Text(
+                        stringResource(R.string.comfort_copy_rooms_note),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = 8.dp),
+                    )
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(
+                onClick = { onConfirm(otherRooms.filter { it.id in selected }, wholeWeek) },
+                enabled = selected.isNotEmpty(),
+            ) { Text(stringResource(R.string.comfort_copy_rooms_confirm)) }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+    )
 }
 
 @Composable

@@ -697,4 +697,10 @@
     <string name="help_source_ha_setup_text">1. Installeer in Home Assistant ‘Homematic(IP) Local’ (via HACS) en voeg je centrale toe. De thermostaten verschijnen dan als climate-entiteiten.\n2. Schakel de sensoren voor de klepopening van de vloerverwarmingsactor in (standaard uitgeschakeld) – anders ziet de app de verwarmingskringen niet.\n3. Maak Home Assistant bereikbaar via https, bijv. met de Let’s Encrypt- of NGINX-add-on, een reverse proxy of Home Assistant Cloud. Een zelfondertekend certificaat werkt ook: de app toont eenmalig de vingerafdruk ter bevestiging.\n4. Open in Home Assistant je profiel → Beveiliging → Langlevende toegangstokens, maak een token aan en kopieer het.\n5. Kies hier ‘Home Assistant’, tik op ‘Zoeken in het netwerk’ of vul het adres in (bijv. https://homeassistant.local:8123), plak het token en tik op ‘Verbinden’.\n6. Bevestig de gevonden kamers. Wijs daarna onder ‘Toewijzing’ in het overzicht verwarmingskringen, buitensensoren en raamcontacten aan de kamers toe – ‘Toewijzing voorstellen’ vult in wat het herkent.</string>
     <string name="help_source_safety_title">Toegang en veiligheid</string>
     <string name="help_source_safety_text">In beide gevallen blijven de toegangsgegevens op deze telefoon. PureHeat wijzigt de verwarming alleen waar jij dat bevestigt (verwarmingsprofielen, handmatige modus). Een Home Assistant-token zou veel meer kunnen – de app roept alleen de paar verwarmingsdiensten aan die hij nodig heeft.</string>
+    <string name="comfort_copy_rooms">Naar andere kamers kopiëren…</string>
+    <string name="comfort_copy_rooms_title">Comforttijden kopiëren</string>
+    <string name="comfort_copy_rooms_whole_week">Hele week in plaats van alleen %1$s</string>
+    <string name="comfort_copy_rooms_note">Vervangt de opgeslagen comforttijden van de gekozen kamers op deze dagen. Er wordt niets naar de verwarming geschreven.</string>
+    <string name="comfort_copy_rooms_confirm">Kopiëren</string>
+    <string name="comfort_copy_rooms_done">Kamers bijgewerkt: %1$d</string>
 </resources>

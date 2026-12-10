@@ -159,6 +159,7 @@ class MainActivity : AppCompatActivity() {
                                     val profileVm = viewModel(key = "profile-${comfortRoom.id}") { ProfileViewModel(application, comfortRoom.id) }
                                     ComfortScreen(
                                         room = comfortRoom,
+                                        allRooms = rooms,
                                         vm = viewModel(key = "comfort-${comfortRoom.id}") { ComfortViewModel(application, comfortRoom.id) },
                                         onBack = { comfortRoomId = null },
                                         onApplySuggestion = { ref, days ->

@@ -51,4 +51,19 @@ class ComfortEditingTest {
         assertEquals(week[Weekday.SUNDAY], copied[Weekday.FRIDAY])
         assertTrue(ComfortEditing.copyDay(emptyMap(), Weekday.MONDAY, setOf(Weekday.FRIDAY)).isEmpty())
     }
+
+    @Test
+    fun copyToRoomKeepsOtherDaysAndFillsEmptyRooms() {
+        val source = ComfortEditing.copyDay(ComfortEditing.defaultWeek(), Weekday.SUNDAY, setOf(Weekday.MONDAY))
+        val target = ComfortEditing.defaultWeek()
+        val one = ComfortEditing.copyToRoom(source, target, setOf(Weekday.MONDAY))
+        assertEquals(source[Weekday.MONDAY], one[Weekday.MONDAY])
+        assertEquals(target[Weekday.TUESDAY], one[Weekday.TUESDAY])
+
+        val empty = ComfortEditing.copyToRoom(source, emptyMap(), setOf(Weekday.MONDAY))
+        assertEquals(Weekday.entries.toSet(), empty.keys)
+        assertEquals(source[Weekday.MONDAY], empty[Weekday.MONDAY])
+
+        assertEquals(source, ComfortEditing.copyToRoom(source, target, Weekday.entries.toSet()))
+    }
 }

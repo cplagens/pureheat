@@ -713,4 +713,10 @@
     <string name="help_source_ha_setup_text">1. Installiere in Home Assistant „Homematic(IP) Local“ (über HACS) und füge deine Zentrale hinzu. Die Thermostate erscheinen dann als Klima-Entitäten.\n2. Aktiviere die Sensoren für die Ventilöffnung des Fußbodenheizungsaktors (standardmäßig deaktiviert) – sonst sieht die App die Heizkreise nicht.\n3. Mach Home Assistant per https erreichbar, z. B. mit dem Let’s-Encrypt- oder NGINX-Add-on, einem Reverse Proxy oder Home Assistant Cloud. Ein selbstsigniertes Zertifikat geht auch: Die App zeigt dir einmal seinen Fingerabdruck zur Bestätigung.\n4. Öffne in Home Assistant dein Profil → Sicherheit → Langlebige Zugangstoken, erstelle einen Token und kopiere ihn.\n5. Wähle hier „Home Assistant“, tippe auf „Im Netzwerk suchen“ oder gib die Adresse ein (z. B. https://homeassistant.local:8123), füge den Token ein und tippe auf „Verbinden“.\n6. Bestätige die gefundenen Räume. Ordne danach unter „Zuordnung“ in der Übersicht Heizkreise, Außensensoren und Fensterkontakte den Räumen zu – „Zuordnung vorschlagen“ füllt aus, was es erkennt.</string>
     <string name="help_source_safety_title">Zugriff und Sicherheit</string>
     <string name="help_source_safety_text">Auf beiden Wegen bleiben die Zugangsdaten auf diesem Handy. PureHeat ändert die Heizung nur, wo du es bestätigst (Heizprofile, manueller Modus). Ein Home-Assistant-Token könnte viel mehr – die App ruft nur die wenigen Heizungsdienste auf, die sie braucht.</string>
+    <string name="comfort_copy_rooms">In andere Räume kopieren…</string>
+    <string name="comfort_copy_rooms_title">Komfortzeiten kopieren</string>
+    <string name="comfort_copy_rooms_whole_week">Ganze Woche statt nur %1$s</string>
+    <string name="comfort_copy_rooms_note">Ersetzt die gespeicherten Komfortzeiten der gewählten Räume an diesen Tagen. An die Heizung wird nichts geschrieben.</string>
+    <string name="comfort_copy_rooms_confirm">Kopieren</string>
+    <string name="comfort_copy_rooms_done">Räume aktualisiert: %1$d</string>
 </resources>

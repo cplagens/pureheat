@@ -700,4 +700,10 @@
     <string name="help_source_ha_setup_text">1. Dans Home Assistant, installez « Homematic(IP) Local » (via HACS) et ajoutez votre centrale. Les thermostats apparaissent alors comme entités climate.\n2. Activez les capteurs d’ouverture de vanne de l’actionneur de chauffage au sol (désactivés par défaut) – sinon l’application ne voit pas les circuits.\n3. Rendez Home Assistant accessible en https, p. ex. avec le module complémentaire Let’s Encrypt ou NGINX, un proxy inverse ou Home Assistant Cloud. Un certificat auto-signé convient aussi : l’application affiche une fois son empreinte pour que vous la confirmiez.\n4. Dans Home Assistant, ouvrez votre profil → Sécurité → Jetons d’accès longue durée, créez un jeton et copiez-le.\n5. Ici, choisissez « Home Assistant », appuyez sur « Rechercher sur le réseau » ou saisissez l’adresse (p. ex. https://homeassistant.local:8123), collez le jeton et appuyez sur « Connecter ».\n6. Confirmez les pièces trouvées. Ensuite, dans « Affectation » sur la vue d’ensemble, affectez circuits, capteurs extérieurs et contacts de fenêtre aux pièces – « Proposer l’affectation » remplit ce qu’il reconnaît.</string>
     <string name="help_source_safety_title">Accès et sécurité</string>
     <string name="help_source_safety_text">Dans les deux cas, les données d’accès restent sur ce téléphone. PureHeat ne modifie le chauffage que là où vous le confirmez (profils de chauffage, mode manuel). Un jeton Home Assistant pourrait faire bien plus – l’application n’appelle que les quelques services de chauffage nécessaires.</string>
+    <string name="comfort_copy_rooms">Copier vers d\'autres pièces…</string>
+    <string name="comfort_copy_rooms_title">Copier les plages de confort</string>
+    <string name="comfort_copy_rooms_whole_week">Toute la semaine au lieu de %1$s seulement</string>
+    <string name="comfort_copy_rooms_note">Remplace les plages de confort enregistrées des pièces choisies pour ces jours. Rien n\'est écrit sur le chauffage.</string>
+    <string name="comfort_copy_rooms_confirm">Copier</string>
+    <string name="comfort_copy_rooms_done">Pièces mises à jour : %1$d</string>
 </resources>
