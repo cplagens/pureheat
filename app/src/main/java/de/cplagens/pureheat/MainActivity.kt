@@ -177,6 +177,7 @@ class MainActivity : AppCompatActivity() {
                                     ProfileScreen(
                                         room = profileRoom,
                                         allRooms = rooms,
+                                        capabilities = s.capabilities,
                                         vm = viewModel(key = "profile-${profileRoom.id}") { ProfileViewModel(application, profileRoom.id) },
                                         onBack = { profileRoomId = null },
                                         onChanged = viewModel::refresh,

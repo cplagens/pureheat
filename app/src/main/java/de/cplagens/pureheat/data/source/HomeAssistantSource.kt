@@ -5,19 +5,27 @@
  */
 package de.cplagens.pureheat.data.source
 
+import de.cplagens.pureheat.R
 import de.cplagens.pureheat.ha.HaClient
 import de.cplagens.pureheat.ha.HaHistory
 import de.cplagens.pureheat.ha.HaMapping
 import de.cplagens.pureheat.ha.HaStateMapper
+import de.cplagens.pureheat.ha.HaWrites
+import de.cplagens.pureheat.hmip.ControlMode
 import de.cplagens.pureheat.hmip.HeatingProfile
 import de.cplagens.pureheat.hmip.HeatingState
+import de.cplagens.pureheat.hmip.HmipClient
+import de.cplagens.pureheat.hmip.ManualMode
+import de.cplagens.pureheat.hmip.Room
+import de.cplagens.pureheat.ui.UiText
+import kotlinx.coroutines.delay
 import kotlinx.serialization.json.JsonArray
 import java.time.Instant
 
 /**
- * Home Assistant with the Homematic(IP) Local integration, **read-only** for now (concept phase 2):
- * profiles and manual mode follow in later phases, so the UI hides them via [capabilities] and the
- * write calls refuse.
+ * Home Assistant with the Homematic(IP) Local integration. Writes: manual mode and back to automatic
+ * only (concept phase 5, via the whitelist in [HaClient]); profiles follow later, so the UI hides
+ * them via [capabilities] and those calls refuse.
  */
 class HomeAssistantSource(
     private val client: HaClient,
@@ -50,18 +58,52 @@ class HomeAssistantSource(
     override suspend fun loadProfile(roomId: String, index: String, profileId: String): HeatingProfile = unsupported()
     override suspend fun saveProfile(profile: HeatingProfile) = unsupported()
     override suspend fun renameProfile(current: HeatingProfile, name: String) = unsupported()
+
+    /** Homematic(IP) Local offers no service to switch the active profile (checked 2026-12-10). */
     override suspend fun activateProfile(roomId: String, index: String) = unsupported()
-    override suspend fun setManual(roomId: String, temperature: Double) = unsupported()
-    override suspend fun setAutomatic(roomId: String) = unsupported()
+
+    /** `hvac_mode` heat first: a setpoint in auto mode would only last until the next switch point. */
+    override suspend fun setManual(roomId: String, temperature: Double) {
+        require(temperature in MIN_SETPOINT..MAX_SETPOINT) { "Setpoint $temperature out of range" }
+        val entity = climateEntity(roomId)
+        client.callService("climate", "set_hvac_mode", HaWrites.hvacMode(entity, HaWrites.HEAT))
+        client.callService("climate", "set_temperature", HaWrites.temperature(entity, temperature))
+        awaitRoom(roomId) { ManualMode.applied(it, temperature) }
+    }
+
+    override suspend fun setAutomatic(roomId: String) {
+        client.callService("climate", "set_hvac_mode", HaWrites.hvacMode(climateEntity(roomId), HaWrites.AUTO))
+        awaitRoom(roomId) { it?.controlMode == ControlMode.AUTOMATIC }
+    }
+
+    private suspend fun climateEntity(roomId: String): String =
+        HaStateMapper.climateEntity(client.states(), mapping(), roomId)
+            ?: throw HmipClient.HmipException(UiText.Res(R.string.err_ha_room_unmapped))
+
+    /**
+     * HA updates the entity only after the CCU confirms, so the caller's single read-back could see
+     * the old state. Waits until [done] holds or the time is up; the caller then compares anyway.
+     */
+    private suspend fun awaitRoom(roomId: String, done: (Room?) -> Boolean) {
+        repeat(READ_BACK_TRIES) {
+            if (done(fetchState().rooms.firstOrNull { it.id == roomId })) return
+            delay(READ_BACK_DELAY_MS)
+        }
+    }
 
     private fun unsupported(): Nothing = throw UnsupportedOperationException("Not available via Home Assistant yet")
 
     companion object {
         private const val DAY_MS = 24 * 3_600_000L
+        private const val READ_BACK_TRIES = 8
+        private const val READ_BACK_DELAY_MS = 1_500L
+        /** Hard limits of the Homematic thermostats, independent of what the entity reports. */
+        private const val MIN_SETPOINT = 4.5
+        private const val MAX_SETPOINT = 30.5
 
         val CAPABILITIES = SourceCapabilities(
             circuitValves = true, readProfiles = false, writeProfiles = false, activateProfile = false,
-            manualMode = false, faults = true, deviceDiagnostics = false,
+            manualMode = true, faults = true, deviceDiagnostics = false,
         )
     }
 }

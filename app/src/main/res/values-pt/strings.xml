@@ -671,7 +671,7 @@
     <string name="ha_mapping_outside_temperature">Temperatura exterior</string>
     <string name="ha_mapping_outside_humidity">Humidade exterior</string>
     <string name="ha_mapping_none">Nenhum</string>
-    <string name="ha_profiles_unavailable">Os perfis semanais e o modo manual ainda não estão disponíveis através do Home Assistant.</string>
+    <string name="ha_profiles_unavailable">Os perfis semanais ainda não estão disponíveis através do Home Assistant; o modo manual funciona.</string>
     <string name="ha_mapping_windows">Contactos de janela</string>
     <string name="ha_mapping_windows_hint">Atribui os contactos de janela e porta às divisões. Uma janela aberta é mostrada na vista geral.</string>
     <string name="ha_mapping_no_windows">Nenhum contacto de janela ou porta encontrado no Home Assistant.</string>
@@ -682,4 +682,6 @@
     <string name="ha_mapping_suggest_hint">Preenche apenas campos vazios – a partir das áreas do HA e dos nomes dos canais.</string>
     <string name="ha_mapping_suggest_none">Nada mais encontrado – as áreas ou nomes no Home Assistant não correspondem às divisões.</string>
     <string name="ha_mapping_suggest_done">%1$d atribuições sugeridas – verifique-as e guarde.</string>
+    <string name="mode_link">Modo ›</string>
+    <string name="err_ha_room_unmapped">Esta divisão não tem entidade climate no Home Assistant – verifica a atribuição.</string>
 </resources>

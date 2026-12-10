@@ -671,7 +671,7 @@
     <string name="ha_mapping_outside_temperature">Température extérieure</string>
     <string name="ha_mapping_outside_humidity">Humidité extérieure</string>
     <string name="ha_mapping_none">Aucun</string>
-    <string name="ha_profiles_unavailable">Les profils hebdomadaires et le mode manuel ne sont pas encore disponibles via Home Assistant.</string>
+    <string name="ha_profiles_unavailable">Les profils hebdomadaires ne sont pas encore disponibles via Home Assistant ; le mode manuel fonctionne.</string>
     <string name="ha_mapping_windows">Contacts de fenêtre</string>
     <string name="ha_mapping_windows_hint">Attribue les contacts de fenêtre et de porte à leurs pièces. Une fenêtre ouverte est affichée dans l\'aperçu.</string>
     <string name="ha_mapping_no_windows">Aucun contact de fenêtre ou de porte trouvé dans Home Assistant.</string>
@@ -682,4 +682,6 @@
     <string name="ha_mapping_suggest_hint">Remplit uniquement les champs vides – à partir des pièces HA et des noms des canaux.</string>
     <string name="ha_mapping_suggest_none">Rien de plus trouvé – les pièces ou noms dans Home Assistant ne correspondent pas aux pièces.</string>
     <string name="ha_mapping_suggest_done">%1$d affectations proposées – vérifiez-les et enregistrez.</string>
+    <string name="mode_link">Mode ›</string>
+    <string name="err_ha_room_unmapped">Cette pièce n\'a pas d\'entité climate dans Home Assistant – vérifie l\'attribution.</string>
 </resources>

@@ -674,7 +674,7 @@
     <string name="ha_mapping_outside_temperature">Наружная температура</string>
     <string name="ha_mapping_outside_humidity">Наружная влажность</string>
     <string name="ha_mapping_none">Нет</string>
-    <string name="ha_profiles_unavailable">Недельные профили и ручной режим пока недоступны через Home Assistant.</string>
+    <string name="ha_profiles_unavailable">Недельные профили через Home Assistant пока недоступны; ручной режим работает.</string>
     <string name="ha_mapping_windows">Датчики окон</string>
     <string name="ha_mapping_windows_hint">Назначьте датчики окон и дверей комнатам. Открытое окно отображается в обзоре.</string>
     <string name="ha_mapping_no_windows">В Home Assistant не найдено датчиков окон или дверей.</string>
@@ -685,4 +685,6 @@
     <string name="ha_mapping_suggest_hint">Заполняет только пустые поля – по зонам HA и названиям каналов.</string>
     <string name="ha_mapping_suggest_none">Больше ничего не найдено – зоны или названия в Home Assistant не совпадают с комнатами.</string>
     <string name="ha_mapping_suggest_done">Предложено назначений: %1$d – проверьте и сохраните.</string>
+    <string name="mode_link">Режим ›</string>
+    <string name="err_ha_room_unmapped">У этой комнаты нет climate-сущности в Home Assistant – проверьте назначение.</string>
 </resources>

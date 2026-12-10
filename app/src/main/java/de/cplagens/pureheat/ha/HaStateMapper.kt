@@ -62,6 +62,14 @@ object HaStateMapper {
     /** Room IDs in the DB: the thermostat's device address, so they stay stable across HA renames. */
     fun roomId(climateAddress: String): String = climateAddress.substringBefore(':')
 
+    /** entity_id of the climate entity behind [roomId] (see [roomId]), null if unmapped or gone. */
+    fun climateEntity(states: JsonArray, mapping: HaMapping, roomId: String): String? {
+        val address = mapping.rooms.firstOrNull { roomId(it.climate) == roomId }?.climate ?: return null
+        return states.mapNotNull { it as? JsonObject }
+            .firstOrNull { it.entityId?.startsWith("climate.") == true && it.attrs.str("address") == address }
+            ?.entityId
+    }
+
     fun map(states: JsonArray, mapping: HaMapping): HeatingState {
         val entities = states.mapNotNull { it as? JsonObject }
         val climates = entities.filter { it.entityId?.startsWith("climate.") == true }

@@ -684,7 +684,7 @@
     <string name="ha_mapping_outside_temperature">Außentemperatur</string>
     <string name="ha_mapping_outside_humidity">Außenfeuchte</string>
     <string name="ha_mapping_none">Keiner</string>
-    <string name="ha_profiles_unavailable">Wochenprofile und manueller Modus sind über Home Assistant noch nicht verfügbar.</string>
+    <string name="ha_profiles_unavailable">Wochenprofile gibt es über Home Assistant noch nicht; der manuelle Modus geht.</string>
     <string name="ha_mapping_windows">Fensterkontakte</string>
     <string name="ha_mapping_windows_hint">Ordne Fenster- und Türkontakte ihren Räumen zu. Ein offenes Fenster wird in der Übersicht angezeigt.</string>
     <string name="ha_mapping_no_windows">Keine Fenster- oder Türkontakte in Home Assistant gefunden.</string>
@@ -695,4 +695,6 @@
     <string name="ha_mapping_suggest_hint">Füllt nur offene Felder – aus den HA-Bereichen und den Kanalnamen.</string>
     <string name="ha_mapping_suggest_none">Nichts weiter gefunden – Bereiche oder Namen in Home Assistant passen nicht zu den Räumen.</string>
     <string name="ha_mapping_suggest_done">%1$d Zuordnungen vorgeschlagen – prüfe sie und speichere.</string>
+    <string name="mode_link">Betriebsart ›</string>
+    <string name="err_ha_room_unmapped">Für diesen Raum gibt es keine Climate-Entität in Home Assistant – prüfe die Zuordnung.</string>
 </resources>

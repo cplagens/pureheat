@@ -671,7 +671,7 @@
     <string name="ha_mapping_outside_temperature">Temperatura esterna</string>
     <string name="ha_mapping_outside_humidity">Umidità esterna</string>
     <string name="ha_mapping_none">Nessuno</string>
-    <string name="ha_profiles_unavailable">I profili settimanali e la modalità manuale non sono ancora disponibili tramite Home Assistant.</string>
+    <string name="ha_profiles_unavailable">I profili settimanali non sono ancora disponibili tramite Home Assistant; la modalità manuale funziona.</string>
     <string name="ha_mapping_windows">Contatti finestra</string>
     <string name="ha_mapping_windows_hint">Assegna i contatti di finestre e porte alle loro stanze. Una finestra aperta viene mostrata nella panoramica.</string>
     <string name="ha_mapping_no_windows">Nessun contatto di finestra o porta trovato in Home Assistant.</string>
@@ -682,4 +682,6 @@
     <string name="ha_mapping_suggest_hint">Compila solo i campi vuoti – dalle aree di HA e dai nomi dei canali.</string>
     <string name="ha_mapping_suggest_none">Nient\'altro trovato – le aree o i nomi in Home Assistant non corrispondono alle stanze.</string>
     <string name="ha_mapping_suggest_done">%1$d assegnazioni suggerite – controllale e salva.</string>
+    <string name="mode_link">Modalità ›</string>
+    <string name="err_ha_room_unmapped">Questa stanza non ha un\'entità climate in Home Assistant – controlla l\'assegnazione.</string>
 </resources>

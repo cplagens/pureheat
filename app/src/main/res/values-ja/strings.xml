@@ -665,7 +665,7 @@
     <string name="ha_mapping_outside_temperature">外気温</string>
     <string name="ha_mapping_outside_humidity">外気湿度</string>
     <string name="ha_mapping_none">なし</string>
-    <string name="ha_profiles_unavailable">週間プロファイルと手動モードは、Home Assistant 経由ではまだ利用できません。</string>
+    <string name="ha_profiles_unavailable">週間プロファイルは Home Assistant 経由ではまだ使えません。手動モードは使えます。</string>
     <string name="ha_mapping_windows">窓センサー</string>
     <string name="ha_mapping_windows_hint">窓とドアのセンサーを部屋に割り当てます。開いている窓は概要に表示されます。</string>
     <string name="ha_mapping_no_windows">Home Assistant に窓またはドアのセンサーが見つかりません。</string>
@@ -676,4 +676,6 @@
     <string name="ha_mapping_suggest_hint">空欄のみを埋めます – HA のエリアとチャンネル名から。</string>
     <string name="ha_mapping_suggest_none">これ以上見つかりません – Home Assistant のエリアや名前が部屋と一致しません。</string>
     <string name="ha_mapping_suggest_done">%1$d 件の割り当てを提案しました – 確認して保存してください。</string>
+    <string name="mode_link">モード ›</string>
+    <string name="err_ha_room_unmapped">この部屋には Home Assistant の climate エンティティがありません。割り当てを確認してください。</string>
 </resources>

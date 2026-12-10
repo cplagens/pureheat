@@ -668,7 +668,7 @@
     <string name="ha_mapping_outside_temperature">Dış sıcaklık</string>
     <string name="ha_mapping_outside_humidity">Dış nem</string>
     <string name="ha_mapping_none">Yok</string>
-    <string name="ha_profiles_unavailable">Haftalık profiller ve manuel mod henüz Home Assistant üzerinden kullanılamıyor.</string>
+    <string name="ha_profiles_unavailable">Haftalık profiller Home Assistant üzerinden henüz kullanılamıyor; manuel mod çalışıyor.</string>
     <string name="ha_mapping_windows">Pencere kontakları</string>
     <string name="ha_mapping_windows_hint">Pencere ve kapı kontaklarını odalarına ata. Açık bir pencere genel bakışta gösterilir.</string>
     <string name="ha_mapping_no_windows">Home Assistant\'ta pencere veya kapı kontağı bulunamadı.</string>
@@ -679,4 +679,6 @@
     <string name="ha_mapping_suggest_hint">Yalnızca boş alanları doldurur – HA alanlarından ve kanal adlarından.</string>
     <string name="ha_mapping_suggest_none">Başka bir şey bulunamadı – Home Assistant\'taki alanlar veya adlar odalarla eşleşmiyor.</string>
     <string name="ha_mapping_suggest_done">%1$d atama önerildi – kontrol edip kaydedin.</string>
+    <string name="mode_link">Mod ›</string>
+    <string name="err_ha_room_unmapped">Bu odanın Home Assistant\'ta climate varlığı yok – atamayı kontrol et.</string>
 </resources>

@@ -10,7 +10,8 @@ Newest version on top. The version is the git tag of the release (`vX.Y.Z`, see 
 - Setup: connect via Home Assistant (Homematic(IP) Local, https, access token) as an alternative to
   the cloud; self-signed certificates are trusted only after you confirm the fingerprint.
   "Assignment" on the dashboard assigns the floor heating circuits to rooms and picks the outside
-  sensors and window contacts. Weekly profiles and manual mode stay cloud-only for now (hint on the dashboard).
+  sensors and window contacts. Manual mode (fixed setpoint / back to automatic) also works via Home
+  Assistant ("Mode ›" on the room card); weekly profiles stay cloud-only for now (hint on the dashboard).
   The assignment is part of the export; after an import it is reused for known thermostats.
   The setup and "Suggest assignment" propose circuits, window contacts and the outside sensor from
   the Home Assistant areas and channel names; you check and save.

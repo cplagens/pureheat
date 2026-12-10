@@ -674,7 +674,7 @@
     <string name="ha_mapping_outside_temperature">Temperatura zewnętrzna</string>
     <string name="ha_mapping_outside_humidity">Wilgotność zewnętrzna</string>
     <string name="ha_mapping_none">Brak</string>
-    <string name="ha_profiles_unavailable">Profile tygodniowe i tryb ręczny nie są jeszcze dostępne przez Home Assistant.</string>
+    <string name="ha_profiles_unavailable">Profile tygodniowe nie są jeszcze dostępne przez Home Assistant; tryb ręczny działa.</string>
     <string name="ha_mapping_windows">Czujniki okien</string>
     <string name="ha_mapping_windows_hint">Przypisz czujniki okien i drzwi do pomieszczeń. Otwarte okno jest pokazywane w przeglądzie.</string>
     <string name="ha_mapping_no_windows">Nie znaleziono czujników okien ani drzwi w Home Assistant.</string>
@@ -685,4 +685,6 @@
     <string name="ha_mapping_suggest_hint">Uzupełnia tylko puste pola – na podstawie obszarów HA i nazw kanałów.</string>
     <string name="ha_mapping_suggest_none">Nic więcej nie znaleziono – obszary lub nazwy w Home Assistant nie pasują do pomieszczeń.</string>
     <string name="ha_mapping_suggest_done">Zaproponowano przypisania: %1$d – sprawdź je i zapisz.</string>
+    <string name="mode_link">Tryb ›</string>
+    <string name="err_ha_room_unmapped">To pomieszczenie nie ma encji climate w Home Assistant – sprawdź przypisanie.</string>
 </resources>

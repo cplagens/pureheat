@@ -665,7 +665,7 @@
     <string name="ha_mapping_outside_temperature">室外温度</string>
     <string name="ha_mapping_outside_humidity">室外湿度</string>
     <string name="ha_mapping_none">无</string>
-    <string name="ha_profiles_unavailable">每周配置文件和手动模式暂时无法通过 Home Assistant 使用。</string>
+    <string name="ha_profiles_unavailable">通过 Home Assistant 暂不支持每周配置文件；手动模式可用。</string>
     <string name="ha_mapping_windows">窗户传感器</string>
     <string name="ha_mapping_windows_hint">将窗户和门传感器分配到各自的房间。打开的窗户会显示在概览中。</string>
     <string name="ha_mapping_no_windows">在 Home Assistant 中未找到窗户或门传感器。</string>
@@ -676,4 +676,6 @@
     <string name="ha_mapping_suggest_hint">仅填充空白项 – 依据 HA 区域和通道名称。</string>
     <string name="ha_mapping_suggest_none">未找到更多 – Home Assistant 中的区域或名称与房间不匹配。</string>
     <string name="ha_mapping_suggest_done">已建议 %1$d 项分配 – 请检查并保存。</string>
+    <string name="mode_link">模式 ›</string>
+    <string name="err_ha_room_unmapped">此房间在 Home Assistant 中没有 climate 实体，请检查分配。</string>
 </resources>

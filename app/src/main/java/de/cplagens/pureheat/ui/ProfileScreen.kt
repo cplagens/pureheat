@@ -60,6 +60,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.cplagens.pureheat.hmip.ControlMode
 import de.cplagens.pureheat.hmip.HeatingPeriod
+import de.cplagens.pureheat.data.source.SourceCapabilities
 import de.cplagens.pureheat.hmip.ManualMode
 import de.cplagens.pureheat.hmip.HeatingProfileCodec.formatTime
 import de.cplagens.pureheat.hmip.MINUTES_PER_DAY
@@ -79,6 +80,7 @@ import kotlin.math.abs
 fun ProfileScreen(
     room: Room,
     allRooms: List<Room>,
+    capabilities: SourceCapabilities,
     vm: ProfileViewModel,
     onBack: () -> Unit,
     onChanged: () -> Unit,
@@ -86,7 +88,9 @@ fun ProfileScreen(
     modifier: Modifier = Modifier,
 ) {
     val state by vm.ui.collectAsStateWithLifecycle()
+    // Without profile reads (Home Assistant) the screen only offers the manual mode.
     val refs = room.profiles.filter { it.visible || it.index == room.activeProfile }
+        .takeIf { capabilities.readProfiles }.orEmpty()
     LaunchedEffect(room.id) {
         val initial = refs.firstOrNull { it.index == room.activeProfile } ?: refs.firstOrNull()
         if (state.selected == null && initial != null) vm.select(initial)
@@ -113,13 +117,23 @@ fun ProfileScreen(
                 Spacer(Modifier.width(8.dp))
                 Text(room.label.trim(), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
             }
-            ModeSection(
-                room = room,
-                enabled = !busy && !state.dirty,
-                onManual = { manualDialog = true },
-                onAutomatic = { confirmAutomatic = true },
-            )
-            Text(stringResource(R.string.profiles_title), style = MaterialTheme.typography.titleMedium)
+            if (capabilities.manualMode) {
+                ModeSection(
+                    room = room,
+                    enabled = !busy && !state.dirty,
+                    onManual = { manualDialog = true },
+                    onAutomatic = { confirmAutomatic = true },
+                )
+            }
+            if (!capabilities.readProfiles) {
+                Text(
+                    stringResource(R.string.ha_profiles_unavailable),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            } else {
+                Text(stringResource(R.string.profiles_title), style = MaterialTheme.typography.titleMedium)
+            }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 refs.forEach { ref ->
                     FilterChip(

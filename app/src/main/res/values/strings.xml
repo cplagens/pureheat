@@ -696,7 +696,7 @@
     <string name="ha_mapping_outside_temperature">Outside temperature</string>
     <string name="ha_mapping_outside_humidity">Outside humidity</string>
     <string name="ha_mapping_none">None</string>
-    <string name="ha_profiles_unavailable">Weekly profiles and manual mode are not available via Home Assistant yet.</string>
+    <string name="ha_profiles_unavailable">Weekly profiles are not available via Home Assistant yet; manual mode works.</string>
     <string name="ha_mapping_windows">Window contacts</string>
     <string name="ha_mapping_windows_hint">Assign window and door contacts to their rooms. An open window is shown on the overview.</string>
     <string name="ha_mapping_no_windows">No window or door contacts found in Home Assistant.</string>
@@ -707,4 +707,6 @@
     <string name="ha_mapping_suggest_hint">Fills only open fields – from the HA areas and the names of the channels.</string>
     <string name="ha_mapping_suggest_none">Nothing more found – the areas or names in Home Assistant do not match the rooms.</string>
     <string name="ha_mapping_suggest_done">%1$d assignments suggested – check them and save.</string>
+    <string name="mode_link">Mode ›</string>
+    <string name="err_ha_room_unmapped">This room has no climate entity in Home Assistant – check the assignment.</string>
 </resources>
