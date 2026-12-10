@@ -46,15 +46,18 @@ object DemoHome {
         val airsAtNight: Boolean = false,
         /** Showers in the morning (and some evenings): quick humidity jump. */
         val showers: Boolean = false,
+        /** Solar gain in K/h per kW/m² global radiation (like the grey box's S). */
+        val solar: Double = 0.0,
     )
 
     val rooms = listOf(
-        DemoRoom("demo-living", Kind.LIVING, listOf(1, 2), k = 0.025, power = 0.9, deadTimeHours = 1.5, humidity = 46),
-        DemoRoom("demo-kitchen", Kind.KITCHEN, listOf(3), k = 0.03, power = 1.0, deadTimeHours = 1.25, humidity = 50),
-        DemoRoom("demo-bedroom", Kind.BEDROOM, listOf(4), k = 0.022, power = 0.8, deadTimeHours = 1.5, humidity = 48, airsAtNight = true),
-        DemoRoom("demo-child", Kind.CHILD, listOf(5), k = 0.024, power = 0.85, deadTimeHours = 1.75, humidity = 47),
-        DemoRoom("demo-office", Kind.OFFICE, listOf(6), k = 0.028, power = 0.75, deadTimeHours = 2.0, humidity = 44),
-        DemoRoom("demo-bath", Kind.BATH, listOf(7), k = 0.03, power = 1.15, deadTimeHours = 1.0, humidity = 55, showers = true),
+        // Solar gain fits the descriptions: living room south/west, bedroom east, bath small window.
+        DemoRoom("demo-living", Kind.LIVING, listOf(1, 2), k = 0.025, power = 0.9, deadTimeHours = 1.5, humidity = 46, solar = 1.0),
+        DemoRoom("demo-kitchen", Kind.KITCHEN, listOf(3), k = 0.03, power = 1.0, deadTimeHours = 1.25, humidity = 50, solar = 0.3),
+        DemoRoom("demo-bedroom", Kind.BEDROOM, listOf(4), k = 0.022, power = 0.8, deadTimeHours = 1.5, humidity = 48, airsAtNight = true, solar = 0.1),
+        DemoRoom("demo-child", Kind.CHILD, listOf(5), k = 0.024, power = 0.85, deadTimeHours = 1.75, humidity = 47, solar = 0.5),
+        DemoRoom("demo-office", Kind.OFFICE, listOf(6), k = 0.028, power = 0.75, deadTimeHours = 2.0, humidity = 44, solar = 0.4),
+        DemoRoom("demo-bath", Kind.BATH, listOf(7), k = 0.03, power = 1.15, deadTimeHours = 1.0, humidity = 55, showers = true, solar = 0.1),
     )
 
     /** Weekly profile the demo starts with (workdays / weekend). */
@@ -97,6 +100,26 @@ object DemoHome {
         val days = t / 86_400_000.0
         return 5.5 + 3.0 * sin(2 * PI * (hour - 9) / 24) + 2.5 * sin(2 * PI * days / 5.3)
     }
+
+    /**
+     * Global radiation of the demo in W/m², like Open-Meteo's `shortwave_radiation`: late-autumn
+     * sun from 08:00 to 16:30 (peak ~12:15, at most [MAX_RADIATION]) times a repeatable cloud
+     * factor per day, so there are sunny and overcast days for the grey box to tell apart.
+     */
+    fun radiationAt(t: Long, zone: ZoneId): Double = radiationAt(Instant.ofEpochMilli(t).atZone(zone))
+
+    private fun radiationAt(local: ZonedDateTime): Double {
+        val hour = local.hour + local.minute / 60.0
+        if (hour <= SUNRISE_H || hour >= SUNSET_H) return 0.0
+        val day = local.toLocalDate().toEpochDay()
+        // 0.15 (overcast) … 1.0 (clear); seed 0 is not used by the prediction noise.
+        val clear = 0.15 + 0.85 * (noise(0, day * 86_400_000L) + 0.5)
+        return MAX_RADIATION * clear * sin(PI * (hour - SUNRISE_H) / (SUNSET_H - SUNRISE_H))
+    }
+
+    private const val SUNRISE_H = 8.0
+    private const val SUNSET_H = 16.5
+    const val MAX_RADIATION = 320.0
 
     data class Point(
         val time: Long,
@@ -154,7 +177,8 @@ object DemoHome {
                 WindowState.TILTED -> 0.008
                 null -> 0.0
             }
-            temp += dtH * ((if (heating) room.power else 0.0) - k * (temp - outsideAt(t, local)) + 1.2 * shower)
+            val sun = if (room.solar > 0) room.solar * radiationAt(local) / 1000.0 else 0.0
+            temp += dtH * ((if (heating) room.power else 0.0) - k * (temp - outsideAt(t, local)) + 1.2 * shower + sun)
             t += STEP_MS
         }
         return out

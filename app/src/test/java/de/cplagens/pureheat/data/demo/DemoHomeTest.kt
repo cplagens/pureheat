@@ -7,8 +7,11 @@ package de.cplagens.pureheat.data.demo
 
 import de.cplagens.pureheat.data.history.BathingDetector
 import de.cplagens.pureheat.data.history.RoomSample
+import de.cplagens.pureheat.data.history.SolarSample
 import de.cplagens.pureheat.data.history.WeatherSample
 import de.cplagens.pureheat.data.history.WindowDetector
+import de.cplagens.pureheat.data.model.GreyBoxFitter
+import de.cplagens.pureheat.data.model.GreyBoxPrior
 import de.cplagens.pureheat.data.model.RoomInsight
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -73,5 +76,20 @@ class DemoHomeTest {
         val a = DemoHome.simulate(room, DemoHome.defaultProfile(room.kind), start, now, zone).last()
         val b = DemoHome.simulate(room, DemoHome.defaultProfile(room.kind), start, now, zone).last()
         assertEquals(a, b)
+    }
+
+    @Test
+    fun `grey box learns the sun of the living room`() {
+        val hour = 3_600_000L
+        val solar = (start - start % hour..now step hour).map { t ->
+            SolarSample(t, (0 until 12).map { DemoHome.radiationAt(t + it * 5 * 60_000L, zone) }.average(), now)
+        }
+        assertTrue("sunny and dull days", solar.maxOf { it.radiation } > 200 && solar.any { it.radiation in 1.0..60.0 })
+        val living = DemoHome.rooms.first { it.kind == DemoHome.Kind.LIVING }
+        val model = GreyBoxFitter.fit(
+            GreyBoxFitter.hourly(samples(living), weather, solar),
+            GreyBoxPrior(solarSd = GreyBoxPrior.SOLAR_SD_SUNNY),
+        )!!
+        assertEquals("S", living.solar, model.solar, 0.5)
     }
 }

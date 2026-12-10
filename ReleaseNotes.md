@@ -23,7 +23,7 @@ Newest version on top. The version is the git tag of the release (`vX.Y.Z`, see 
 - Room model learns the sun: the solar radiation (Open-Meteo, same rounded location) goes into the
   model, so rooms with south or west windows are no longer mistaken for rooms that heat badly.
   The room model card shows how much the sun warms the room; the outlook and the probe run use the
-  forecast sun.
+  forecast sun. The demo mode has sunny and overcast days too.
 - Info: self check – radio signal, devices, heating circuits, recording gaps, settings and room
   model at a glance, with what to do and a shareable report. Read only.
 - Manual mode: set a room to a fixed temperature that stays (the heating profile pauses); back to

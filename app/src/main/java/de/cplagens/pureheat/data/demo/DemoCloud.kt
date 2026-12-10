@@ -11,6 +11,7 @@ import de.cplagens.pureheat.data.history.CircuitSample
 import de.cplagens.pureheat.data.history.ForecastSample
 import de.cplagens.pureheat.data.history.PredictionEntity
 import de.cplagens.pureheat.data.history.RoomSample
+import de.cplagens.pureheat.data.history.SolarSample
 import de.cplagens.pureheat.data.history.WeatherSample
 import de.cplagens.pureheat.data.history.WindowDetector
 import de.cplagens.pureheat.data.probe.ModelSource
@@ -184,11 +185,25 @@ class DemoCloud(private val context: Context) : HeatingCloud {
         }
     }
 
+    /**
+     * Hourly invented radiation from [from] to [to] (keyed by the start of the hour, the value its
+     * mean like Open-Meteo's), so the grey box learns the demo rooms' solar gain.
+     */
+    fun solar(from: Long, to: Long, now: Long): List<SolarSample> {
+        val hour = 3_600_000L
+        val quarter = hour / 4
+        return (from - from % hour..to step hour).map { t ->
+            val mean = (0 until 4).map { DemoHome.radiationAt(t + quarter / 2 + it * quarter, zone) }.average()
+            SolarSample(t, round1(mean), now)
+        }
+    }
+
     class History(
         val rooms: List<RoomSample>,
         val circuits: List<CircuitSample>,
         val weather: List<WeatherSample>,
         val predictions: List<PredictionEntity>,
+        val solar: List<SolarSample>,
     )
 
     /**
@@ -214,7 +229,7 @@ class DemoCloud(private val context: Context) : HeatingCloud {
             val outside = round1(DemoHome.outsideAt(it, zone))
             WeatherSample(it, outside, WindowDetector.absoluteHumidity(outside, DemoHome.OUTSIDE_HUMIDITY))
         }
-        return History(rooms, circuits, weather, predictions)
+        return History(rooms, circuits, weather, predictions, solar(start, now + FORECAST_MS, now))
     }
 
     /** For every setpoint rise of the last week: when it was reached, and a prediction near it. */
@@ -299,6 +314,8 @@ class DemoCloud(private val context: Context) : HeatingCloud {
         const val LEAD_TIME_MS = 2 * 86_400_000L
         const val RECORD_INTERVAL_MS = 15 * 60_000L
         const val HISTORY_MS = 21 * 86_400_000L
+        /** Like the invented temperature forecast: three days ahead. */
+        const val FORECAST_MS = 3 * 86_400_000L
         const val PROBE_DAYS_MS = 7 * 86_400_000L
     }
 }

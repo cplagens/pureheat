@@ -126,6 +126,7 @@ class HeatingRepository(
         dao.insertWeatherAll(history.weather)
         dao.insertPredictions(history.predictions)
         dao.insertForecast(demo.forecast(now))
+        dao.insertSolar(history.solar)
         descriptions.replaceAll(demo.descriptions(now))
     }
 
@@ -148,7 +149,9 @@ class HeatingRepository(
                 forecastClient.hourly(it, pastDays = ForecastClient.pastDaysFor(dao.lastSolarFetch(), now))
             }
             val samples = if (hours == null) this.demo.forecast(now) else ForecastClient.forecastSamples(hours, now)
-            hours?.let { dao.insertSolar(ForecastClient.solarSamples(it, now)) }
+            // The demo's radiation is invented like its forecast: the last fetch's hours up to three days ahead.
+            val solar = if (hours == null) this.demo.solar(last ?: now, now + 3 * 86_400_000L, now) else ForecastClient.solarSamples(hours, now)
+            dao.insertSolar(solar)
             if (samples.isEmpty()) return
             dao.insertForecast(samples)
             dao.pruneForecast(before = now - FORECAST_KEEP_PAST_MS, olderFetchThan = now)
