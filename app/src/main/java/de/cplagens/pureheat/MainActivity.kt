@@ -39,6 +39,8 @@ import de.cplagens.pureheat.ui.ProfileViewModel
 import de.cplagens.pureheat.data.RoomOrder
 import de.cplagens.pureheat.ui.RoomDetailScreen
 import de.cplagens.pureheat.ui.RoomOrderScreen
+import de.cplagens.pureheat.ui.HaMappingScreen
+import de.cplagens.pureheat.ui.HaMappingViewModel
 import de.cplagens.pureheat.ui.RoomDetailViewModel
 import de.cplagens.pureheat.ui.RoomPropertiesScreen
 import de.cplagens.pureheat.ui.RoomPropertiesViewModel
@@ -73,6 +75,7 @@ class MainActivity : AppCompatActivity() {
                     var showInfo by rememberSaveable { mutableStateOf(false) }
                     var showSelfCheck by rememberSaveable { mutableStateOf(false) }
                     var showOrder by rememberSaveable { mutableStateOf(false) }
+                    var showHaMapping by rememberSaveable { mutableStateOf(false) }
                     val screen = Modifier.padding(padding)
 
                     if (showHelp) {
@@ -101,6 +104,18 @@ class MainActivity : AppCompatActivity() {
                             val propertiesRoom = rooms.firstOrNull { it.id == propertiesRoomId }
                             val comfortRoom = rooms.firstOrNull { it.id == comfortRoomId }
                             when {
+                                showHaMapping && s.homeAssistant -> {
+                                    val mappingVm = viewModel(key = "ha-mapping") { HaMappingViewModel(application) }
+                                    // Leaving without saving drops the edits; the next visit reads HA again.
+                                    val close = { mappingVm.reload(); showHaMapping = false }
+                                    BackHandler(onBack = close)
+                                    HaMappingScreen(
+                                        vm = mappingVm,
+                                        onBack = close,
+                                        onSaved = viewModel::refresh,
+                                        modifier = screen,
+                                    )
+                                }
                                 showOrder -> {
                                     BackHandler { showOrder = false }
                                     RoomOrderScreen(
@@ -188,6 +203,7 @@ class MainActivity : AppCompatActivity() {
                                     modifier = screen,
                                     roomOrder = roomOrder,
                                     onOpenOrder = { showOrder = true },
+                                    onOpenHaMapping = { showHaMapping = true },
                                 )
                             }
                         }

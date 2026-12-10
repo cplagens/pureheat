@@ -53,6 +53,11 @@ class LoginStore(
         haMapping.save(mapping)
     }
 
+    /** Mapping screen: replaces the mapping of the stored Home Assistant login (no-op without one). */
+    fun saveHaMapping(mapping: HaMapping) {
+        if (ha.load() != null && mapping.rooms.isNotEmpty()) haMapping.save(mapping)
+    }
+
     fun clear() {
         cloud.clear()
         clearHomeAssistant()

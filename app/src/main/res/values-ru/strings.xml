@@ -661,4 +661,17 @@
     <string name="setup_ha_rooms_title">Найденные комнаты</string>
     <string name="setup_ha_rooms_hint">Одна комната на термостат. Контуры тёплого пола в Home Assistant не видны – их можно назначить комнатам позже.</string>
     <string name="setup_ha_confirm">Использовать эти комнаты</string>
+    <string name="ha_mapping">Назначение</string>
+    <string name="ha_mapping_title">Назначение</string>
+    <string name="ha_mapping_circuits">Контуры отопления</string>
+    <string name="ha_mapping_circuits_hint">Home Assistant не знает, какой контур обогревает какую комнату. Назначь каждый контур своей комнате.</string>
+    <string name="ha_mapping_no_circuits">Контуры не найдены. Включи в Home Assistant датчики открытия клапанов привода тёплого пола (по умолчанию отключены).</string>
+    <string name="ha_mapping_circuit">%1$s · канал %2$d</string>
+    <string name="ha_mapping_valve">Клапан %1$d %%</string>
+    <string name="ha_mapping_gone">Home Assistant больше не сообщает</string>
+    <string name="ha_mapping_unassigned">Не назначен</string>
+    <string name="ha_mapping_outside">Наружные датчики</string>
+    <string name="ha_mapping_outside_temperature">Наружная температура</string>
+    <string name="ha_mapping_outside_humidity">Наружная влажность</string>
+    <string name="ha_mapping_none">Нет</string>
 </resources>

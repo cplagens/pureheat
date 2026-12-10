@@ -655,4 +655,17 @@
     <string name="setup_ha_rooms_title">Bulunan odalar</string>
     <string name="setup_ha_rooms_hint">Termostat başına bir oda. Yerden ısıtma devreleri Home Assistant’ta görünmez – bunları daha sonra odalara atayabilirsin.</string>
     <string name="setup_ha_confirm">Bu odaları kullan</string>
+    <string name="ha_mapping">Atama</string>
+    <string name="ha_mapping_title">Atama</string>
+    <string name="ha_mapping_circuits">Isıtma devreleri</string>
+    <string name="ha_mapping_circuits_hint">Home Assistant hangi devrenin hangi odayı ısıttığını bilmiyor. Her devreyi odasına ata.</string>
+    <string name="ha_mapping_no_circuits">Devre bulunamadı. Home Assistant’ta yerden ısıtma aktüatörünün vana açıklığı sensörlerini etkinleştir (varsayılan olarak devre dışı).</string>
+    <string name="ha_mapping_circuit">%1$s · kanal %2$d</string>
+    <string name="ha_mapping_valve">Vana %%%1$d</string>
+    <string name="ha_mapping_gone">Home Assistant artık bildirmiyor</string>
+    <string name="ha_mapping_unassigned">Atanmamış</string>
+    <string name="ha_mapping_outside">Dış sensörler</string>
+    <string name="ha_mapping_outside_temperature">Dış sıcaklık</string>
+    <string name="ha_mapping_outside_humidity">Dış nem</string>
+    <string name="ha_mapping_none">Yok</string>
 </resources>

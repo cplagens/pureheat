@@ -683,4 +683,17 @@
     <string name="setup_ha_rooms_title">Rooms found</string>
     <string name="setup_ha_rooms_hint">One room per thermostat. Floor heating circuits are not visible in Home Assistant – you can assign them to the rooms later.</string>
     <string name="setup_ha_confirm">Use these rooms</string>
+    <string name="ha_mapping">Assignment</string>
+    <string name="ha_mapping_title">Assignment</string>
+    <string name="ha_mapping_circuits">Heating circuits</string>
+    <string name="ha_mapping_circuits_hint">Home Assistant does not know which circuit heats which room. Assign each circuit to its room.</string>
+    <string name="ha_mapping_no_circuits">No circuits found. Enable the valve level sensors of the floor heating actuator in Home Assistant (they are disabled by default).</string>
+    <string name="ha_mapping_circuit">%1$s · channel %2$d</string>
+    <string name="ha_mapping_valve">Valve %1$d %%</string>
+    <string name="ha_mapping_gone">No longer reported by Home Assistant</string>
+    <string name="ha_mapping_unassigned">Not assigned</string>
+    <string name="ha_mapping_outside">Outside sensors</string>
+    <string name="ha_mapping_outside_temperature">Outside temperature</string>
+    <string name="ha_mapping_outside_humidity">Outside humidity</string>
+    <string name="ha_mapping_none">None</string>
 </resources>

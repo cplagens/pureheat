@@ -652,4 +652,17 @@
     <string name="setup_ha_rooms_title">找到的房间</string>
     <string name="setup_ha_rooms_hint">每个温控器对应一个房间。地暖回路在 Home Assistant 中不可见——你可以稍后将其分配给房间。</string>
     <string name="setup_ha_confirm">使用这些房间</string>
+    <string name="ha_mapping">分配</string>
+    <string name="ha_mapping_title">分配</string>
+    <string name="ha_mapping_circuits">供暖回路</string>
+    <string name="ha_mapping_circuits_hint">Home Assistant 不知道哪个回路为哪个房间供暖。请把每个回路分配到对应房间。</string>
+    <string name="ha_mapping_no_circuits">未找到回路。请在 Home Assistant 中启用地暖执行器的阀门开度传感器（默认禁用）。</string>
+    <string name="ha_mapping_circuit">%1$s · 通道 %2$d</string>
+    <string name="ha_mapping_valve">阀门 %1$d %%</string>
+    <string name="ha_mapping_gone">Home Assistant 已不再报告</string>
+    <string name="ha_mapping_unassigned">未分配</string>
+    <string name="ha_mapping_outside">室外传感器</string>
+    <string name="ha_mapping_outside_temperature">室外温度</string>
+    <string name="ha_mapping_outside_humidity">室外湿度</string>
+    <string name="ha_mapping_none">无</string>
 </resources>

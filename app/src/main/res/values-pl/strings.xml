@@ -661,4 +661,17 @@
     <string name="setup_ha_rooms_title">Znalezione pomieszczenia</string>
     <string name="setup_ha_rooms_hint">Jedno pomieszczenie na termostat. Obiegi ogrzewania podłogowego nie są widoczne w Home Assistant – możesz przypisać je do pomieszczeń później.</string>
     <string name="setup_ha_confirm">Użyj tych pomieszczeń</string>
+    <string name="ha_mapping">Przypisanie</string>
+    <string name="ha_mapping_title">Przypisanie</string>
+    <string name="ha_mapping_circuits">Obiegi grzewcze</string>
+    <string name="ha_mapping_circuits_hint">Home Assistant nie wie, który obieg ogrzewa które pomieszczenie. Przypisz każdy obieg do jego pomieszczenia.</string>
+    <string name="ha_mapping_no_circuits">Nie znaleziono obiegów. Włącz w Home Assistant czujniki otwarcia zaworów siłownika ogrzewania podłogowego (domyślnie wyłączone).</string>
+    <string name="ha_mapping_circuit">%1$s · kanał %2$d</string>
+    <string name="ha_mapping_valve">Zawór %1$d %%</string>
+    <string name="ha_mapping_gone">Home Assistant już tego nie zgłasza</string>
+    <string name="ha_mapping_unassigned">Nieprzypisany</string>
+    <string name="ha_mapping_outside">Czujniki zewnętrzne</string>
+    <string name="ha_mapping_outside_temperature">Temperatura zewnętrzna</string>
+    <string name="ha_mapping_outside_humidity">Wilgotność zewnętrzna</string>
+    <string name="ha_mapping_none">Brak</string>
 </resources>

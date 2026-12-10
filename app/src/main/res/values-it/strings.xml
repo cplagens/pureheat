@@ -658,4 +658,17 @@
     <string name="setup_ha_rooms_title">Stanze trovate</string>
     <string name="setup_ha_rooms_hint">Una stanza per termostato. I circuiti del riscaldamento a pavimento non sono visibili in Home Assistant – potrai assegnarli alle stanze in seguito.</string>
     <string name="setup_ha_confirm">Usa queste stanze</string>
+    <string name="ha_mapping">Assegnazione</string>
+    <string name="ha_mapping_title">Assegnazione</string>
+    <string name="ha_mapping_circuits">Circuiti di riscaldamento</string>
+    <string name="ha_mapping_circuits_hint">Home Assistant non sa quale circuito riscalda quale stanza. Assegna ogni circuito alla sua stanza.</string>
+    <string name="ha_mapping_no_circuits">Nessun circuito trovato. Attiva in Home Assistant i sensori di apertura valvola dell’attuatore del riscaldamento a pavimento (disattivati per impostazione predefinita).</string>
+    <string name="ha_mapping_circuit">%1$s · canale %2$d</string>
+    <string name="ha_mapping_valve">Valvola %1$d %%</string>
+    <string name="ha_mapping_gone">Non più segnalato da Home Assistant</string>
+    <string name="ha_mapping_unassigned">Non assegnato</string>
+    <string name="ha_mapping_outside">Sensori esterni</string>
+    <string name="ha_mapping_outside_temperature">Temperatura esterna</string>
+    <string name="ha_mapping_outside_humidity">Umidità esterna</string>
+    <string name="ha_mapping_none">Nessuno</string>
 </resources>

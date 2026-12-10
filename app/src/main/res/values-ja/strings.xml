@@ -652,4 +652,17 @@
     <string name="setup_ha_rooms_title">見つかった部屋</string>
     <string name="setup_ha_rooms_hint">サーモスタットごとに 1 部屋です。床暖房の回路は Home Assistant では見えないため、後で部屋に割り当てられます。</string>
     <string name="setup_ha_confirm">これらの部屋を使う</string>
+    <string name="ha_mapping">割り当て</string>
+    <string name="ha_mapping_title">割り当て</string>
+    <string name="ha_mapping_circuits">暖房回路</string>
+    <string name="ha_mapping_circuits_hint">Home Assistant はどの回路がどの部屋を暖めているか分かりません。各回路を部屋に割り当ててください。</string>
+    <string name="ha_mapping_no_circuits">回路が見つかりません。Home Assistant で床暖房アクチュエーターのバルブ開度センサーを有効にしてください（既定では無効）。</string>
+    <string name="ha_mapping_circuit">%1$s · チャンネル %2$d</string>
+    <string name="ha_mapping_valve">バルブ %1$d %%</string>
+    <string name="ha_mapping_gone">Home Assistant から報告されなくなりました</string>
+    <string name="ha_mapping_unassigned">未割り当て</string>
+    <string name="ha_mapping_outside">屋外センサー</string>
+    <string name="ha_mapping_outside_temperature">外気温</string>
+    <string name="ha_mapping_outside_humidity">外気湿度</string>
+    <string name="ha_mapping_none">なし</string>
 </resources>

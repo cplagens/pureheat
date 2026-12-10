@@ -658,4 +658,17 @@
     <string name="setup_ha_rooms_title">Habitaciones encontradas</string>
     <string name="setup_ha_rooms_hint">Una habitación por termostato. Los circuitos de la calefacción por suelo no son visibles en Home Assistant – podrás asignarlos a las habitaciones más tarde.</string>
     <string name="setup_ha_confirm">Usar estas habitaciones</string>
+    <string name="ha_mapping">Asignación</string>
+    <string name="ha_mapping_title">Asignación</string>
+    <string name="ha_mapping_circuits">Circuitos de calefacción</string>
+    <string name="ha_mapping_circuits_hint">Home Assistant no sabe qué circuito calienta qué habitación. Asigna cada circuito a su habitación.</string>
+    <string name="ha_mapping_no_circuits">No se encontraron circuitos. Activa en Home Assistant los sensores de apertura de válvula del actuador de suelo radiante (están desactivados por defecto).</string>
+    <string name="ha_mapping_circuit">%1$s · canal %2$d</string>
+    <string name="ha_mapping_valve">Válvula %1$d %%</string>
+    <string name="ha_mapping_gone">Home Assistant ya no lo informa</string>
+    <string name="ha_mapping_unassigned">Sin asignar</string>
+    <string name="ha_mapping_outside">Sensores exteriores</string>
+    <string name="ha_mapping_outside_temperature">Temperatura exterior</string>
+    <string name="ha_mapping_outside_humidity">Humedad exterior</string>
+    <string name="ha_mapping_none">Ninguno</string>
 </resources>

@@ -658,4 +658,17 @@
     <string name="setup_ha_rooms_title">Pièces trouvées</string>
     <string name="setup_ha_rooms_hint">Une pièce par thermostat. Les circuits du chauffage au sol ne sont pas visibles dans Home Assistant – tu pourras les attribuer aux pièces plus tard.</string>
     <string name="setup_ha_confirm">Utiliser ces pièces</string>
+    <string name="ha_mapping">Affectation</string>
+    <string name="ha_mapping_title">Affectation</string>
+    <string name="ha_mapping_circuits">Circuits de chauffage</string>
+    <string name="ha_mapping_circuits_hint">Home Assistant ne sait pas quel circuit chauffe quelle pièce. Affecte chaque circuit à sa pièce.</string>
+    <string name="ha_mapping_no_circuits">Aucun circuit trouvé. Active dans Home Assistant les capteurs d’ouverture de vanne de l’actionneur du chauffage au sol (désactivés par défaut).</string>
+    <string name="ha_mapping_circuit">%1$s · canal %2$d</string>
+    <string name="ha_mapping_valve">Vanne %1$d %%</string>
+    <string name="ha_mapping_gone">N’est plus signalé par Home Assistant</string>
+    <string name="ha_mapping_unassigned">Non affecté</string>
+    <string name="ha_mapping_outside">Capteurs extérieurs</string>
+    <string name="ha_mapping_outside_temperature">Température extérieure</string>
+    <string name="ha_mapping_outside_humidity">Humidité extérieure</string>
+    <string name="ha_mapping_none">Aucun</string>
 </resources>

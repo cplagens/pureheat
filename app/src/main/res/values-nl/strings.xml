@@ -655,4 +655,17 @@
     <string name="setup_ha_rooms_title">Gevonden ruimtes</string>
     <string name="setup_ha_rooms_hint">Eén ruimte per thermostaat. Vloerverwarmingsgroepen zijn niet zichtbaar in Home Assistant – je kunt ze later aan de ruimtes toewijzen.</string>
     <string name="setup_ha_confirm">Deze ruimtes gebruiken</string>
+    <string name="ha_mapping">Toewijzing</string>
+    <string name="ha_mapping_title">Toewijzing</string>
+    <string name="ha_mapping_circuits">Verwarmingskringen</string>
+    <string name="ha_mapping_circuits_hint">Home Assistant weet niet welke kring welke kamer verwarmt. Wijs elke kring toe aan zijn kamer.</string>
+    <string name="ha_mapping_no_circuits">Geen kringen gevonden. Schakel in Home Assistant de klepstandsensoren van de vloerverwarmingsactor in (standaard uitgeschakeld).</string>
+    <string name="ha_mapping_circuit">%1$s · kanaal %2$d</string>
+    <string name="ha_mapping_valve">Klep %1$d %%</string>
+    <string name="ha_mapping_gone">Wordt niet meer door Home Assistant gemeld</string>
+    <string name="ha_mapping_unassigned">Niet toegewezen</string>
+    <string name="ha_mapping_outside">Buitensensoren</string>
+    <string name="ha_mapping_outside_temperature">Buitentemperatuur</string>
+    <string name="ha_mapping_outside_humidity">Buitenvochtigheid</string>
+    <string name="ha_mapping_none">Geen</string>
 </resources>

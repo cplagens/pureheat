@@ -25,6 +25,7 @@ import de.cplagens.pureheat.ha.CertFingerprint
 import de.cplagens.pureheat.ha.HaClient
 import de.cplagens.pureheat.ha.HaCredentials
 import de.cplagens.pureheat.ha.HaHttp
+import de.cplagens.pureheat.data.source.Login
 import de.cplagens.pureheat.ha.HaMapping
 import de.cplagens.pureheat.ha.HaStateMapper
 import de.cplagens.pureheat.hmip.HeatingState
@@ -69,6 +70,8 @@ sealed interface UiState {
         val forecastRange: ClosedFloatingPointRange<Double>? = null,
         /** Invented sample flat instead of a real access point. */
         val demo: Boolean = false,
+        /** Data via Home Assistant: the dashboard offers the mapping screen. */
+        val homeAssistant: Boolean = false,
     ) : UiState
 }
 
@@ -79,7 +82,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val client = HmipClient()
 
     private val _ui = MutableStateFlow<UiState>(
-        logins.load()?.let { UiState.Dashboard(demo = it.demo) } ?: UiState.Setup()
+        logins.load()?.let { UiState.Dashboard(demo = it.demo, homeAssistant = it is Login.HomeAssistant) } ?: UiState.Setup()
     )
     val ui: StateFlow<UiState> = _ui.asStateFlow()
 
@@ -205,7 +208,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         haPending = null
         logins.saveHomeAssistant(creds, mapping)
         HistoryWorker.schedule(getApplication())
-        _ui.value = UiState.Dashboard()
+        _ui.value = UiState.Dashboard(homeAssistant = true)
         viewModelScope.launch { load() }
     }
 

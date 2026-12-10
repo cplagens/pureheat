@@ -658,4 +658,17 @@
     <string name="setup_ha_rooms_title">Divisões encontradas</string>
     <string name="setup_ha_rooms_hint">Uma divisão por termóstato. Os circuitos do piso radiante não são visíveis no Home Assistant – podes atribuí-los às divisões mais tarde.</string>
     <string name="setup_ha_confirm">Usar estas divisões</string>
+    <string name="ha_mapping">Atribuição</string>
+    <string name="ha_mapping_title">Atribuição</string>
+    <string name="ha_mapping_circuits">Circuitos de aquecimento</string>
+    <string name="ha_mapping_circuits_hint">O Home Assistant não sabe que circuito aquece que divisão. Atribui cada circuito à sua divisão.</string>
+    <string name="ha_mapping_no_circuits">Nenhum circuito encontrado. Ativa no Home Assistant os sensores de abertura de válvula do atuador do piso radiante (estão desativados por predefinição).</string>
+    <string name="ha_mapping_circuit">%1$s · canal %2$d</string>
+    <string name="ha_mapping_valve">Válvula %1$d %%</string>
+    <string name="ha_mapping_gone">Já não é comunicado pelo Home Assistant</string>
+    <string name="ha_mapping_unassigned">Não atribuído</string>
+    <string name="ha_mapping_outside">Sensores exteriores</string>
+    <string name="ha_mapping_outside_temperature">Temperatura exterior</string>
+    <string name="ha_mapping_outside_humidity">Humidade exterior</string>
+    <string name="ha_mapping_none">Nenhum</string>
 </resources>

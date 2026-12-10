@@ -60,6 +60,7 @@ fun DashboardScreen(
     modifier: Modifier = Modifier,
     roomOrder: List<String> = emptyList(),
     onOpenOrder: () -> Unit = {},
+    onOpenHaMapping: () -> Unit = {},
 ) {
     var openFault by remember { mutableStateOf<Fault?>(null) }
     openFault?.let { FaultDialog(it, onDismiss = { openFault = null }) }
@@ -98,6 +99,10 @@ fun DashboardScreen(
                 TextButton(onClick = onOpenInfo, contentPadding = PaddingValues(0.dp)) { Text(stringResource(R.string.info)) }
                 Spacer(Modifier.width(16.dp))
                 TextButton(onClick = onOpenOrder, contentPadding = PaddingValues(0.dp)) { Text(stringResource(R.string.room_order)) }
+                if (state.homeAssistant) {
+                    Spacer(Modifier.width(16.dp))
+                    TextButton(onClick = onOpenHaMapping, contentPadding = PaddingValues(0.dp)) { Text(stringResource(R.string.ha_mapping)) }
+                }
             }
             if (state.demo) {
                 Text(stringResource(R.string.demo_banner), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.tertiary)
