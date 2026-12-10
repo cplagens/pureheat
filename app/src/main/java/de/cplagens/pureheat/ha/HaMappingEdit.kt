@@ -24,16 +24,19 @@ object HaMappingEdit {
      * Lays a [saved] mapping (from an export) over [base] (a fresh proposal or the current mapping):
      * rooms of [base] whose thermostat is in [saved] get the saved label and circuits; rooms only
      * in [saved] are dropped (thermostat not in this HA), rooms only in [base] stay as they are.
-     * A circuit stays in one room only (the saved assignment wins). Outside sensors: saved first.
+     * A circuit or window contact stays in one room only (the saved assignment wins). Outside
+     * sensors: saved first.
      */
     fun restore(base: HaMapping, saved: HaMapping?): HaMapping {
         if (saved == null) return base
         val byClimate = saved.rooms.associateBy { it.climate }
-        val savedCircuits = base.rooms.mapNotNull { byClimate[it.climate] }.flatMap { it.circuits }.toSet()
+        val restored = base.rooms.mapNotNull { byClimate[it.climate] }
+        val savedCircuits = restored.flatMap { it.circuits }.toSet()
+        val savedWindows = restored.flatMap { it.windows }.toSet()
         return HaMapping(
             rooms = base.rooms.map { r ->
-                byClimate[r.climate]?.let { s -> r.copy(label = s.label, circuits = s.circuits) }
-                    ?: r.copy(circuits = r.circuits - savedCircuits)
+                byClimate[r.climate]?.let { s -> r.copy(label = s.label, circuits = s.circuits, windows = s.windows) }
+                    ?: r.copy(circuits = r.circuits - savedCircuits, windows = r.windows - savedWindows)
             },
             outsideTemperature = saved.outsideTemperature ?: base.outsideTemperature,
             outsideHumidity = saved.outsideHumidity ?: base.outsideHumidity,
@@ -61,6 +64,22 @@ object HaMappingEdit {
      */
     fun circuitAddresses(mapping: HaMapping, reported: Collection<String>): List<String> =
         (reported + mapping.rooms.flatMap { it.circuits }).distinct().sortedWith(CHANNEL_ORDER)
+
+    /** The room (climate address) a window contact is assigned to, or null. */
+    fun roomOfWindow(mapping: HaMapping, window: String): String? =
+        mapping.rooms.firstOrNull { window in it.windows }?.climate
+
+    /** Assigns a window contact to one room (null = unassigned), like [assign] for circuits. */
+    fun assignWindow(mapping: HaMapping, window: String, roomClimate: String?): HaMapping = mapping.copy(
+        rooms = mapping.rooms.map { r ->
+            val without = r.windows - window
+            r.copy(windows = if (r.climate == roomClimate) (without + window).sorted() else without)
+        },
+    )
+
+    /** Window contacts to show: all HA reports plus assigned ones it no longer reports. */
+    fun windowKeys(mapping: HaMapping, reported: Collection<String>): List<String> =
+        (reported + mapping.rooms.flatMap { it.windows }).distinct()
 
     /**
      * Numeric sensors of the given kind (by `device_class`, else by unit), e.g. an outdoor sensor or

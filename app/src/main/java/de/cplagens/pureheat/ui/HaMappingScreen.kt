@@ -99,6 +99,37 @@ fun HaMappingScreen(vm: HaMappingViewModel, onBack: () -> Unit, onSaved: () -> U
         }
 
         item {
+            Text(stringResource(R.string.ha_mapping_windows), style = MaterialTheme.typography.titleMedium)
+            Text(
+                stringResource(if (s.windows.isEmpty() && !s.loading) R.string.ha_mapping_no_windows else R.string.ha_mapping_windows_hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        items(s.windows, key = { "w:" + it.first }) { (key, window) ->
+            val detail = when (window?.state) {
+                null -> if (window == null) stringResource(R.string.ha_mapping_gone) else null
+                "OPEN" -> stringResource(R.string.ha_mapping_window_open)
+                "TILTED" -> stringResource(R.string.ha_mapping_window_tilted)
+                else -> stringResource(R.string.ha_mapping_window_closed)
+            }
+            Card(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 4.dp)) {
+                    Text(window?.label ?: key, style = MaterialTheme.typography.titleSmall)
+                    if (detail != null) {
+                        Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Picker(
+                        selected = HaMappingEdit.roomOfWindow(mapping, key),
+                        options = roomOptions,
+                        emptyLabel = stringResource(R.string.ha_mapping_unassigned),
+                        onSelect = { vm.assignWindow(key, it) },
+                    )
+                }
+            }
+        }
+
+        item {
             Text(stringResource(R.string.ha_mapping_outside), style = MaterialTheme.typography.titleMedium)
         }
         item {

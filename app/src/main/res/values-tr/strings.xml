@@ -669,4 +669,10 @@
     <string name="ha_mapping_outside_humidity">Dış nem</string>
     <string name="ha_mapping_none">Yok</string>
     <string name="ha_profiles_unavailable">Haftalık profiller ve manuel mod henüz Home Assistant üzerinden kullanılamıyor.</string>
+    <string name="ha_mapping_windows">Pencere kontakları</string>
+    <string name="ha_mapping_windows_hint">Pencere ve kapı kontaklarını odalarına ata. Açık bir pencere genel bakışta gösterilir.</string>
+    <string name="ha_mapping_no_windows">Home Assistant\'ta pencere veya kapı kontağı bulunamadı.</string>
+    <string name="ha_mapping_window_open">Açık</string>
+    <string name="ha_mapping_window_tilted">Vasistas</string>
+    <string name="ha_mapping_window_closed">Kapalı</string>
 </resources>

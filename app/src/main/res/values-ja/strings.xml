@@ -666,4 +666,10 @@
     <string name="ha_mapping_outside_humidity">外気湿度</string>
     <string name="ha_mapping_none">なし</string>
     <string name="ha_profiles_unavailable">週間プロファイルと手動モードは、Home Assistant 経由ではまだ利用できません。</string>
+    <string name="ha_mapping_windows">窓センサー</string>
+    <string name="ha_mapping_windows_hint">窓とドアのセンサーを部屋に割り当てます。開いている窓は概要に表示されます。</string>
+    <string name="ha_mapping_no_windows">Home Assistant に窓またはドアのセンサーが見つかりません。</string>
+    <string name="ha_mapping_window_open">開</string>
+    <string name="ha_mapping_window_tilted">傾斜開</string>
+    <string name="ha_mapping_window_closed">閉</string>
 </resources>

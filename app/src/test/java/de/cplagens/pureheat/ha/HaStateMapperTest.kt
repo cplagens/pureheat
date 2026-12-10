@@ -134,4 +134,36 @@ class HaStateMapperTest {
         assertEquals(5, emergency.channelIndex)
         assertEquals("TH1", emergency.roomId)
     }
+
+    @Test
+    fun `window contacts by device class or Homematic model, open wins`() {
+        val st = states(
+            entity("climate.living", "auto", """"address":"TH1:1""""),
+            entity("climate.bath", "auto", """"address":"TH2:1""""),
+            entity("climate.hall", "auto", """"address":"TH3:1""""),
+            entity("binary_sensor.swdo", "off", """"address":"W1:1","model":"HmIP-SWDO-2","parameter":"STATE","friendly_name":"Living window""""),
+            entity("sensor.srh", "tilted", """"address":"W2:1","model":"HmIP-SRH","parameter":"STATE""""),
+            entity("binary_sensor.zigbee_door", "on", """"device_class":"door""""),
+            entity("binary_sensor.motion", "on", """"device_class":"motion""""),
+            entity("binary_sensor.fal_state", "on", """"address":"F:2","model":"HmIP-FAL230-C10","parameter":"STATE""""),
+            entity("binary_sensor.th3_window", "on", """"address":"TH3:1","parameter":"WINDOW_STATE""""),
+        )
+        val windows = HaStateMapper.windows(st.map { it as kotlinx.serialization.json.JsonObject })
+        assertEquals(setOf("W1:1", "W2:1", "binary_sensor.zigbee_door"), windows.keys)
+        assertEquals("Living window", windows.getValue("W1:1").label)
+
+        val mapping = HaMapping(
+            rooms = listOf(
+                HaRoom("TH1:1", "Living", windows = listOf("W1:1", "W2:1")),
+                HaRoom("TH2:1", "Bath", windows = listOf("W1:1", "binary_sensor.zigbee_door")),
+                HaRoom("TH3:1", "Hall"),
+                HaRoom("TH4:1", "Attic", windows = listOf("gone")),
+            ),
+        )
+        val byLabel = HaStateMapper.map(st, mapping).rooms.associate { it.label to it.windowState }
+        assertEquals("TILTED", byLabel["Living"])
+        assertEquals("OPEN", byLabel["Bath"])
+        assertEquals("thermostat WINDOW_STATE", "OPEN", byLabel["Hall"])
+        assertNull(byLabel["Attic"])
+    }
 }

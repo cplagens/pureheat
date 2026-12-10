@@ -675,4 +675,10 @@
     <string name="ha_mapping_outside_humidity">Wilgotność zewnętrzna</string>
     <string name="ha_mapping_none">Brak</string>
     <string name="ha_profiles_unavailable">Profile tygodniowe i tryb ręczny nie są jeszcze dostępne przez Home Assistant.</string>
+    <string name="ha_mapping_windows">Czujniki okien</string>
+    <string name="ha_mapping_windows_hint">Przypisz czujniki okien i drzwi do pomieszczeń. Otwarte okno jest pokazywane w przeglądzie.</string>
+    <string name="ha_mapping_no_windows">Nie znaleziono czujników okien ani drzwi w Home Assistant.</string>
+    <string name="ha_mapping_window_open">Otwarte</string>
+    <string name="ha_mapping_window_tilted">Uchylone</string>
+    <string name="ha_mapping_window_closed">Zamknięte</string>
 </resources>

@@ -17,6 +17,7 @@ import de.cplagens.pureheat.ha.HaMappingEdit
 import de.cplagens.pureheat.ha.HaSensor
 import de.cplagens.pureheat.ha.HaSensorKind
 import de.cplagens.pureheat.ha.HaStateMapper
+import de.cplagens.pureheat.ha.HaWindow
 import de.cplagens.pureheat.hmip.HeatingCircuit
 import de.cplagens.pureheat.hmip.toUiText
 import kotlinx.coroutines.CancellationException
@@ -34,6 +35,8 @@ data class HaMappingState(
     val mapping: HaMapping? = null,
     /** Circuit address → what HA reports now (null: no longer reported). */
     val circuits: List<Pair<String, HeatingCircuit?>> = emptyList(),
+    /** Window contact key → what HA reports now (null: no longer reported). */
+    val windows: List<Pair<String, HaWindow?>> = emptyList(),
     val temperatureSensors: List<HaSensor> = emptyList(),
     val humiditySensors: List<HaSensor> = emptyList(),
     val changed: Boolean = false,
@@ -59,7 +62,9 @@ class HaMappingViewModel(app: Application) : AndroidViewModel(app) {
             try {
                 val c = login.creds
                 val states = HaClient(c.baseUrl, c.token, HaHttp.client(c.pin)).states()
-                val reported = HaStateMapper.circuits(states.mapNotNull { it as? JsonObject })
+                val entities = states.mapNotNull { it as? JsonObject }
+                val reported = HaStateMapper.circuits(entities)
+                val windows = HaStateMapper.windows(entities)
                 // Keep edits made before a reload.
                 val mapping = _ui.value.mapping ?: login.mapping
                 _ui.update {
@@ -67,6 +72,8 @@ class HaMappingViewModel(app: Application) : AndroidViewModel(app) {
                         loading = false,
                         mapping = mapping,
                         circuits = HaMappingEdit.circuitAddresses(mapping, reported.keys).map { a -> a to reported[a] },
+                        windows = HaMappingEdit.windowKeys(mapping, windows.keys).map { k -> k to windows[k] }
+                            .sortedBy { (k, w) -> (w?.label ?: k).lowercase() },
                         temperatureSensors = HaMappingEdit.sensors(states, HaSensorKind.TEMPERATURE),
                         humiditySensors = HaMappingEdit.sensors(states, HaSensorKind.HUMIDITY),
                     )
@@ -86,6 +93,8 @@ class HaMappingViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun assign(circuit: String, roomClimate: String?) = edit { HaMappingEdit.assign(it, circuit, roomClimate) }
+
+    fun assignWindow(window: String, roomClimate: String?) = edit { HaMappingEdit.assignWindow(it, window, roomClimate) }
 
     fun setOutsideTemperature(entityId: String?) = edit { it.copy(outsideTemperature = entityId) }
 

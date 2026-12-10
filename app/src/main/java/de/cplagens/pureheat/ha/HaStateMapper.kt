@@ -44,7 +44,12 @@ data class HaRoom(
     val label: String,
     /** Channel addresses of the floor heating outputs of this room. */
     val circuits: List<String> = emptyList(),
+    /** Keys of the room's window/door contacts (channel address, or entity_id for non-Homematic sensors). */
+    val windows: List<String> = emptyList(),
 )
+
+/** A window or door contact the user can assign to a room; [state] as the cloud names it: OPEN, TILTED, CLOSED. */
+data class HaWindow(val key: String, val label: String, val state: String?)
 
 /**
  * Turns `GET /api/states` of a Home Assistant with the **Homematic(IP) Local** integration into a
@@ -62,6 +67,7 @@ object HaStateMapper {
         val climates = entities.filter { it.entityId?.startsWith("climate.") == true }
             .associateBy { it.attrs.str("address") }
         val circuitsByAddress = circuits(entities)
+        val windowsByKey = windows(entities)
 
         val assigned = mutableSetOf<String>()
         val rooms = mapping.rooms.map { r ->
@@ -76,7 +82,9 @@ object HaStateMapper {
                 setPointTemperature = a.dbl("temperature"),
                 humidity = a.int("current_humidity") ?: humiditySensor(entities, r.climate),
                 valvePosition = null,
-                windowState = null,
+                windowState = combinedWindowState(
+                    r.windows.mapNotNull { windowsByKey[it]?.state } + listOfNotNull(thermostatWindow(entities, r.climate)),
+                ),
                 controlMode = when (climate?.state) {
                     "auto" -> ControlMode.AUTOMATIC
                     "heat" -> ControlMode.MANUAL
@@ -159,6 +167,51 @@ object HaStateMapper {
     }
 
     private fun isFloorActuator(model: String) = model.contains("-FAL", ignoreCase = true)
+
+    /**
+     * Window and door contacts, keyed by Homematic channel address or, for sensors of other
+     * integrations (no `address`), by entity_id: binary sensors with a window/door device class and
+     * the `STATE` of Homematic contacts (HmIP-SWDO/-SWDM: on/off, HmIP-SRH: closed/tilted/open).
+     */
+    fun windows(entities: List<JsonObject>): Map<String, HaWindow> {
+        val result = linkedMapOf<String, HaWindow>()
+        for (e in entities) {
+            val id = e.entityId ?: continue
+            val a = e.attrs
+            val homematicContact = a.str("model")?.let { m -> WINDOW_MODELS.any { m.contains(it, ignoreCase = true) } } == true &&
+                a.str("parameter") == "STATE"
+            val contact = when {
+                id.startsWith("binary_sensor.") -> a.str("device_class") in WINDOW_CLASSES || homematicContact
+                id.startsWith("sensor.") -> homematicContact
+                else -> false
+            }
+            if (!contact) continue
+            val key = a.str("address") ?: id
+            if (key !in result) result[key] = HaWindow(key, a.str("friendly_name") ?: id, windowState(e))
+        }
+        return result
+    }
+
+    private val WINDOW_CLASSES = setOf("window", "door", "opening", "garage_door")
+    private val WINDOW_MODELS = listOf("-SWDO", "-SWDM", "-SRH")
+
+    private fun windowState(e: JsonObject): String? =
+        if (e.attrs.str("value_state") == "not valid") null
+        else when (e.state?.lowercase()) {
+            "on", "open" -> "OPEN"
+            "tilted" -> "TILTED"
+            "off", "closed" -> "CLOSED"
+            else -> null
+        }
+
+    /** `WINDOW_STATE` of the thermostat channel (set by a direct link to a contact in the CCU), if HA shows it. */
+    private fun thermostatWindow(entities: List<JsonObject>, climateAddress: String): String? = entities.firstOrNull {
+        it.attrs.str("address") == climateAddress && it.attrs.str("parameter") == "WINDOW_STATE"
+    }?.let(::windowState)
+
+    /** Open wins over tilted over closed; null when no contact gives a state. */
+    fun combinedWindowState(states: List<String>): String? =
+        listOf("OPEN", "TILTED", "CLOSED").firstOrNull { it in states }
 
     private fun faults(entities: List<JsonObject>, mapping: HaMapping, rooms: List<Room>): List<Fault> {
         val roomOfDevice = buildMap {

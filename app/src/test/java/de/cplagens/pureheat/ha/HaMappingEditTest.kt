@@ -100,4 +100,19 @@ class HaMappingEditTest {
         val r = HaMappingEdit.restore(base, mapping)
         assertEquals(listOf("F:7"), r.rooms.single { it.climate == "C:1" }.circuits)
     }
+
+    @Test
+    fun windowsAssignToOneRoomAndRestore() {
+        val m = HaMapping(rooms = listOf(HaRoom("A:1", "Bath", windows = listOf("W:1")), HaRoom("C:1", "Hall")))
+        val moved = HaMappingEdit.assignWindow(m, "W:1", "C:1")
+        assertEquals("C:1", HaMappingEdit.roomOfWindow(moved, "W:1"))
+        assertEquals(emptyList<String>(), moved.rooms[0].windows)
+        assertNull(HaMappingEdit.roomOfWindow(HaMappingEdit.assignWindow(moved, "W:1", null), "W:1"))
+        assertEquals(listOf("W:1", "X:1"), HaMappingEdit.windowKeys(moved, listOf("X:1")).sorted())
+
+        val saved = HaMapping(rooms = listOf(HaRoom("A:1", "Bath", windows = listOf("W:1"))))
+        val r = HaMappingEdit.restore(moved, saved)
+        assertEquals(listOf("W:1"), r.rooms.single { it.climate == "A:1" }.windows)
+        assertEquals(emptyList<String>(), r.rooms.single { it.climate == "C:1" }.windows)
+    }
 }

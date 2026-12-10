@@ -669,4 +669,10 @@
     <string name="ha_mapping_outside_humidity">Buitenvochtigheid</string>
     <string name="ha_mapping_none">Geen</string>
     <string name="ha_profiles_unavailable">Weekprofielen en handmatige modus zijn nog niet beschikbaar via Home Assistant.</string>
+    <string name="ha_mapping_windows">Raamcontacten</string>
+    <string name="ha_mapping_windows_hint">Wijs raam- en deurcontacten toe aan hun ruimtes. Een open raam wordt in het overzicht getoond.</string>
+    <string name="ha_mapping_no_windows">Geen raam- of deurcontacten gevonden in Home Assistant.</string>
+    <string name="ha_mapping_window_open">Open</string>
+    <string name="ha_mapping_window_tilted">Gekanteld</string>
+    <string name="ha_mapping_window_closed">Gesloten</string>
 </resources>

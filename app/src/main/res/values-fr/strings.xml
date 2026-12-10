@@ -672,4 +672,10 @@
     <string name="ha_mapping_outside_humidity">Humidité extérieure</string>
     <string name="ha_mapping_none">Aucun</string>
     <string name="ha_profiles_unavailable">Les profils hebdomadaires et le mode manuel ne sont pas encore disponibles via Home Assistant.</string>
+    <string name="ha_mapping_windows">Contacts de fenêtre</string>
+    <string name="ha_mapping_windows_hint">Attribue les contacts de fenêtre et de porte à leurs pièces. Une fenêtre ouverte est affichée dans l\'aperçu.</string>
+    <string name="ha_mapping_no_windows">Aucun contact de fenêtre ou de porte trouvé dans Home Assistant.</string>
+    <string name="ha_mapping_window_open">Ouverte</string>
+    <string name="ha_mapping_window_tilted">Basculée</string>
+    <string name="ha_mapping_window_closed">Fermée</string>
 </resources>

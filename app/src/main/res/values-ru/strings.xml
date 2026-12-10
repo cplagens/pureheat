@@ -675,4 +675,10 @@
     <string name="ha_mapping_outside_humidity">Наружная влажность</string>
     <string name="ha_mapping_none">Нет</string>
     <string name="ha_profiles_unavailable">Недельные профили и ручной режим пока недоступны через Home Assistant.</string>
+    <string name="ha_mapping_windows">Датчики окон</string>
+    <string name="ha_mapping_windows_hint">Назначьте датчики окон и дверей комнатам. Открытое окно отображается в обзоре.</string>
+    <string name="ha_mapping_no_windows">В Home Assistant не найдено датчиков окон или дверей.</string>
+    <string name="ha_mapping_window_open">Открыто</string>
+    <string name="ha_mapping_window_tilted">Откинуто</string>
+    <string name="ha_mapping_window_closed">Закрыто</string>
 </resources>
