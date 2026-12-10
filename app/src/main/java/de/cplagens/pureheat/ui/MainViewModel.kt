@@ -35,7 +35,14 @@ import de.cplagens.pureheat.hmip.HeatingState
 import de.cplagens.pureheat.hmip.HmipClient
 import de.cplagens.pureheat.hmip.toUiText
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -241,6 +248,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun logout() {
+        stopPush()
         logins.clear()
         HistoryWorker.cancel(getApplication())
         viewModelScope.launch { repository.clear() }
@@ -248,17 +256,72 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /**
-     * Polls every minute. Called from the activity inside `repeatOnLifecycle(STARTED)`, so it
-     * only runs while the app is visible; in the background [HistoryWorker] takes over.
+     * Polls every [POLL_INTERVAL_MS]. Called from the activity inside `repeatOnLifecycle(STARTED)`,
+     * so it only runs while the app is visible; in the background [HistoryWorker] takes over.
+     * Sources that can push (Home Assistant) additionally trigger a fetch on every change.
      */
     suspend fun pollWhileVisible() {
-        while (true) {
-            load()
-            delay(POLL_INTERVAL_MS)
+        try {
+            coroutineScope {
+                while (true) {
+                    ensurePush(this)
+                    load()
+                    delay(POLL_INTERVAL_MS)
+                }
+            }
+        } finally {
+            stopPush()
         }
     }
 
-    private suspend fun load() {
+    /** The push connection and the login it belongs to; replaced when the login changes. */
+    private var push: Pair<Login, Job>? = null
+
+    private fun ensurePush(scope: CoroutineScope) {
+        val login = logins.load()
+        val current = push
+        if (current != null && current.first == login && current.second.isActive) return
+        stopPush()
+        val changes = login?.let { repository.changes(it) } ?: return
+        push = login to scope.launch { followChanges(changes) }
+    }
+
+    private fun stopPush() {
+        push?.second?.cancel()
+        push = null
+    }
+
+    /**
+     * Fetches after each pushed change: waits [PUSH_SETTLE_MS] so changes arriving together cost one
+     * fetch, and at most one fetch per [PUSH_MIN_GAP_MS] (`conflate` keeps one pending change).
+     * Reconnects after errors with a growing pause, up to the poll interval.
+     */
+    private suspend fun followChanges(changes: Flow<Unit>) {
+        var pause = PUSH_RETRY_MS
+        while (true) {
+            try {
+                changes.conflate().collect {
+                    pause = PUSH_RETRY_MS
+                    delay(PUSH_SETTLE_MS)
+                    load()
+                    delay(PUSH_MIN_GAP_MS)
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                if (de.cplagens.pureheat.BuildConfig.DEBUG) android.util.Log.d("PureHeat", "Push: $e")
+            }
+            delay(pause)
+            pause = (pause * 2).coerceAtMost(POLL_INTERVAL_MS)
+        }
+    }
+
+    private val loadLock = Mutex()
+
+    /** Poll, push and the refresh button may meet; one fetch at a time is enough. */
+    private suspend fun load() = loadLock.withLock { loadLocked() }
+
+    private suspend fun loadLocked() {
         val login = logins.load() ?: return
         _ui.update { (it as? UiState.Dashboard)?.copy(loading = true, error = null) ?: it }
         try {
@@ -289,6 +352,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private companion object {
         // Each refresh is ~100 KB uncompressed; floor heating changes slowly. "Aktualisieren" is instant.
         const val POLL_INTERVAL_MS = 5 * 60_000L
+        const val PUSH_SETTLE_MS = 3_000L
+        const val PUSH_MIN_GAP_MS = 30_000L
+        const val PUSH_RETRY_MS = 30_000L
         const val HISTORY_WINDOW_MS = 24 * 60 * 60 * 1000L
         const val INSIGHTS_INTERVAL_MS = 30 * 60 * 1000L
     }

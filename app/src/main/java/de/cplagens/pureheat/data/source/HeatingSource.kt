@@ -5,6 +5,8 @@
  */
 package de.cplagens.pureheat.data.source
 
+import kotlinx.coroutines.flow.Flow
+
 import de.cplagens.pureheat.hmip.HeatingProfile
 import de.cplagens.pureheat.hmip.HeatingProfileCodec
 import de.cplagens.pureheat.hmip.HeatingState
@@ -22,6 +24,13 @@ interface HeatingSource {
     val capabilities: SourceCapabilities
 
     suspend fun fetchState(): HeatingState
+
+    /**
+     * Push: emits when the source reports a change, so the caller fetches right away instead of
+     * waiting for the next poll. Only collected while the app is visible; ends with an exception when
+     * the connection drops. null = the source can only be polled (the cloud).
+     */
+    fun changes(): Flow<Unit>? = null
 
     /**
      * Past states at the times [at] (ascending), handed to [sink] in chunks of at most a day so the

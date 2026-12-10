@@ -100,6 +100,9 @@ class HeatingRepository(
             ).also { haSource = login to it }
     }
 
+    /** Change notifications of the login's source while the app is visible; null = poll only. */
+    fun changes(login: Login): Flow<Unit>? = source(login).changes()
+
     /** Throws on network/API errors; callers turn them into UI messages. */
     suspend fun fetch(login: Login): HeatingState {
         val state = source(login).fetchState()

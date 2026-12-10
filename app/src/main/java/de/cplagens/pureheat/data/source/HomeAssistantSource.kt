@@ -20,6 +20,9 @@ import de.cplagens.pureheat.hmip.ManualMode
 import de.cplagens.pureheat.hmip.Room
 import de.cplagens.pureheat.ui.UiText
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flow
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import java.time.Instant
@@ -37,6 +40,13 @@ class HomeAssistantSource(
     override val capabilities = CAPABILITIES
 
     override suspend fun fetchState(): HeatingState = HaStateMapper.map(client.states(), mapping())
+
+    /** WebSocket subscription to exactly the entities the mapping uses (as for the backfill). */
+    override fun changes(): Flow<Unit> = flow {
+        val selection = HaHistory.select(client.states(), mapping())
+        if (selection.isEmpty) return@flow
+        emitAll(client.entityChanges(selection.withAttributes + selection.stateOnly))
+    }
 
     /** From the HA recorder, one day per request pair (climates with attributes, the rest minimal). */
     override suspend fun history(at: List<Long>, sink: suspend (List<Pair<Long, HeatingState>>) -> Unit): Boolean {

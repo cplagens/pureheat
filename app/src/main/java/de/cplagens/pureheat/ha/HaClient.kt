@@ -11,6 +11,9 @@ import de.cplagens.pureheat.hmip.httpError
 import de.cplagens.pureheat.ui.UiText
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -24,10 +27,15 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
+import okhttp3.Response
+import okhttp3.WebSocket
+import okhttp3.WebSocketListener
 import java.time.Instant
+import java.util.concurrent.TimeUnit
 
 /**
- * Minimal Home Assistant REST client: reads `/api/states` and calls a fixed set of services.
+ * Minimal Home Assistant REST client: reads `/api/states` and calls a fixed set of services; plus
+ * a read-only WebSocket subscription to the mapped entities ([entityChanges]).
  *
  * The HA token can do far more than the HmIP token (unlock doors, run scripts, …), so
  * [callService] only accepts the services in [ALLOWED_SERVICES]; anything else is a programming
@@ -100,6 +108,40 @@ class HaClient(
         emptyMap()
     }
 
+    /**
+     * Emits whenever one of [entityIds] changes, via the WebSocket API (`subscribe_entities`, so
+     * HA only sends these entities). Only meant to be collected while the app is visible; ends with
+     * an exception on auth/subscribe errors or a lost connection – the caller reconnects.
+     */
+    fun entityChanges(entityIds: Collection<String>): Flow<Unit> = callbackFlow {
+        // An empty list would make HA send every entity of the instance.
+        require(entityIds.isNotEmpty()) { "no entities to subscribe" }
+        val url = baseUrl.newBuilder().addPathSegments("api/websocket").build()
+        val ws = http.newBuilder().pingInterval(WS_PING_S, TimeUnit.SECONDS).build()
+            .newWebSocket(Request.Builder().url(url).build(), object : WebSocketListener() {
+                override fun onMessage(webSocket: WebSocket, text: String) {
+                    when (val m = HaWsProtocol.parse(text)) {
+                        HaWsProtocol.Message.AuthRequired -> webSocket.send(HaWsProtocol.auth(token))
+                        HaWsProtocol.Message.AuthOk -> webSocket.send(HaWsProtocol.subscribe(entityIds))
+                        HaWsProtocol.Message.AuthInvalid -> close(IllegalStateException("HA WebSocket: auth invalid"))
+                        is HaWsProtocol.Message.Result ->
+                            if (!m.success) close(IllegalStateException("HA WebSocket: subscribe failed"))
+                        is HaWsProtocol.Message.Event -> if (m.changed) trySend(Unit)
+                        HaWsProtocol.Message.Other -> Unit
+                    }
+                }
+
+                override fun onClosed(webSocket: WebSocket, code: Int, reason: String) {
+                    close(IllegalStateException("HA WebSocket closed: $code"))
+                }
+
+                override fun onFailure(webSocket: WebSocket, t: Throwable, response: Response?) {
+                    close(t)
+                }
+            })
+        awaitClose { ws.close(1000, null) }
+    }
+
     private fun get(path: String) = Request.Builder().url(baseUrl.newBuilder().addPathSegments(path).build()).get()
 
     private suspend fun request(builder: Request.Builder, context: Int): String = withContext(Dispatchers.IO) {
@@ -115,6 +157,8 @@ class HaClient(
 
     companion object {
         private val JSON_TYPE = "application/json".toMediaType()
+        /** Detects a dead WebSocket (Wi-Fi gone) within about a minute. */
+        private const val WS_PING_S = 30L
 
         /** Only these may be called – see the class doc. Phase 5/6 writes are listed already. */
         val ALLOWED_SERVICES = setOf(

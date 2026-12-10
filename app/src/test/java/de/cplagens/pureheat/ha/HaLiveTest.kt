@@ -6,11 +6,14 @@
 package de.cplagens.pureheat.ha
 
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.jsonObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Test
@@ -70,5 +73,34 @@ class HaLiveTest {
             { (it as? JsonObject)?.get("service_response")?.jsonObject?.keys?.take(3) ?: it.toString().take(200) },
             { "failed: $it" },
         ))
+    }
+
+    @Test
+    fun `websocket subscription to the mapped entities`() = runBlocking {
+        assumeTrue(live)
+        val token = tokenFile.readText().trim()
+        val fingerprint = CertFingerprint.untrusted(
+            runCatching { HaClient(url, token, HaHttp.client(pin = null)).states() }.exceptionOrNull(),
+        )
+        val client = HaClient(url, token, HaHttp.client(fingerprint))
+        val states = client.states()
+        val selection = HaHistory.select(states, HaAutoMapping.propose(states, client.areas()))
+        // Without Homematic devices (empty device cache in the test HA) any few entities will do.
+        val ids = (selection.withAttributes + selection.stateOnly).ifEmpty {
+            states.mapNotNull { (it as? JsonObject)?.get("entity_id")?.let { id -> (id as JsonPrimitive).content } }
+                .filter { it.startsWith("sensor.") || it == "sun.sun" }.take(5)
+        }
+        // Auth + subscribe succeed → the flow stays open (no exception) until the timeout.
+        var changes = 0
+        val open = withTimeoutOrNull(8_000) { client.entityChanges(ids).collect { changes++ } }
+        println("HA live: websocket ${ids.size} entities, $changes changes in 8 s")
+        assertNull(open)
+        // Bad token → the flow fails instead of hanging.
+        val bad = runCatching {
+            withTimeout(8_000) { HaClient(url, "invalid", HaHttp.client(fingerprint)).entityChanges(ids).collect {} }
+        }.exceptionOrNull()
+        println("HA live: websocket bad token → $bad")
+        // (a timeout is a CancellationException, which on the JVM is an IllegalStateException too)
+        assertTrue(bad is IllegalStateException && bad !is kotlinx.coroutines.CancellationException)
     }
 }
