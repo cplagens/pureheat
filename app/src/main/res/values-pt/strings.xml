@@ -684,4 +684,6 @@
     <string name="ha_mapping_suggest_done">%1$d atribuições sugeridas – verifique-as e guarde.</string>
     <string name="mode_link">Modo ›</string>
     <string name="err_ha_room_unmapped">Esta divisão não tem entidade climate no Home Assistant – verifica a atribuição.</string>
+    <string name="err_ha_profile_switch_unavailable">O Home Assistant não oferece este perfil para este termóstato (falta o preset week_program_n).</string>
+    <string name="err_ha_profile_not_activated">O Home Assistant não indicou o novo perfil a tempo. Atualiza e verifica.</string>
 </resources>

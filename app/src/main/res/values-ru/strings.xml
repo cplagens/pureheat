@@ -687,4 +687,6 @@
     <string name="ha_mapping_suggest_done">Предложено назначений: %1$d – проверьте и сохраните.</string>
     <string name="mode_link">Режим ›</string>
     <string name="err_ha_room_unmapped">У этой комнаты нет climate-сущности в Home Assistant – проверьте назначение.</string>
+    <string name="err_ha_profile_switch_unavailable">Home Assistant не предлагает этот профиль для термостата (нет пресета week_program_n).</string>
+    <string name="err_ha_profile_not_activated">Home Assistant не сообщил о новом профиле вовремя. Обновите и проверьте.</string>
 </resources>

@@ -697,4 +697,6 @@
     <string name="ha_mapping_suggest_done">%1$d Zuordnungen vorgeschlagen – prüfe sie und speichere.</string>
     <string name="mode_link">Betriebsart ›</string>
     <string name="err_ha_room_unmapped">Für diesen Raum gibt es keine Climate-Entität in Home Assistant – prüfe die Zuordnung.</string>
+    <string name="err_ha_profile_switch_unavailable">Home Assistant bietet dieses Profil für den Thermostat nicht an (Preset week_program_n fehlt).</string>
+    <string name="err_ha_profile_not_activated">Home Assistant hat das neue Profil nicht rechtzeitig gemeldet. Aktualisiere und prüfe es.</string>
 </resources>

@@ -687,4 +687,6 @@
     <string name="ha_mapping_suggest_done">Zaproponowano przypisania: %1$d – sprawdź je i zapisz.</string>
     <string name="mode_link">Tryb ›</string>
     <string name="err_ha_room_unmapped">To pomieszczenie nie ma encji climate w Home Assistant – sprawdź przypisanie.</string>
+    <string name="err_ha_profile_switch_unavailable">Home Assistant nie oferuje tego profilu dla tego termostatu (brak presetu week_program_n).</string>
+    <string name="err_ha_profile_not_activated">Home Assistant nie zgłosił nowego profilu na czas. Odśwież i sprawdź.</string>
 </resources>

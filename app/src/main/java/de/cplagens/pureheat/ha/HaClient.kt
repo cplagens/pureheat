@@ -120,6 +120,7 @@ class HaClient(
         val ALLOWED_SERVICES = setOf(
             "climate.set_hvac_mode",
             "climate.set_temperature",
+            "climate.set_preset_mode",
             "homematicip_local.get_schedule_profile",
             "homematicip_local.set_schedule_profile",
         )

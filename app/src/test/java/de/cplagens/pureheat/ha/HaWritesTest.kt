@@ -40,6 +40,18 @@ class HaWritesTest {
     }
 
     @Test
+    fun `profile activation uses only week_program presets`() {
+        assertEquals(
+            """{"entity_id":"climate.bath","preset_mode":"week_program_3"}""",
+            HaWrites.presetMode("climate.bath", "PROFILE_3").toString(),
+        )
+        assertTrue(refused { HaWrites.profilePreset("PROFILE_0") })
+        assertTrue(refused { HaWrites.profilePreset("PROFILE_7") })
+        assertTrue(refused { HaWrites.profilePreset("boost") })
+        assertTrue(refused { HaWrites.presetMode("switch.heater", "PROFILE_1") })
+    }
+
+    @Test
     fun `room id resolves to the mapped climate entity`() {
         val text = requireNotNull(javaClass.getResource("/ha/states_homematicip_local.json")).readText()
         val states = Json.parseToJsonElement(text).jsonArray
@@ -50,5 +62,7 @@ class HaWritesTest {
             HaStateMapper.climateEntity(states, mapping, "VCU6354483"),
         )
         assertNull(HaStateMapper.climateEntity(states, mapping, "VCU2680226"))
+        assertEquals(listOf("boost", "none"), HaStateMapper.presetModes(states, mapping, "VCU6354483"))
+        assertEquals(emptyList<String>(), HaStateMapper.presetModes(states, mapping, "VCU2680226"))
     }
 }

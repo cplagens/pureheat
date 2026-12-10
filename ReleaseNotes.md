@@ -12,8 +12,8 @@ Newest version on top. The version is the git tag of the release (`vX.Y.Z`, see 
   "Assignment" on the dashboard assigns the floor heating circuits to rooms and picks the outside
   sensors and window contacts. Manual mode (fixed setpoint / back to automatic) also works via Home
   Assistant. Weekly profiles P1–P6 can be viewed and edited via Home Assistant too (same
-  confirmation, backup and undo as with the cloud); renaming and switching the active profile stay
-  cloud-only.
+  confirmation, backup and undo as with the cloud) and activated where the thermostat offers them;
+  renaming stays cloud-only.
   The assignment is part of the export; after an import it is reused for known thermostats.
   The setup and "Suggest assignment" propose circuits, window contacts and the outside sensor from
   the Home Assistant areas and channel names; you check and save.

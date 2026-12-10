@@ -681,4 +681,6 @@
     <string name="ha_mapping_suggest_done">%1$d toewijzingen voorgesteld – controleer ze en sla op.</string>
     <string name="mode_link">Modus ›</string>
     <string name="err_ha_room_unmapped">Deze ruimte heeft geen climate-entiteit in Home Assistant – controleer de toewijzing.</string>
+    <string name="err_ha_profile_switch_unavailable">Home Assistant biedt dit profiel niet aan voor deze thermostaat (preset week_program_n ontbreekt).</string>
+    <string name="err_ha_profile_not_activated">Home Assistant heeft het nieuwe profiel niet op tijd gemeld. Vernieuw en controleer.</string>
 </resources>

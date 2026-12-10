@@ -26,8 +26,8 @@ import java.time.Instant
 
 /**
  * Home Assistant with the Homematic(IP) Local integration. Writes (whitelist in [HaClient]): manual
- * mode / back to automatic (concept phase 5) and week profile edits (phase 6). Renaming and
- * activating a profile are not offered; [capabilities] hides them and those calls refuse.
+ * mode / back to automatic (concept phase 5), week profile edits and activation (phase 6).
+ * Renaming is not offered; [capabilities] hides it and the call refuses.
  */
 class HomeAssistantSource(
     private val client: HaClient,
@@ -88,8 +88,22 @@ class HomeAssistantSource(
     /** Homematic(IP) Local keeps no profile names (`P1`…`P6` only). */
     override suspend fun renameProfile(current: HeatingProfile, name: String) = unsupported()
 
-    /** Homematic(IP) Local offers no service to switch the active profile (checked 2026-12-10). */
-    override suspend fun activateProfile(roomId: String, index: String) = unsupported()
+    /**
+     * `climate.set_preset_mode week_program_n` (aiohomematic: writes ACTIVE_PROFILE, switches to
+     * auto). Only when the entity offers that preset; then waits for the read-back.
+     */
+    override suspend fun activateProfile(roomId: String, index: String) {
+        val states = client.states()
+        val entity = HaStateMapper.climateEntity(states, mapping(), roomId)
+            ?: throw HmipClient.HmipException(UiText.Res(R.string.err_ha_room_unmapped))
+        if (HaWrites.profilePreset(index) !in HaStateMapper.presetModes(states, mapping(), roomId)) {
+            throw HmipClient.HmipException(UiText.Res(R.string.err_ha_profile_switch_unavailable))
+        }
+        client.callService("climate", "set_preset_mode", HaWrites.presetMode(entity, index))
+        if (!awaitRoom(roomId) { it?.activeProfile == index }) {
+            throw HmipClient.HmipException(UiText.Res(R.string.err_ha_profile_not_activated))
+        }
+    }
 
     /** `hvac_mode` heat first: a setpoint in auto mode would only last until the next switch point. */
     override suspend fun setManual(roomId: String, temperature: Double) {
@@ -117,11 +131,12 @@ class HomeAssistantSource(
      * HA updates the entity only after the CCU confirms, so the caller's single read-back could see
      * the old state. Waits until [done] holds or the time is up; the caller then compares anyway.
      */
-    private suspend fun awaitRoom(roomId: String, done: (Room?) -> Boolean) {
+    private suspend fun awaitRoom(roomId: String, done: (Room?) -> Boolean): Boolean {
         repeat(READ_BACK_TRIES) {
-            if (done(fetchState().rooms.firstOrNull { it.id == roomId })) return
+            if (done(fetchState().rooms.firstOrNull { it.id == roomId })) return true
             delay(READ_BACK_DELAY_MS)
         }
+        return false
     }
 
     private fun unsupported(): Nothing = throw UnsupportedOperationException("Not available via Home Assistant yet")
@@ -135,7 +150,7 @@ class HomeAssistantSource(
         private const val MAX_SETPOINT = 30.5
 
         val CAPABILITIES = SourceCapabilities(
-            circuitValves = true, readProfiles = true, writeProfiles = true, renameProfiles = false, activateProfile = false,
+            circuitValves = true, readProfiles = true, writeProfiles = true, renameProfiles = false, activateProfile = true,
             manualMode = true, faults = true, deviceDiagnostics = false,
         )
     }

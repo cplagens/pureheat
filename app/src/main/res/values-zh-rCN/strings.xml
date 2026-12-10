@@ -678,4 +678,6 @@
     <string name="ha_mapping_suggest_done">已建议 %1$d 项分配 – 请检查并保存。</string>
     <string name="mode_link">模式 ›</string>
     <string name="err_ha_room_unmapped">此房间在 Home Assistant 中没有 climate 实体，请检查分配。</string>
+    <string name="err_ha_profile_switch_unavailable">Home Assistant 未为此温控器提供该配置文件（缺少预设 week_program_n）。</string>
+    <string name="err_ha_profile_not_activated">Home Assistant 未及时报告新的配置文件。请刷新并检查。</string>
 </resources>

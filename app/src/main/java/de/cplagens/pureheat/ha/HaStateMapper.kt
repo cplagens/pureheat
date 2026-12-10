@@ -63,11 +63,18 @@ object HaStateMapper {
     fun roomId(climateAddress: String): String = climateAddress.substringBefore(':')
 
     /** entity_id of the climate entity behind [roomId] (see [roomId]), null if unmapped or gone. */
-    fun climateEntity(states: JsonArray, mapping: HaMapping, roomId: String): String? {
+    fun climateEntity(states: JsonArray, mapping: HaMapping, roomId: String): String? =
+        climate(states, mapping, roomId)?.entityId
+
+    /** `preset_modes` of the climate entity behind [roomId]; empty if unmapped or none offered. */
+    fun presetModes(states: JsonArray, mapping: HaMapping, roomId: String): List<String> =
+        (climate(states, mapping, roomId)?.attrs?.get("preset_modes") as? JsonArray).orEmpty()
+            .mapNotNull { (it as? JsonPrimitive)?.takeIf { p -> p.isString }?.content }
+
+    private fun climate(states: JsonArray, mapping: HaMapping, roomId: String): JsonObject? {
         val address = mapping.rooms.firstOrNull { roomId(it.climate) == roomId }?.climate ?: return null
         return states.mapNotNull { it as? JsonObject }
             .firstOrNull { it.entityId?.startsWith("climate.") == true && it.attrs.str("address") == address }
-            ?.entityId
     }
 
     fun map(states: JsonArray, mapping: HaMapping): HeatingState {

@@ -684,4 +684,6 @@
     <string name="ha_mapping_suggest_done">%1$d affectations proposées – vérifiez-les et enregistrez.</string>
     <string name="mode_link">Mode ›</string>
     <string name="err_ha_room_unmapped">Cette pièce n\'a pas d\'entité climate dans Home Assistant – vérifie l\'attribution.</string>
+    <string name="err_ha_profile_switch_unavailable">Home Assistant ne propose pas ce profil pour ce thermostat (preset week_program_n absent).</string>
+    <string name="err_ha_profile_not_activated">Home Assistant n\'a pas signalé le nouveau profil à temps. Actualise et vérifie.</string>
 </resources>

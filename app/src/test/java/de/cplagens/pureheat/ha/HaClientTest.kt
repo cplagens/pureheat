@@ -36,7 +36,12 @@ class HaClientTest {
     fun `only whitelisted services pass`() {
         HaClient.checkAllowed("climate", "set_temperature")
         HaClient.checkAllowed("homematicip_local", "get_schedule_profile")
-        for ((d, s) in listOf("lock" to "unlock", "script" to "turn_on", "climate" to "set_preset_mode", "homeassistant" to "restart")) {
+        HaClient.checkAllowed("climate", "set_preset_mode") // only week_program_n, see HaWrites.presetMode
+        val forbidden = listOf(
+            "lock" to "unlock", "script" to "turn_on", "climate" to "turn_off", "homeassistant" to "restart",
+            "homematicip_local" to "set_device_value", "homematicip_local" to "put_paramset",
+        )
+        for ((d, s) in forbidden) {
             val refused = runCatching { HaClient.checkAllowed(d, s) }.exceptionOrNull() is IllegalArgumentException
             assertEquals("$d.$s must be refused", true, refused)
         }
