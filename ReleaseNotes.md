@@ -7,6 +7,9 @@ Newest version on top. The version is the git tag of the release (`vX.Y.Z`, see 
 
 ## Unreleased
 
+- Setup: "Cloud or Home Assistant? ›" explains both connection types, for whom each fits and
+  what to prepare (SGTIN/blue button, or Homematic(IP) Local, https, token, assignment). Also
+  reachable from the help page.
 - Setup: connect via Home Assistant (Homematic(IP) Local, https, access token) as an alternative to
   the cloud; self-signed certificates are trusted only after you confirm the fingerprint.
   "Assignment" on the dashboard assigns the floor heating circuits to rooms and picks the outside

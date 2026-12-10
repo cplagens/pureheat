@@ -683,4 +683,15 @@
     <string name="setup_ha_search">在网络中搜索</string>
     <string name="setup_ha_none_found">此网络中未找到 Home Assistant。</string>
     <string name="setup_ha_found_guess">地址根据网络推测 – 如果你的 https 端口不同，请修改。</string>
+    <string name="help_source_link">云端还是 Home Assistant？ ›</string>
+    <string name="help_source_title">云端还是 Home Assistant？</string>
+    <string name="help_source_intro">PureHeat 需要一种方式来读取你的供暖系统。选择哪种取决于你的 Homematic IP 系统使用的中央控制器。以后可以更换：退出登录，再用另一种方式连接。</string>
+    <string name="help_source_cloud_text">适用于使用 Homematic IP 接入点（HAP）并通过官方 Homematic IP 应用控制的系统。PureHeat 直接与 Homematic IP 云端通信 – 无需额外硬件或服务器，有网络即可随处使用。历史记录从连接时开始；房间模型大约需要一周的数据。</string>
+    <string name="help_source_cloud_setup_title">云端需要准备什么</string>
+    <string name="help_source_cloud_setup_text">1. 接入点底部标签上的 SGTIN（例如 3014-F711-A000-…）。\n2. PIN（如果你在 Homematic IP 应用中设置过）。\n3. 输入两者并点击“连接”。\n4. 按提示按下接入点上的蓝色按钮 – 所以请在家并站在它旁边。\n访问令牌只保存在这部手机上。</string>
+    <string name="help_source_ha_text">适用于 CCU3、OpenCCU（RaspberryMatic）或类似中央控制器通过“Homematic(IP) Local”集成连接到 Home Assistant 的系统。此时 PureHeat 只从你自己的 Home Assistant 读取 – 中间没有云端。连接时会导入 Home Assistant 保存的历史记录（默认 10 天），因此房间模型能更早开始。手机需要能访问 Home Assistant（在家，或通过外部 https 地址）。此方式不支持：重命名供暖方案，以及设备的无线和固件详情。\n你使用接入点，并在 Home Assistant 中使用 Homematic IP Cloud 集成？那么请选择“Homematic IP Cloud”。</string>
+    <string name="help_source_ha_setup_title">Home Assistant 需要准备什么</string>
+    <string name="help_source_ha_setup_text">1. 在 Home Assistant 中（通过 HACS）安装“Homematic(IP) Local”并添加你的中央控制器。恒温器随后会显示为 climate 实体。\n2. 启用地暖执行器的阀门开度传感器（默认禁用）– 否则应用看不到供暖回路。\n3. 让 Home Assistant 可通过 https 访问，例如使用 Let’s Encrypt 或 NGINX 加载项、反向代理或 Home Assistant Cloud。自签名证书也可以：应用会显示一次其指纹供你确认。\n4. 在 Home Assistant 中打开个人资料 → 安全 → 长期访问令牌，创建令牌并复制。\n5. 在这里选择“Home Assistant”，点击“在网络中搜索”或输入地址（例如 https://homeassistant.local:8123），粘贴令牌并点击“连接”。\n6. 确认找到的房间。然后在概览中的“分配”里，把供暖回路、室外传感器和门窗传感器分配到各房间 – “建议分配”会填写能识别的部分。</string>
+    <string name="help_source_safety_title">访问与安全</string>
+    <string name="help_source_safety_text">无论哪种方式，访问数据都只保存在这部手机上。PureHeat 只在你确认的地方修改供暖（供暖方案、手动模式）。Home Assistant 令牌本可以做更多事 – 应用只调用它需要的少数几个供暖服务。</string>
 </resources>

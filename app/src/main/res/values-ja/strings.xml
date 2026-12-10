@@ -683,4 +683,15 @@
     <string name="setup_ha_search">ネットワークで検索</string>
     <string name="setup_ha_none_found">このネットワークで Home Assistant が見つかりません。</string>
     <string name="setup_ha_found_guess">ネットワークから推測したアドレスです。https のポートが異なる場合は修正してください。</string>
+    <string name="help_source_link">クラウドか Home Assistant か？ ›</string>
+    <string name="help_source_title">クラウドか Home Assistant か？</string>
+    <string name="help_source_intro">PureHeat が暖房を読み取るには接続方法が必要です。どちらが合うかは Homematic IP システムのセントラルユニットによって決まります。後から変更できます：ログアウトしてもう一方の方法で接続してください。</string>
+    <string name="help_source_cloud_text">公式 Homematic IP アプリで操作する Homematic IP アクセスポイント（HAP）があるシステム向け。PureHeat は Homematic IP クラウドと直接通信します – 追加のハードウェアやサーバーは不要で、インターネットがあればどこでも使えます。履歴は接続した時点から始まり、部屋モデルには約1週間分のデータが必要です。</string>
+    <string name="help_source_cloud_setup_title">クラウドに必要なもの</string>
+    <string name="help_source_cloud_setup_text">1. アクセスポイント底面のラベルにある SGTIN（例：3014-F711-A000-…）。\n2. Homematic IP アプリで設定している場合は PIN。\n3. 両方を入力して「接続」をタップ。\n4. 求められたらアクセスポイントの青いボタンを押します – そのため自宅で本体のそばにいてください。\nアクセストークンはこのスマートフォンにのみ保存されます。</string>
+    <string name="help_source_ha_text">CCU3、OpenCCU（RaspberryMatic）などのセントラルユニットを「Homematic(IP) Local」統合で Home Assistant に接続しているシステム向け。PureHeat は自分の Home Assistant からのみ読み取ります – 間にクラウドはありません。接続時に Home Assistant が保存している履歴（既定で10日分）を取り込むため、部屋モデルが早く始まります。スマートフォンから Home Assistant に到達できる必要があります（自宅、または外部の https アドレス経由）。この方法では使えないもの：暖房プロファイルの名前変更、デバイスの無線・ファームウェア情報。\nアクセスポイントを使い、Home Assistant で Homematic IP Cloud 統合を利用している場合は「Homematic IP Cloud」を選んでください。</string>
+    <string name="help_source_ha_setup_title">Home Assistant に必要なもの</string>
+    <string name="help_source_ha_setup_text">1. Home Assistant に「Homematic(IP) Local」を（HACS 経由で）インストールし、セントラルユニットを追加します。サーモスタットが climate エンティティとして表示されます。\n2. 床暖房アクチュエーターのバルブ開度センサーを有効にします（既定では無効）– そうしないとアプリが暖房回路を認識できません。\n3. Home Assistant に https でアクセスできるようにします（例：Let’s Encrypt や NGINX アドオン、リバースプロキシ、Home Assistant Cloud）。自己署名証明書でも構いません：アプリが一度だけフィンガープリントを表示するので確認してください。\n4. Home Assistant でプロフィール → セキュリティ → 長期アクセストークン を開き、トークンを作成してコピーします。\n5. ここで「Home Assistant」を選び、「ネットワークで検索」をタップするかアドレス（例：https://homeassistant.local:8123）を入力し、トークンを貼り付けて「接続」をタップします。\n6. 見つかった部屋を確認します。その後、概要画面の「割り当て」で暖房回路、外気センサー、窓センサーを部屋に割り当てます – 「割り当てを提案」で認識できた分が入力されます。</string>
+    <string name="help_source_safety_title">アクセスと安全性</string>
+    <string name="help_source_safety_text">どちらの方法でも、アクセス情報はこのスマートフォンに残ります。PureHeat が暖房を変更するのは、あなたが確認した場合だけです（暖房プロファイル、手動モード）。Home Assistant のトークンはもっと多くのことができますが、アプリは必要な少数の暖房サービスしか呼び出しません。</string>
 </resources>
