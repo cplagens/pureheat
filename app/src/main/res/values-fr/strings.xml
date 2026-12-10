@@ -702,8 +702,10 @@
     <string name="help_source_safety_text">Dans les deux cas, les données d’accès restent sur ce téléphone. PureHeat ne modifie le chauffage que là où vous le confirmez (profils de chauffage, mode manuel). Un jeton Home Assistant pourrait faire bien plus – l’application n’appelle que les quelques services de chauffage nécessaires.</string>
     <string name="comfort_copy_rooms">Copier vers d\'autres pièces…</string>
     <string name="comfort_copy_rooms_title">Copier les plages de confort</string>
-    <string name="comfort_copy_rooms_whole_week">Toute la semaine au lieu de %1$s seulement</string>
     <string name="comfort_copy_rooms_note">Remplace les plages de confort enregistrées des pièces choisies pour ces jours. Rien n\'est écrit sur le chauffage.</string>
     <string name="comfort_copy_rooms_confirm">Copier</string>
     <string name="comfort_copy_rooms_done">Pièces mises à jour : %1$d</string>
+    <string name="comfort_copy_rooms_days">Jours à copier :</string>
+    <string name="help_privacy_ha_title">Confidentialité avec Home Assistant</string>
+    <string name="help_privacy_ha_text">Avec Home Assistant, l\'app communique uniquement avec votre propre serveur (adresse et jeton d\'accès fournis par vous, https uniquement) au lieu du cloud Homematic IP. « Rechercher sur le réseau » n\'interroge que votre réseau local. Les écritures (profils de chauffage, mode manuel) n\'ont lieu qu\'après votre confirmation.</string>
 </resources>

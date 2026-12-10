@@ -7,39 +7,40 @@ Newest version on top. The version is the git tag of the release (`vX.Y.Z`, see 
 
 ## Unreleased
 
-- "Valve open in n rooms" counts a room again when only its towel radiator is open.
-- Comfort times: copy a day (or the whole week) to other rooms.
-- Export/import now also carries the comfort times (per room and weekday); older export files
-  leave the comfort times on the phone untouched.
-- Setup: "Cloud or Home Assistant? ›" explains both connection types, for whom each fits and
-  what to prepare (SGTIN/blue button, or Homematic(IP) Local, https, token, assignment). Also
-  reachable from the help page.
-- Setup: connect via Home Assistant (Homematic(IP) Local, https, access token) as an alternative to
-  the cloud; self-signed certificates are trusted only after you confirm the fingerprint.
-  "Assignment" on the dashboard assigns the floor heating circuits to rooms and picks the outside
-  sensors and window contacts. Manual mode (fixed setpoint / back to automatic) also works via Home
-  Assistant. Weekly profiles P1–P6 can be viewed and edited via Home Assistant too (same
-  confirmation, backup and undo as with the cloud) and activated where the thermostat offers them;
-  renaming stays cloud-only. "Search the network" finds Home Assistant in the local network and
-  fills in the address. While the app is open, changes in Home Assistant show up within seconds.
-  The assignment is part of the export; after an import it is reused for known thermostats.
-  The setup and "Suggest assignment" propose circuits, window contacts and the outside sensor from
-  the Home Assistant areas and channel names; you check and save.
-  With Home Assistant the history starts with what its recorder already holds (up to 30 days), and
-  gaps (phone off, battery saving) are filled from it later.
-- Room model learns the sun: the solar radiation (Open-Meteo, same rounded location) goes into the
-  model, so rooms with south or west windows are no longer mistaken for rooms that heat badly.
+## 2.0.0 – Home Assistant, manual mode and self check (December 2026)
+
+- **Home Assistant as a second data source** (besides the Homematic IP Cloud): connect via
+  Homematic(IP) Local over https with an access token; self-signed certificates are trusted only
+  after you confirm the fingerprint. "Search the network" finds Home Assistant in the local network.
+  Setup and "Suggest assignment" propose heating circuits, window contacts and the outside sensor
+  from the Home Assistant areas and channel names; you check and save under "Assignment".
+  Changes in Home Assistant show up within seconds while the app is open. The history starts with
+  what its recorder already holds (up to 30 days), and gaps are filled from it later.
+  Weekly profiles P1–P6 can be viewed, edited and (where the thermostat offers it) activated via
+  Home Assistant too, with the same confirmation, backup and undo; renaming stays cloud-only.
+- Setup: "Cloud or Home Assistant? ›" explains both connection types, for whom each fits and what
+  to prepare. Also reachable from the help page.
+- **Manual mode:** set a room to a fixed temperature that stays (the heating profile pauses); back
+  to the profile with one tap. Both with a confirmation, with the cloud and with Home Assistant.
+- **Room model learns the sun:** the solar radiation (Open-Meteo, same rounded location) goes into
+  the model, so rooms with south or west windows are no longer mistaken for rooms that heat badly.
   The room model card shows how much the sun warms the room; the outlook and the probe run use the
   forecast sun. The demo mode has sunny and overcast days too.
-- Info: self check – radio signal, devices, heating circuits, recording gaps, settings and room
-  model at a glance, with what to do and a shareable report. Read only.
-- Manual mode: set a room to a fixed temperature that stays (the heating profile pauses); back to
-  the profile with one tap. Both with a confirmation.
-- Info: fault handbook – every fault the app recognises, with causes and what to do.
-- Overview: "valve open in n rooms" no longer counts towel radiators as rooms.
-- Room model: a lowered setpoint (e.g. at night with the window open) counts as "heating off",
-  not as a temperature to reach. The card shows how warm the room still is at the end of the setback
+- Room model: a lowered setpoint (e.g. at night with the window open) counts as "heating off", not
+  as a temperature to reach. The card shows how warm the room still is at the end of the setback
   (measured) and the heat-up from there.
+- **Info: self check** – radio signal, devices, heating circuits, recording gaps, settings and room
+  model at a glance, with what to do and a shareable report. Read only.
+- Info: fault handbook – every fault the app recognises, with causes and what to do.
+- Comfort times: copy them to other rooms, choosing the weekdays (e.g. Mon–Fri in one go).
+- Export/import also carries the comfort times and the Home Assistant assignment; older export
+  files leave the comfort times on the phone untouched.
+- Overview: "Valve open in n rooms" counts rooms – a towel radiator counts with its room, not as a
+  room of its own.
+- Charts: when setpoint changes crowd together, the labels fall back to the short form ("21°")
+  instead of being left out.
+- Room order: bigger ↑/↓ buttons.
+- Updated libraries (Compose, AndroidX, OkHttp 5, coroutines, Play Billing, ML Kit GenAI 1.0).
 
 ## 1.2.0 – faults and comfort times (November 2026)
 

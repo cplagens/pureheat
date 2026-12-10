@@ -1,4 +1,6 @@
-New in 1.2.0:
-- Faults right away: banner and room-card line with likely causes and fixes (valve stuck, actuator not seated, unreachable, low battery), plus a notification when the app is closed.
-- Comfort times: set when each room should be warm; the planner suggests a profile and compares it with your current one. Nothing is written without your confirmation.
-- Info and room order as card screens.
+New in 2.0.0:
+- Home Assistant as a second data source (Homematic(IP) Local, https, token) – with network search, suggested assignment, live updates and history from the recorder.
+- Manual mode: a fixed temperature until you switch back, with confirmation.
+- The room model learns the sun.
+- Self check and fault handbook under Info.
+- Copy comfort times to other rooms, choosing the weekdays.

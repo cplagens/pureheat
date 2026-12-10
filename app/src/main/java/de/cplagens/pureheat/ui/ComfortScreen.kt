@@ -33,11 +33,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.FilterChip
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -82,8 +84,8 @@ fun ComfortScreen(
         CopyToRoomsDialog(
             day = day,
             otherRooms = otherRooms,
-            onConfirm = { rooms, wholeWeek ->
-                vm.copyToRooms(rooms, if (wholeWeek) Weekday.entries.toSet() else setOf(day))
+            onConfirm = { rooms, days ->
+                vm.copyToRooms(rooms, days)
                 copyDay = null
             },
             onDismiss = { copyDay = null },
@@ -207,6 +209,7 @@ fun ComfortScreen(
 @Composable
 private fun ComparisonCard(suggestion: ComfortSuggestion?, missing: UiText?, onApply: ((ComfortSuggestion) -> Unit)?) {
     val ctx = LocalContext.current
+    val res = LocalResources.current
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -245,7 +248,7 @@ private fun ComparisonCard(suggestion: ComfortSuggestion?, missing: UiText?, onA
                     yMax = ceil(temps.max()) + 0.5,
                     selected = selected,
                     onSelect = { selected = it },
-                    yLabel = { ctx.getString(R.string.temp_c0, it) },
+                    yLabel = { res.getString(R.string.temp_c0, it) },
                     modifier = Modifier.fillMaxWidth().height(140.dp),
                 )
                 TimeAxis(suggestion.start, suggestion.end)
@@ -277,16 +280,20 @@ private fun ComparisonCard(suggestion: ComfortSuggestion?, missing: UiText?, onA
     }
 }
 
-/** Picks the rooms that get [day] (or the whole week) of this room's comfort windows. Local only. */
+/** Picks the rooms and weekdays (default: the open [day]) that get this room's comfort windows. Local only. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun CopyToRoomsDialog(
     day: Weekday,
     otherRooms: List<Room>,
-    onConfirm: (List<Room>, Boolean) -> Unit,
+    onConfirm: (List<Room>, Set<Weekday>) -> Unit,
     onDismiss: () -> Unit,
 ) {
     var selected by rememberSaveable { mutableStateOf(emptyList<String>()) }
-    var wholeWeek by rememberSaveable { mutableStateOf(false) }
+    // Saved as names: a list of strings survives the saved-state bundle without custom savers.
+    var dayNames by rememberSaveable { mutableStateOf(listOf(day.name)) }
+    val days = dayNames.mapNotNull { n -> Weekday.entries.firstOrNull { it.name == n } }.toSet()
+    fun setDays(set: Set<Weekday>) { dayNames = set.map { it.name } }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.comfort_copy_rooms_title)) },
@@ -301,13 +308,23 @@ private fun CopyToRoomsDialog(
                     }
                 }
                 item { HorizontalDivider(Modifier.padding(vertical = 4.dp)) }
+                item { Text(stringResource(R.string.comfort_copy_rooms_days), style = MaterialTheme.typography.labelLarge) }
                 item {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.fillMaxWidth().clickable { wholeWeek = !wholeWeek },
-                    ) {
-                        Checkbox(checked = wholeWeek, onCheckedChange = { wholeWeek = it })
-                        Text(stringResource(R.string.comfort_copy_rooms_whole_week, stringResource(day.shortRes)))
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Weekday.entries.forEach { d ->
+                            FilterChip(
+                                selected = d in days,
+                                onClick = { setDays(if (d in days) days - d else days + d) },
+                                label = { Text(stringResource(d.shortRes)) },
+                            )
+                        }
+                    }
+                }
+                item {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        TextButton(onClick = { setDays(Weekday.WORKDAYS) }) { Text(stringResource(R.string.editor_workdays)) }
+                        TextButton(onClick = { setDays(Weekday.WEEKEND) }) { Text(stringResource(R.string.editor_weekend)) }
+                        TextButton(onClick = { setDays(Weekday.entries.toSet()) }) { Text(stringResource(R.string.editor_all_days)) }
                     }
                 }
                 item {
@@ -322,8 +339,8 @@ private fun CopyToRoomsDialog(
         },
         confirmButton = {
             TextButton(
-                onClick = { onConfirm(otherRooms.filter { it.id in selected }, wholeWeek) },
-                enabled = selected.isNotEmpty(),
+                onClick = { onConfirm(otherRooms.filter { it.id in selected }, days) },
+                enabled = selected.isNotEmpty() && days.isNotEmpty(),
             ) { Text(stringResource(R.string.comfort_copy_rooms_confirm)) }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },

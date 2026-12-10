@@ -727,8 +727,10 @@
     <string name="help_source_safety_text">Either way, the access data stays on this phone. PureHeat only changes the heating where you confirm it (heating profiles, manual mode). A Home Assistant token could do much more – the app only calls the few heating services it needs.</string>
     <string name="comfort_copy_rooms">Copy to other rooms…</string>
     <string name="comfort_copy_rooms_title">Copy comfort times</string>
-    <string name="comfort_copy_rooms_whole_week">Whole week instead of only %1$s</string>
     <string name="comfort_copy_rooms_note">Replaces the saved comfort times of the chosen rooms on these days. Nothing is written to the heating.</string>
     <string name="comfort_copy_rooms_confirm">Copy</string>
     <string name="comfort_copy_rooms_done">Rooms updated: %1$d</string>
+    <string name="comfort_copy_rooms_days">Days to copy:</string>
+    <string name="help_privacy_ha_title">Privacy with Home Assistant</string>
+    <string name="help_privacy_ha_text">With Home Assistant the app talks to your own server only (address and access token from you, https only) instead of the Homematic IP cloud. \"Search the network\" only asks in your local network. Writes (heating profiles, manual mode) happen only after your confirmation.</string>
 </resources>

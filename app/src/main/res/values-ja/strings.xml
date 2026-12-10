@@ -696,8 +696,10 @@
     <string name="help_source_safety_text">どちらの方法でも、アクセス情報はこのスマートフォンに残ります。PureHeat が暖房を変更するのは、あなたが確認した場合だけです（暖房プロファイル、手動モード）。Home Assistant のトークンはもっと多くのことができますが、アプリは必要な少数の暖房サービスしか呼び出しません。</string>
     <string name="comfort_copy_rooms">他の部屋にコピー…</string>
     <string name="comfort_copy_rooms_title">快適時間をコピー</string>
-    <string name="comfort_copy_rooms_whole_week">%1$sだけでなく1週間すべて</string>
     <string name="comfort_copy_rooms_note">選んだ部屋の、これらの曜日に保存された快適時間を置き換えます。暖房には何も書き込みません。</string>
     <string name="comfort_copy_rooms_confirm">コピー</string>
     <string name="comfort_copy_rooms_done">更新した部屋: %1$d</string>
+    <string name="comfort_copy_rooms_days">コピーする曜日:</string>
+    <string name="help_privacy_ha_title">Home Assistant 使用時のプライバシー</string>
+    <string name="help_privacy_ha_text">Home Assistant を使う場合、アプリは Homematic IP クラウドではなく、あなた自身のサーバー（アドレスとアクセストークンはあなたが入力、https のみ）とだけ通信します。「ネットワークを検索」はローカルネットワーク内だけを照会します。書き込み（暖房プロファイル、手動モード）はあなたの確認後にのみ行われます。</string>
 </resources>

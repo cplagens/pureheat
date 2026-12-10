@@ -1,4 +1,6 @@
-Neu in 1.2.0:
-- Störungen sofort sichtbar: Banner und Zeile in der Raumkarte mit Ursachen und Abhilfe (Ventil klemmt, Antrieb sitzt nicht, nicht erreichbar, Batterie schwach), dazu eine Benachrichtigung bei geschlossener App.
-- Komfortzeiten: festlegen, wann ein Raum warm sein soll; der Planer schlägt ein Profil vor und vergleicht es mit deinem. Geschrieben wird nur nach Bestätigung.
-- Info und Raum-Reihenfolge als Karten-Screens.
+Neu in 2.0.0:
+- Home Assistant als zweite Datenquelle (Homematic(IP) Local, https, Token) – mit Suche im Netz, Zuordnungsvorschlag, Live-Updates und Verlauf aus dem Recorder.
+- Handbetrieb: feste Temperatur bis auf Widerruf, mit Bestätigung.
+- Raummodell lernt die Sonne.
+- Selbsttest und Störungshandbuch unter Info.
+- Komfortzeiten in andere Räume kopieren, mit Wochentagen.

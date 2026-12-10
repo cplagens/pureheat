@@ -251,6 +251,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         stopPush()
         logins.clear()
         HistoryWorker.cancel(getApplication())
+        de.cplagens.pureheat.data.FaultNotifier.clear(getApplication())
         viewModelScope.launch { repository.clear() }
         _ui.value = UiState.Setup()
     }

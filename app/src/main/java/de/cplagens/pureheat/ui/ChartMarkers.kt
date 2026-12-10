@@ -27,7 +27,13 @@ import kotlin.math.roundToLong
  * An event worth a time label above a chart. Detected events (window, showering/bathing) are
  * [important]: they get a place before setpoint changes, which can also be read off the chart.
  */
-data class ChartMarker(val time: Long, val label: String, val important: Boolean = false)
+data class ChartMarker(
+    val time: Long,
+    val label: String,
+    val important: Boolean = false,
+    /** Shorter fallback (e.g. only the setpoint) tried when [label] fits in no lane. */
+    val short: String? = null,
+)
 
 private const val QUARTER_MS = 15 * 60_000L
 
@@ -59,7 +65,7 @@ fun chartMarkers(
         val sp = s.setPointTemperature ?: return@forEach
         val p = previous
         if (p != null && abs(sp - p) >= 0.5) {
-            out += ChartMarker(s.timestamp, ctx.getString(R.string.marker_setpoint, sp.deg(), clock(ctx, s.timestamp)))
+            out += ChartMarker(s.timestamp, ctx.getString(R.string.marker_setpoint, sp.deg(), clock(ctx, s.timestamp)), short = sp.deg())
         }
         previous = sp
     }
@@ -76,7 +82,8 @@ private fun Double.deg() = if (this % 1.0 == 0.0) "${toInt()}°" else String.for
 
 /**
  * Time labels on two lanes above a chart with the same [start]/[end]. A label goes to the
- * second lane if it would overlap the first, and is skipped if both are taken. Important markers
+ * second lane if it would overlap the first; if both are taken its [ChartMarker.short] form is
+ * tried, otherwise it is skipped. Important markers
  * are placed first, so a detected shower isn't crowded out by earlier setpoint changes.
  */
 @Composable
@@ -94,16 +101,20 @@ fun MarkerStrip(markers: List<ChartMarker>, start: Long, end: Long, modifier: Mo
         val upperTicks = mutableListOf<Float>()
         markers.sortedWith(compareBy({ !it.important }, { it.time })).forEach { m ->
             val x = (m.time - start).toFloat() / span * size.width
-            val layout = measurer.measure(m.label, style)
-            val w = layout.size.width.toFloat()
-            // Keep the label inside the strip; anchor at the tick where possible.
-            val left = (x - w / 2).coerceIn(0f, (size.width - w).coerceAtLeast(0f))
-            val lane = lanes.indices.firstOrNull { l ->
-                lanes[l].none { left < it.endInclusive + gap && left + w + gap > it.start } && when (l) {
-                    0 -> lanes[1].none { x > it.start - gap / 2 && x < it.endInclusive + gap / 2 }
-                    else -> upperTicks.none { it > left - gap / 2 && it < left + w + gap / 2 }
-                }
+            // Full label first, then the short form; skip the marker if neither fits.
+            val (layout, left, lane) = listOfNotNull(m.label, m.short).firstNotNullOfOrNull { text ->
+                val l = measurer.measure(text, style)
+                val w = l.size.width.toFloat()
+                // Keep the label inside the strip; anchor at the tick where possible.
+                val lft = (x - w / 2).coerceIn(0f, (size.width - w).coerceAtLeast(0f))
+                lanes.indices.firstOrNull { ln ->
+                    lanes[ln].none { lft < it.endInclusive + gap && lft + w + gap > it.start } && when (ln) {
+                        0 -> lanes[1].none { x > it.start - gap / 2 && x < it.endInclusive + gap / 2 }
+                        else -> upperTicks.none { it > lft - gap / 2 && it < lft + w + gap / 2 }
+                    }
+                }?.let { Triple(l, lft, it) }
             } ?: return@forEach
+            val w = layout.size.width.toFloat()
             lanes[lane] += left..(left + w)
             if (lane == 0) upperTicks += x
             val top = lane * laneHeight

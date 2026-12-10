@@ -702,8 +702,10 @@
     <string name="help_source_safety_text">En ambos casos, los datos de acceso se quedan en este teléfono. PureHeat solo cambia la calefacción donde tú lo confirmas (perfiles de calefacción, modo manual). Un token de Home Assistant podría hacer mucho más – la app solo llama a los pocos servicios de calefacción que necesita.</string>
     <string name="comfort_copy_rooms">Copiar a otras habitaciones…</string>
     <string name="comfort_copy_rooms_title">Copiar horarios de confort</string>
-    <string name="comfort_copy_rooms_whole_week">Toda la semana en lugar de solo %1$s</string>
     <string name="comfort_copy_rooms_note">Sustituye los horarios de confort guardados de las habitaciones elegidas en esos días. No se escribe nada en la calefacción.</string>
     <string name="comfort_copy_rooms_confirm">Copiar</string>
     <string name="comfort_copy_rooms_done">Habitaciones actualizadas: %1$d</string>
+    <string name="comfort_copy_rooms_days">Días a copiar:</string>
+    <string name="help_privacy_ha_title">Privacidad con Home Assistant</string>
+    <string name="help_privacy_ha_text">Con Home Assistant la app solo se comunica con tu propio servidor (dirección y token de acceso tuyos, solo https) en lugar de la nube de Homematic IP. «Buscar en la red» solo consulta tu red local. Las escrituras (perfiles de calefacción, modo manual) solo se hacen tras tu confirmación.</string>
 </resources>

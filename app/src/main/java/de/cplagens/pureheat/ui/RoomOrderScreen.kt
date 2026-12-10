@@ -11,10 +11,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Card
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -59,16 +61,18 @@ fun RoomOrderScreen(
                     Text(room.label.trim(), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                     val up = stringResource(R.string.move_up)
                     val down = stringResource(R.string.move_down)
-                    TextButton(
+                    // Big tonal targets (48 dp) – the plain text arrows were hard to hit.
+                    FilledTonalIconButton(
                         onClick = { move(i - 1) },
                         enabled = i > 0,
-                        modifier = Modifier.semantics { contentDescription = up },
-                    ) { Text("↑", style = MaterialTheme.typography.titleMedium) }
-                    TextButton(
+                        modifier = Modifier.size(48.dp).semantics { contentDescription = up },
+                    ) { Text("↑", style = MaterialTheme.typography.headlineSmall) }
+                    Spacer(Modifier.width(8.dp))
+                    FilledTonalIconButton(
                         onClick = { move(i + 1) },
                         enabled = i < rooms.lastIndex,
-                        modifier = Modifier.semantics { contentDescription = down },
-                    ) { Text("↓", style = MaterialTheme.typography.titleMedium) }
+                        modifier = Modifier.size(48.dp).semantics { contentDescription = down },
+                    ) { Text("↓", style = MaterialTheme.typography.headlineSmall) }
                 }
             }
         }

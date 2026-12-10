@@ -66,6 +66,7 @@ fun HelpScreen(onBack: () -> Unit, onOpenSourceHelp: () -> Unit, modifier: Modif
         R.string.help_battery_title to R.string.help_battery_text,
         R.string.help_language_title to R.string.help_language_text,
         R.string.help_privacy_title to R.string.help_privacy_text,
+        R.string.help_privacy_ha_title to R.string.help_privacy_ha_text,
     )
     LazyColumn(
         modifier = modifier,

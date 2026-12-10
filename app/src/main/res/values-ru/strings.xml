@@ -705,8 +705,10 @@
     <string name="help_source_safety_text">В обоих случаях данные доступа остаются на этом телефоне. PureHeat меняет настройки отопления только там, где вы это подтвердили (профили отопления, ручной режим). Токен Home Assistant позволяет гораздо больше – приложение вызывает только несколько нужных ему служб отопления.</string>
     <string name="comfort_copy_rooms">Копировать в другие комнаты…</string>
     <string name="comfort_copy_rooms_title">Копировать время комфорта</string>
-    <string name="comfort_copy_rooms_whole_week">Вся неделя вместо только %1$s</string>
     <string name="comfort_copy_rooms_note">Заменяет сохранённое время комфорта выбранных комнат в эти дни. В отопление ничего не записывается.</string>
     <string name="comfort_copy_rooms_confirm">Копировать</string>
     <string name="comfort_copy_rooms_done">Обновлено комнат: %1$d</string>
+    <string name="comfort_copy_rooms_days">Копировать дни:</string>
+    <string name="help_privacy_ha_title">Конфиденциальность с Home Assistant</string>
+    <string name="help_privacy_ha_text">С Home Assistant приложение обращается только к вашему собственному серверу (адрес и токен доступа указываете вы, только https), а не к облаку Homematic IP. «Поиск в сети» ищет только в вашей локальной сети. Запись (профили отопления, ручной режим) выполняется только после вашего подтверждения.</string>
 </resources>

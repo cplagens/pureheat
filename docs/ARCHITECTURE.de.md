@@ -15,7 +15,7 @@ welche Annahmen über die (inoffizielle) Homematic IP Cloud-API gelten.
  │  SetupScreen ──────────────┐                                                         │
  │  DashboardScreen ──────────┼──► MainViewModel ─────┐                                 │
  │   └ RoomHistoryChart       │    (5-min-Polling,     │                                 │
- │  RoomDetailScreen ─────────┼──► RoomDetailViewModel├──► HeatingRepository ──► HmipClient ──► HmIP-Cloud
+ │  RoomDetailScreen ─────────┼──► RoomDetailViewModel├──► HeatingRepository ──► HmipCloudSource ──► HmipClient ──► HmIP-Cloud
  │   └ TimeSeriesChart        │                       │     │  (fetch, record,        (OkHttp)
  │  ProfileScreen ────────────┼──► ProfileViewModel ──┘     │   Profile laden/        
  │  AboutDialog               │                             │   speichern)           
@@ -42,7 +42,8 @@ Pfade relativ zu `app/src/main/java/de/cplagens/pureheat/`.
 | `SupportLinks.kt` | Link zum Quellcode (keine Zahlungs-Links – Play-Richtlinien) |
 | `data/support/CoffeeBilling.kt` | Freiwillige Unterstützung über Google Play Billing: verbrauchbares Produkt `coffee`, wird sofort verbraucht; `CoffeeState` (Preis oder ausgeblendet, ausstehend, bedankt) |
 | **hmip/** | |
-| `HmipClient.kt` | Cloud-API: Lookup, Client-Registrierung (blauer Knopf), `getCurrentState`, `getProfile`, `updateProfile` (auch Umbenennen: `name` im Profil), `setActiveProfile` |
+| `HmipClient.kt` | Cloud-API: Lookup, Client-Registrierung (blauer Knopf), `getCurrentState`, `getProfile`, `updateProfile` (auch Umbenennen: `name` im Profil), `setActiveProfile`, `setControlMode` + `setSetPointTemperature` (Handbetrieb) |
+| `ManualMode.kt` | Rein: `ControlMode`-Konstanten, Raster/Grenzen des Handbetrieb-Sollwerts, Prüfung nach dem Schreiben |
 | `ErrorMessages.kt` | Exceptions → deutsche Fehlermeldungen (`toUserMessage()`), HTTP-Fehlerhinweise |
 | `HeatingState.kt` | `HeatingStateParser`: Roh-JSON → `HeatingState` (Räume, Heizkreise, Profil-Referenzen, Außentemperatur) |
 | `HeatingProfile.kt` | `HeatingProfileCodec` (Profil-JSON lesen/schreiben, unbekannte Felder bleiben erhalten), `ProfileEditing` (reine Bearbeitungslogik) |
@@ -53,9 +54,10 @@ Pfade relativ zu `app/src/main/java/de/cplagens/pureheat/`.
 | `HistoryWorker.kt` | Sich selbst neu planende Abrufkette (`history-chain`) + stündlicher `HistoryWatchdogWorker` |
 | `RoomModelWorker.kt` | Täglich beim Laden (`room-model`, ohne Netz): `refitGreyBoxModels()` – jeder Raum höchstens einmal pro Woche |
 | `PollingPolicy.kt` | Reine Logik: nächster Abruf in 15 min (Ventil/Sollwert ändert sich), 30 min (stabil) oder 60 min (nachts) |
-| `history/HistoryDatabase.kt` | Room-DB `history.db` (Version 9): `room_sample`, `circuit_sample`, `weather_sample`, `forecast_sample`, `prediction`, `room_model` |
+| `history/HistoryDatabase.kt` | Room-DB `history.db` (Version 10): `room_sample`, `circuit_sample`, `weather_sample`, `forecast_sample`, `prediction`, `room_model`, `comfort_day`, `comfort_window`, `solar_sample` |
 | `history/HistoryAnalysis.kt` | Reine Analyse: Warnung „Ventil offen, aber keine Wärme“, Aufheizrate, Phasen „Ventil offen/zu“ (mit Totzeit-Tiefpunkt und Ende des freien Aufheizens) |
 | `history/BathingDetection.kt` | Reine Heuristik: Duschen/Baden aus schnellem Luftfeuchte-Anstieg; Ausklammern fürs Modell |
+| `diagnosis/SelfCheck.kt` | Reiner Selbsttest über `HeatingState` (inkl. `DeviceDiagnostics`/`HomeDiagnostics`) + 14 Tage Verlauf: Funk, Geräte, Heizkreise, Aufzeichnung, Einstellungen, Modell |
 | `RoomOrder.kt` | Reine Logik: Reihenfolge der Raumkarten (Thermostate hinter ihrem Raum, gespeicherte Reihenfolge) |
 | `history/WindowDetection.kt` | Reine Heuristik: Fenster offen aus Temperatursturz/-anstieg (+ Luftfeuchte) bei geschlossenem Ventil; Ausklammern dieser Zeiten fürs Modell |
 | `model/RoomModel.kt` | Reines Wärmemodell je Raum (k, P, Totzeit), Anpassung aus Phasen, Vorhersage Aufheiz-/Abkühlzeit; `SetPointLevels` (Spar-/Komforttemperatur aus Sollwerten) |
@@ -72,9 +74,12 @@ Pfade relativ zu `app/src/main/java/de/cplagens/pureheat/`.
 | `ai/OnDeviceAi.kt` | Gemini Nano über ML Kit: Verfügbarkeit, System-Download, JSON-Antwort (geteilt) |
 | `profile/ProfileFromText.kt` / `ProfileDescriber.kt` | Text → Heizprofil-Vorschlag (Nano oder Stichwörter), Validierung auf Raster/Grenzen |
 | `export/Csv.kt` / `DataTransfer.kt` | Export (ZIP mit CSV + settings.json) und Import |
+| `export/ComfortBackup.kt` | Rein: Komfortfenster (DB-Zeilen) ↔ die `comfort`-Map in settings.json (null in alten Exporten = behalten) |
 | `demo/DemoHome.kt` | Rein: erfundene Wohnung (6 Räume, Profile, Wetter), deterministische Simulation inkl. gelüftetem Schlafzimmer und Duschen |
 | `demo/DemoCloud.kt` | Offline-`HeatingCloud` für den Demo-Modus (Roh-JSON wie die echte Cloud, Profiländerungen im Speicher) + Startdaten (3 Wochen, Probelauf-Ergebnisse, Beschreibungen) |
 | `hmip/HeatingCloud.kt` | Schnittstelle der Cloud-Aufrufe nach dem Login; `HmipClient` oder `DemoCloud` (Auswahl im Repository über `DemoHome.SGTIN`) |
+| `data/source/HeatingSource.kt` | Quell-Schnittstelle auf Fachebene (`fetchState`, Profile, Hand-/Automatikbetrieb, `SourceCapabilities`); `HmipCloudSource` kapselt `HeatingCloud` + Parser + Server-Lookup (`RestServerCache`) |
+| `ha/HaStateMapper.kt`, `ha/HaClient.kt`, `data/source/HomeAssistantSource.kt` | Home Assistant (Homematic(IP) Local): `/api/states` + `HaMapping` (Räume/Heizkreise über die Kanaladresse) → `HeatingState`; REST-Client nur https mit Dienst-Whitelist; `ha/HaHistory.kt`: Nachladen aus `/api/history/period` – baut in Aufzeichnungslücken (> 20 min, beim ersten Verbinden bis 30 Tage) Zustände im 5-min-Raster nach und bildet sie mit `HaStateMapper` ab (`HeatingRepository.maybeBackfill`) |
 | `room/RoomDescriber.kt` | Gemini Nano auf dem Gerät (ML Kit Prompt API) + Stichwörter; stößt ggf. den System-Download an |
 | `room/RoomDescriptionStore.kt` | Text + Eigenschaften je Raum in SharedPreferences `room_descriptions` |
 | **ui/** | |
@@ -87,6 +92,7 @@ Pfade relativ zu `app/src/main/java/de/cplagens/pureheat/`.
 | `TimeSeriesChart.kt` | Wiederverwendbares Zeitreihen-Diagramm mit gemeinsamem Zeit-Cursor |
 | `ProfileScreen.kt` / `ProfileViewModel.kt` | Wochenprofile ansehen/bearbeiten/speichern/aktivieren/rückgängig |
 | `ComfortScreen.kt` / `ComfortViewModel.kt` | Schritt 6: Komfortfenster je Wochentag (nutzt `DayEditor` mit `comfort = true`), Vorlagen, Entwurf aus dem aktiven Profil (nur lesend); lokal gespeichert |
+| `SelfCheckScreen.kt` / `SelfCheckViewModel.kt` | Info › Selbsttest: Gruppen, Schlimmstes zuerst, Hinweis beim Tippen, als Text teilen (`SelfCheckTexts`) |
 | `RoomOrderScreen.kt` | Reihenfolge der Raumkarten (Karten mit ↑/↓, Zurücksetzen), sofort gespeichert |
 | `AboutDialog.kt` | Version, Beschreibung, Sprache, Daten, Kaffee spendieren (`SupportSection` + `SupportViewModel`), Logo-Preview |
 | `SetupScreen.kt` | SGTIN/PIN-Eingabe, Hinweis auf blauen Knopf |
@@ -115,7 +121,7 @@ das Logo zusätzlich als `docs/assets/logo.svg`.
 3. Profil erneut laden und mit dem gesendeten vergleichen; Abweichung → Fehlermeldung.
 „Rückgängig“ spielt das Backup auf demselben Weg zurück.
 
-## Datenmodell (Room, `history.db`, Version 9)
+## Datenmodell (Room, `history.db`, Version 10)
 
 | Tabelle | Schlüssel | Felder |
 |---|---|---|
@@ -124,12 +130,13 @@ das Logo zusätzlich als `docs/assets/logo.svg`.
 | `weather_sample` | timestamp | outsideTemperature (`home.weather.temperature`), outsideAbsHumidity g/m³ (`home.weather.vaporAmount`, seit v6) |
 | `prediction` | roomId + strategy + eventTime | Probelauf: Ziel, Starttemperatur, vorhergesagte/tatsächliche Erreichzeit, Modellquelle (fit/prior), Ergebnis (ab v5) |
 | `forecast_sample` | timestamp | temperature (Open-Meteo, stündlich), fetchedAt; bei jedem Abruf ersetzt (ab v4) |
-| `room_model` | roomId + fittedAt | Grey-Box-Versionen: k, power, gain, lagHours, Standardfehler, rmse, n, holdoutRmse, previousHoldoutRmse, adopted, prior (ab v7); aktiv = neueste übernommene Zeile |
+| `solar_sample` | timestamp (Stundenbeginn) | Einstrahlung W/m² (Open-Meteo `shortwave_radiation`, Stundenmittel), fetchedAt; vergangene Stunden werden von späteren Abrufen überschrieben, Aufbewahrung wie der Verlauf; der erste Abruf holt 92 vergangene Tage (ab v10) |
+| `room_model` | roomId + fittedAt | Grey-Box-Versionen: k, power, gain, lagHours, Standardfehler, rmse, n, holdoutRmse, previousHoldoutRmse, adopted, prior (ab v7); solar, solarSe, priorSolar, priorSolarSd (K/h pro kW/m², ab v10, 0 = ohne Sonne angepasst); aktiv = neueste übernommene Zeile |
 | `comfort_day` | roomId + weekday | ecoTemperature (Absenkung für Schritt 6, ab v8) |
 | `comfort_window` | roomId + weekday + start | end, temperature – „warm ab“ / „darf abkühlen ab“ in Minuten des Tages (ab v8); nur lokal, beim Abmelden gelöscht |
 
 Migration 1 → 2 legt `weather_sample` an, 2 → 3 ergänzt `room_sample.humidity`, 3 → 4 legt
-`forecast_sample` an, 4 → 5 `prediction`, 5 → 6 ergänzt `weather_sample.outsideAbsHumidity`, 6 → 7 legt `room_model` an, 7 → 8 `comfort_day` + `comfort_window`, 8 → 9 ergänzt `circuit_sample.valveState`; vorhandene Daten
+`forecast_sample` an, 4 → 5 `prediction`, 5 → 6 ergänzt `weather_sample.outsideAbsHumidity`, 6 → 7 legt `room_model` an, 7 → 8 `comfort_day` + `comfort_window`, 8 → 9 ergänzt `circuit_sample.valveState`, 9 → 10 legt `solar_sample` an und ergänzt die Sonnen-Spalten von `room_model`; vorhandene Daten
 bleiben erhalten. Die REST-Server-Adresse wird in SharedPreferences `hmip_server` gecacht
 (neuer Lookup nur nach Fehler – der Lookup-Dienst antwortet bei zu vielen Anfragen mit 418).
 Größe gemessen: ca. 710 Zeilen bzw. 120 KB/Tag → nach 2 Jahren ca. 90 MB.

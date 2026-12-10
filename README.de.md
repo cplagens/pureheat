@@ -58,7 +58,10 @@ beantwortet diese Fragen aus den Daten, die dein System ohnehin liefert.
 - Sieh sofort, **welcher Heizkreis offen ist** und wie weit jeder Stellantrieb geöffnet ist.
 - Warnung, wenn ein Ventil lange offen ist, der Raum aber nicht wärmer wird – z. B. bei einem
   hängenden Ventilstift.
+- **Störungen** (Antrieb sitzt nicht, Ventil klemmt, nicht erreichbar, Batterie schwach …) sofort,
+  mit Ursachen und Abhilfe – auf Wunsch als Benachrichtigung.
 - Ist- und Solltemperatur, Luftfeuchte, Außentemperatur und Wetterprognose.
+- **Selbsttest**: Funk, Geräte, Heizkreise und Aufzeichnungslücken auf einen Blick.
 
 ### 📈 Verlauf
 - Wird im Hintergrund aufgezeichnet (alle 15–60 Minuten, akkuschonend) und **2 Jahre** gespeichert.
@@ -68,6 +71,7 @@ beantwortet diese Fragen aus den Daten, die dein System ohnehin liefert.
 ### 🧠 Lernendes Raummodell
 - Für jeden Raum ein physikalisches Modell: **Wärmeverlust**, **Heizleistung** und **Totzeit** des
   Estrichs.
+- Es lernt auch, wie stark die **Sonne** jeden Raum wärmt (Einstrahlung von Open-Meteo).
 - Daraus Aufheiz- und Abkühlzeiten: „Wie lange dauert es von 19 auf 22 °C?“
 - Ein **Probelauf** prüft die Vorhersagen täglich an der Wirklichkeit – du siehst, wie gut das Modell
   wirklich ist.
@@ -81,8 +85,17 @@ beantwortet diese Fragen aus den Daten, die dein System ohnehin liefert.
 ### 🗓️ Heizprofile komfortabel bearbeiten
 - Profile bearbeiten, umbenennen, aktivieren und rückgängig machen.
 - Vorschlag für ein Heizprofil aus einer Beschreibung in eigenen Worten.
+- **Komfortzeiten**: sag, wann ein Raum warm sein soll; der Planer schlägt ein Profil vor und
+  vergleicht es mit deinem. In andere Räume kopierbar, nach Wochentagen.
+- **Handbetrieb**: eine feste Temperatur, bis du zurück zum Profil schaltest.
 - Vor jedem Speichern eine **Änderungsliste** und Bestätigung, vorher eine **Sicherung**, danach
   eine **Prüfung**, ob die Cloud alles richtig übernommen hat.
+
+### 🏠 Cloud oder Home Assistant
+- Verbindung über die **Homematic IP Cloud** (Access Point HmIP-HAP) oder dein eigenes **Home
+  Assistant** mit der Integration Homematic(IP) Local (z. B. CCU/OpenCCU) – lokal, nur https.
+- Mit Home Assistant: Suche im Netzwerk, Zuordnungsvorschlag für Heizkreise/Räume, Live-Updates und
+  der Verlauf, den sein Recorder schon hat (bis 30 Tage).
 
 ### 🌍 Und außerdem
 - 12 Sprachen (Deutsch, Englisch, Französisch, Spanisch, Italienisch, Portugiesisch, Niederländisch,
@@ -100,7 +113,7 @@ Gerät**:
 |---|---|
 | Ist- und Solltemperatur, Luftfeuchte und Ventilöffnung je Raum | Verlauf, Raummodell, Fenster- und Duscherkennung |
 | Ventilöffnung je Heizkreis | Welcher Kreis heizt, Ventil-Warnungen |
-| Außentemperatur, Außenluftfeuchte und stündliche Prognose | Wärmeverlust im Modell, Aufheiz-Vorhersagen, Fenster-Erkennung |
+| Außentemperatur, Außenluftfeuchte, stündliche Prognose und Sonneneinstrahlung | Wärmeverlust im Modell, Aufheiz-Vorhersagen, Fenster-Erkennung |
 | Vorhersagen des Probelaufs und ihre Ergebnisse | Prüfen, wie gut das Modell ist |
 | Deine Raumbeschreibungen und Ansichtseinstellungen | Erkennungsregeln, Darstellung |
 
@@ -111,25 +124,29 @@ automatisch gelöscht. Export und Import passieren nur, wenn du sie auslöst.
 
 - **Keine Werbung, kein Tracking, keine Analyse, kein eigener Server** – es gibt kein
   PureHeat-Backend, das irgendetwas sammeln könnte.
-- **Keine Berechtigungen, die deine Zustimmung brauchen** – kein Zugriff auf Standort, Kontakte,
-  Kamera, Mikrofon oder Dateien. Nur Systemberechtigungen, die bei der Installation gelten: Internet,
-  Netzwerkstatus, Start nach Neustart und Wake-Lock (Aufzeichnung im Hintergrund über WorkManager)
-  sowie Google-Play-Abrechnung (freiwilliger Kaffee).
+- **Kaum Berechtigungen** – kein Zugriff auf Standort, Kontakte, Kamera, Mikrofon oder Dateien.
+  Gefragt wirst du nur nach Benachrichtigungen (freiwillig, für Störungen). Sonst nur
+  Systemberechtigungen, die bei der Installation gelten: Internet, Netzwerkstatus, Start nach
+  Neustart und Wake-Lock (Aufzeichnung im Hintergrund über WorkManager) sowie
+  Google-Play-Abrechnung (freiwilliger Kaffee).
 - Auth-Token und alle Messwerte liegen im privaten Speicher der App; die Android-Sicherung ist
   abgeschaltet, nichts landet in einem Cloud-Backup.
-- Daten gehen nur an die Homematic IP Cloud (die dein System ohnehin nutzt) und an
+- Daten gehen nur an die Homematic IP Cloud (die dein System ohnehin nutzt) – oder, wenn du es
+  wählst, stattdessen an deinen eigenen Home-Assistant-Server – und an
   [Open-Meteo](https://open-meteo.com) für die Wetterprognose – mit auf ~1 km gerundetem
   Standort des Hauses und ohne Kennung. Nur wenn du einen Kaffee spendierst: Google Play wickelt die
   Zahlung ab.
 - KI läuft **auf dem Gerät** (Gemini Nano); Raumbeschreibungen verlassen das Telefon nicht.
-- **Schreibzugriffe nur für Heizprofile** und nur nach deiner Bestätigung. PureHeat stellt nie von
-  sich aus Temperaturen ein; die KI macht nur Vorschläge.
+- **Schreibzugriffe nur für Heizprofile und Handbetrieb** und nur nach deiner Bestätigung. PureHeat
+  stellt nie von sich aus Temperaturen ein; KI und Planer machen nur Vorschläge.
 - Open Source: Du kannst all das im Code nachprüfen.
 - Details: [Datenschutzerklärung](docs/privacy.md#deutsch)
 
 ## Voraussetzungen
 
-- Homematic IP mit Access Point **HmIP-HAP** und Cloud-Anbindung
+- Homematic IP mit Access Point **HmIP-HAP** und Cloud-Anbindung **oder** Home Assistant mit der
+  Integration Homematic(IP) Local (CCU/OpenCCU),
+  per https erreichbar
 - Fußbodenheizungs-Aktor (z. B. HmIP-FAL) mit Wandthermostaten
 - Android 8.0 oder neuer; für die KI-Funktionen ein Gerät mit Gemini Nano (sonst Stichwort-Erkennung)
 
@@ -139,6 +156,11 @@ automatisch gelöscht. Export und Import passieren nur, wenn du sie auslöst.
    installieren (ab Version 1.0.0) oder selbst bauen: `./gradlew installDebug`
 2. In der App die SGTIN des Access Points eingeben (steht auf dem Aufkleber unter dem Gerät).
 3. Wenn die App dazu auffordert, den blauen Knopf am Access Point drücken.
+
+Stattdessen mit Home Assistant: auf dem Einrichtungsbildschirm „Home Assistant“ wählen, die
+https-Adresse eingeben (oder „Im Netzwerk suchen“) und ein langlebiges Zugriffstoken, bei einem
+selbstsignierten Zertifikat den Fingerabdruck bestätigen, dann die vorgeschlagene Zuordnung prüfen.
+„Cloud oder Home Assistant? ›“ erklärt beides.
 
 Fertig – ab jetzt zeichnet PureHeat im Hintergrund auf und das Raummodell lernt mit jedem Tag dazu.
 

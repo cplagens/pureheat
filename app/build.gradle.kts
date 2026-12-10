@@ -28,7 +28,10 @@ val appVersionCode = appVersion.split(".").map { it.toInt() }.let { (major, mino
 android {
     namespace = "de.cplagens.pureheat"
     // Google Play requires targetSdk 36 (Android 16) for new apps and updates since 2026-08-31.
-    compileSdk = 36
+    // compileSdk 37.2: the current AndroidX/Compose libraries need ≥ 37.1; behaviour follows targetSdk.
+    compileSdk {
+        version = release(37) { minorApiLevel = 2 }
+    }
 
     defaultConfig {
         applicationId = "de.cplagens.pureheat"

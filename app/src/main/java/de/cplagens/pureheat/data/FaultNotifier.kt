@@ -44,6 +44,12 @@ object FaultNotifier {
     }
 
     /** Android 13+ asks for the permission; below it is granted with the install. */
+    /** On logout: forget the known faults (keys hold device IDs) and remove a shown notification. */
+    fun clear(context: Context) {
+        prefs(context).edit().remove(KEY_KNOWN).apply()
+        NotificationManagerCompat.from(context).cancel(NOTIFICATION_ID)
+    }
+
     fun hasPermission(context: Context): Boolean =
         Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED

@@ -699,8 +699,10 @@
     <string name="help_source_safety_text">In beide gevallen blijven de toegangsgegevens op deze telefoon. PureHeat wijzigt de verwarming alleen waar jij dat bevestigt (verwarmingsprofielen, handmatige modus). Een Home Assistant-token zou veel meer kunnen – de app roept alleen de paar verwarmingsdiensten aan die hij nodig heeft.</string>
     <string name="comfort_copy_rooms">Naar andere kamers kopiëren…</string>
     <string name="comfort_copy_rooms_title">Comforttijden kopiëren</string>
-    <string name="comfort_copy_rooms_whole_week">Hele week in plaats van alleen %1$s</string>
     <string name="comfort_copy_rooms_note">Vervangt de opgeslagen comforttijden van de gekozen kamers op deze dagen. Er wordt niets naar de verwarming geschreven.</string>
     <string name="comfort_copy_rooms_confirm">Kopiëren</string>
     <string name="comfort_copy_rooms_done">Kamers bijgewerkt: %1$d</string>
+    <string name="comfort_copy_rooms_days">Te kopiëren dagen:</string>
+    <string name="help_privacy_ha_title">Privacy met Home Assistant</string>
+    <string name="help_privacy_ha_text">Met Home Assistant praat de app alleen met je eigen server (adres en toegangstoken van jou, alleen https) in plaats van met de Homematic IP-cloud. ‘Netwerk doorzoeken’ vraagt alleen in je lokale netwerk. Schrijven (verwarmingsprofielen, handmatige modus) gebeurt alleen na je bevestiging.</string>
 </resources>

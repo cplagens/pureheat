@@ -702,8 +702,10 @@
     <string name="help_source_safety_text">Em ambos os casos, os dados de acesso ficam neste telemóvel. O PureHeat só altera o aquecimento onde tu confirmas (perfis de aquecimento, modo manual). Um token do Home Assistant poderia fazer muito mais – a app só chama os poucos serviços de aquecimento de que precisa.</string>
     <string name="comfort_copy_rooms">Copiar para outros cômodos…</string>
     <string name="comfort_copy_rooms_title">Copiar horários de conforto</string>
-    <string name="comfort_copy_rooms_whole_week">Semana inteira em vez de só %1$s</string>
     <string name="comfort_copy_rooms_note">Substitui os horários de conforto salvos dos cômodos escolhidos nesses dias. Nada é gravado no aquecimento.</string>
     <string name="comfort_copy_rooms_confirm">Copiar</string>
     <string name="comfort_copy_rooms_done">Cômodos atualizados: %1$d</string>
+    <string name="comfort_copy_rooms_days">Dias a copiar:</string>
+    <string name="help_privacy_ha_title">Privacidade com o Home Assistant</string>
+    <string name="help_privacy_ha_text">Com o Home Assistant, a app comunica apenas com o seu próprio servidor (endereço e token de acesso fornecidos por si, só https) em vez da nuvem Homematic IP. «Procurar na rede» só consulta a sua rede local. As escritas (perfis de aquecimento, modo manual) só acontecem após a sua confirmação.</string>
 </resources>

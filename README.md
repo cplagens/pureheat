@@ -58,7 +58,10 @@ morning? PureHeat answers these questions from the data your system already prov
 - See instantly **which heating circuit is open** and how far each valve actuator is open.
 - Warning when a valve has been open for a long time but the room is not getting warmer – e.g. a
   stuck valve pin.
+- **Faults** (actuator not seated, valve stuck, unreachable, low battery …) right away, with likely
+  causes and fixes – optionally as a notification.
 - Current and target temperature, humidity, outdoor temperature and weather forecast.
+- **Self check**: radio signal, devices, heating circuits and recording gaps at a glance.
 
 ### 📈 History
 - Recorded in the background (every 15–60 minutes, battery-friendly) and kept for **2 years**.
@@ -67,6 +70,7 @@ morning? PureHeat answers these questions from the data your system already prov
 
 ### 🧠 Learning room model
 - A physical model for every room: **heat loss**, **heating power** and **dead time** of the screed.
+- It also learns how much the **sun** warms each room (solar radiation from Open-Meteo).
 - From that, heat-up and cool-down times: "How long does it take from 19 to 22 °C?"
 - A **probe run** checks the predictions against reality every day – so you see how good the model
   really is.
@@ -79,8 +83,17 @@ morning? PureHeat answers these questions from the data your system already prov
 ### 🗓️ Convenient heating profile editing
 - Edit, rename, activate and undo profiles.
 - Get a heating profile suggestion from a description in your own words.
+- **Comfort times**: say when each room should be warm; the planner suggests a profile and compares
+  it with yours. Copy them to other rooms, by weekday.
+- **Manual mode**: a fixed temperature until you switch back to the profile.
 - Before every save a **list of changes** and a confirmation, a **backup** beforehand, and a
   **read-back check** afterwards that the cloud applied everything correctly.
+
+### 🏠 Cloud or Home Assistant
+- Connect via the **Homematic IP Cloud** (access point HmIP-HAP) or your own **Home Assistant**
+  with the Homematic(IP) Local integration (e.g. a CCU/OpenCCU) – local, https only.
+- With Home Assistant: network search, suggested assignment of circuits/rooms, live updates and the
+  history its recorder already holds (up to 30 days).
 
 ### 🌍 And also
 - 12 languages (English, German, French, Spanish, Italian, Portuguese, Dutch, Polish, Turkish,
@@ -98,7 +111,7 @@ device**:
 |---|---|
 | Current and target temperature, humidity and valve opening per room | History, room model, window and shower detection |
 | Valve opening per heating circuit | Which circuit is heating, valve warnings |
-| Outdoor temperature, outdoor humidity and hourly forecast | Heat loss in the model, heat-up predictions, window detection |
+| Outdoor temperature, outdoor humidity, hourly forecast and solar radiation | Heat loss in the model, heat-up predictions, window detection |
 | Predictions of the probe run and their results | Checking how good the model is |
 | Your room descriptions and view settings | Detection rules, layout |
 
@@ -109,24 +122,27 @@ automatically after that. Export and import only happen when you trigger them.
 
 - **No ads, no tracking, no analytics, no own server** – there is no PureHeat backend that could
   collect anything.
-- **No permissions that need your consent** – no access to location, contacts, camera, microphone
-  or files. Only system permissions granted at install: internet, network state, start after a
-  reboot and wake lock (background recording via WorkManager), and Google Play billing (optional
-  coffee).
+- **Almost no permissions** – no access to location, contacts, camera, microphone or files. The only
+  one you are asked for is notifications (optional, for faults). Otherwise only system permissions
+  granted at install: internet, network state, start after a reboot and wake lock (background
+  recording via WorkManager), and Google Play billing (optional coffee).
 - The auth token and all measurements stay in the app's private storage; Android backup is
   switched off, so nothing ends up in a cloud backup.
-- Data goes only to the Homematic IP Cloud (which your system uses anyway) and to
+- Data goes only to the Homematic IP Cloud (which your system uses anyway) – or, if you choose it,
+  to your own Home Assistant server instead – and to
   [Open-Meteo](https://open-meteo.com) for the weather forecast – with the home location rounded to
   ~1 km and without any identifier. Only if you buy a coffee: Google Play handles the payment.
 - AI runs **on the device** (Gemini Nano); room descriptions never leave the phone.
-- **Writes only for heating profiles**, and only after your confirmation. PureHeat never sets
-  temperatures on its own; the AI only makes suggestions.
+- **Writes only for heating profiles and manual mode**, and only after your confirmation. PureHeat
+  never sets temperatures on its own; the AI and the planner only make suggestions.
 - Open source: you can check all of this in the code.
 - Details: [Privacy policy](docs/privacy.md#english)
 
 ## Requirements
 
-- Homematic IP with Access Point **HmIP-HAP** and cloud connection
+- Homematic IP with Access Point **HmIP-HAP** and cloud connection, **or** Home Assistant with the
+  Homematic(IP) Local integration (CCU/OpenCCU),
+  reachable via https
 - Floor heating actuator (e.g. HmIP-FAL) with wall thermostats
 - Android 8.0 or newer; for the AI features a device with Gemini Nano (otherwise keyword detection)
 
@@ -136,6 +152,10 @@ automatically after that. Export and import only happen when you trigger them.
    (from version 1.0.0) or build it yourself: `./gradlew installDebug`
 2. Enter the SGTIN of the Access Point in the app (printed on the sticker under the device).
 3. When the app asks for it, press the blue button on the Access Point.
+
+With Home Assistant instead: choose "Home Assistant" on the setup screen, enter the https address
+(or "Search the network") and a long-lived access token, confirm the certificate fingerprint if it
+is self-signed, then check the suggested assignment. "Cloud or Home Assistant? ›" explains both.
 
 Done – from now on PureHeat records in the background and the room model learns more every day.
 

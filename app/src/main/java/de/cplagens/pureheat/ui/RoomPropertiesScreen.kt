@@ -40,6 +40,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
@@ -72,6 +73,7 @@ fun RoomPropertiesScreen(
 ) {
     val state by vm.ui.collectAsStateWithLifecycle()
     val ctx = LocalContext.current
+    val res = LocalResources.current
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     val p = state.properties
 
@@ -179,8 +181,8 @@ fun RoomPropertiesScreen(
             Text(
                 stringResource(
                     R.string.props_effect,
-                    ctx.getString(R.string.model_k, prior.k ?: 0.0),
-                    ctx.getString(R.string.model_p, prior.power ?: 0.0),
+                    res.getString(R.string.model_k, prior.k ?: 0.0),
+                    res.getString(R.string.model_p, prior.power ?: 0.0),
                     ModelTexts.duration(ctx, prior.deadTimeHours ?: 0.0),
                 ),
                 style = MaterialTheme.typography.bodySmall,

@@ -40,6 +40,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -241,6 +242,7 @@ private fun DayChart(
 ) {
     if (model.size < 2) return
     val ctx = LocalContext.current
+    val res = LocalResources.current
     val setPointColor = MaterialTheme.colorScheme.onSurfaceVariant
     val modelColor = MaterialTheme.colorScheme.primary
     val physicsColor = MaterialTheme.colorScheme.tertiary
@@ -268,15 +270,15 @@ private fun DayChart(
         yMax = ceil(temps.max()) + 0.5,
         selected = selected,
         onSelect = { selected = it },
-        yLabel = { ctx.getString(R.string.temp_c0, it) },
+        yLabel = { res.getString(R.string.temp_c0, it) },
         modifier = Modifier.fillMaxWidth().height(140.dp),
     )
     TimeAxis(start, end)
     selected?.let { t ->
         val values = buildList {
-            setPoints.nearest(t)?.let { add(ctx.getString(R.string.model_curve_value, ctx.getString(R.string.legend_setpoint), it)) }
-            modelPoints.nearest(t)?.let { add(ctx.getString(R.string.model_curve_value, ctx.getString(R.string.legend_model), it)) }
-            otherPoints.nearest(t)?.let { add(ctx.getString(R.string.model_curve_value, ctx.getString(R.string.legend_physics), it)) }
+            setPoints.nearest(t)?.let { add(res.getString(R.string.model_curve_value, res.getString(R.string.legend_setpoint), it)) }
+            modelPoints.nearest(t)?.let { add(res.getString(R.string.model_curve_value, res.getString(R.string.legend_model), it)) }
+            otherPoints.nearest(t)?.let { add(res.getString(R.string.model_curve_value, res.getString(R.string.legend_physics), it)) }
         }
         Text(
             stringResource(R.string.model_curve_at_time, DateFormat.getTimeFormat(ctx).format(Date(t)), values.joinToString(" · ")),
@@ -289,6 +291,7 @@ private fun DayChart(
 @Composable
 private fun PhysicsDetails(insight: RoomInsight) {
     val ctx = LocalContext.current
+    val res = LocalResources.current
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     val m = insight.model
     val unknown = stringResource(R.string.unknown)
@@ -297,8 +300,8 @@ private fun PhysicsDetails(insight: RoomInsight) {
     Text(
         stringResource(
             R.string.model_parameters,
-            m.k?.let { ctx.getString(R.string.model_k, it) } ?: unknown,
-            m.power?.let { ctx.getString(R.string.model_p, it) } ?: unknown,
+            m.k?.let { res.getString(R.string.model_k, it) } ?: unknown,
+            m.power?.let { res.getString(R.string.model_p, it) } ?: unknown,
             m.deadTimeHours?.let { ModelTexts.duration(ctx, it) } ?: unknown,
         ),
         style = MaterialTheme.typography.bodySmall,
@@ -324,6 +327,7 @@ private fun PhysicsDetails(insight: RoomInsight) {
 @Composable
 private fun GreyBoxDetails(insight: RoomInsight, versions: List<RoomModelEntity>) {
     val ctx = LocalContext.current
+    val res = LocalResources.current
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     val current = versions.firstOrNull { it.adopted } ?: return
     val date: (Long) -> String = { DateFormat.getDateFormat(ctx).format(Date(it)) }
@@ -339,9 +343,9 @@ private fun GreyBoxDetails(insight: RoomInsight, versions: List<RoomModelEntity>
             versions.joinToString(" · ") { v ->
                 val e = v.holdoutRmse
                 when {
-                    e == null -> ctx.getString(R.string.greybox_version_first, date(v.fittedAt))
-                    v.adopted -> ctx.getString(R.string.greybox_version, date(v.fittedAt), e)
-                    else -> ctx.getString(R.string.greybox_version_rejected, date(v.fittedAt), e)
+                    e == null -> res.getString(R.string.greybox_version_first, date(v.fittedAt))
+                    v.adopted -> res.getString(R.string.greybox_version, date(v.fittedAt), e)
+                    else -> res.getString(R.string.greybox_version_rejected, date(v.fittedAt), e)
                 }
             },
         ),
@@ -355,6 +359,7 @@ private fun GreyBoxDetails(insight: RoomInsight, versions: List<RoomModelEntity>
 @Composable
 private fun VersionsChart(versions: List<RoomModelEntity>) {
     val ctx = LocalContext.current
+    val res = LocalResources.current
     val points = versions.mapNotNull { v -> v.holdoutRmse?.let { v.fittedAt to it } }.sortedBy { it.first }
     if (points.size < 2) return
     val pad = 12 * HOUR_MS
@@ -370,7 +375,7 @@ private fun VersionsChart(versions: List<RoomModelEntity>) {
         yMax = points.maxOf { it.second } * 1.2,
         selected = selected,
         onSelect = { selected = it },
-        yLabel = { ctx.getString(R.string.greybox_rmse_axis, it) },
+        yLabel = { res.getString(R.string.greybox_rmse_axis, it) },
         modifier = Modifier.fillMaxWidth().height(80.dp),
     )
     TimeAxis(start, end)
@@ -384,13 +389,14 @@ private fun VersionsChart(versions: List<RoomModelEntity>) {
 @Composable
 internal fun ProbeCard(probe: ProbeState, greyBoxActive: Boolean) {
     val ctx = LocalContext.current
+    val res = LocalResources.current
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     var info by rememberSaveable { mutableStateOf(false) }
     var all by rememberSaveable { mutableStateOf(false) }
     val (predictions, score) = probe.forActive(greyBoxActive)
     val other = probe.forOther(greyBoxActive)
     val activeIsGreyBox = greyBoxActive && probe.greyBoxScore != null
-    val label: (Boolean) -> String = { grey -> ctx.getString(if (grey) R.string.legend_greybox else R.string.legend_physics) }
+    val label: (Boolean) -> String = { grey -> res.getString(if (grey) R.string.legend_greybox else R.string.legend_physics) }
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -536,8 +542,9 @@ private const val MAX_MINUTES = 120.0
 @Composable
 private fun ResultRow(p: PredictionEntity) {
     val ctx = LocalContext.current
+    val res = LocalResources.current
     val delta = if (p.actualReach != null && p.predictedReach != null) {
-        ctx.getString(R.string.probe_delta, (p.actualReach - p.predictedReach) / 60_000)
+        res.getString(R.string.probe_delta, (p.actualReach - p.predictedReach) / 60_000)
     } else {
         ""
     }

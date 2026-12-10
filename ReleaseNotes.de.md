@@ -7,6 +7,42 @@ Neueste Version oben. Die Version ist der Git-Tag des Releases (`vX.Y.Z`, siehe 
 
 ## Unveröffentlicht
 
+## 2.0.0 – Home Assistant, Handbetrieb und Selbsttest (Dezember 2026)
+
+- **Home Assistant als zweite Datenquelle** (neben der Homematic IP Cloud): Verbindung über
+  Homematic(IP) Local per https mit Zugriffstoken; selbstsignierte Zertifikate werden erst
+  vertraut, wenn du den Fingerabdruck bestätigst. „Im Netzwerk suchen“ findet Home Assistant im
+  lokalen Netz. Einrichtung und „Zuordnung vorschlagen“ schlagen Heizkreise, Fensterkontakte und
+  den Außensensor anhand der Home-Assistant-Bereiche und Kanalnamen vor; du prüfst und speicherst
+  unter „Zuordnung“. Änderungen in Home Assistant erscheinen bei offener App innerhalb von
+  Sekunden. Der Verlauf beginnt mit dem, was der Recorder schon hat (bis 30 Tage), Lücken werden
+  später daraus gefüllt. Wochenprofile P1–P6 lassen sich auch über Home Assistant ansehen,
+  bearbeiten und (wo der Thermostat es anbietet) aktivieren – mit derselben Bestätigung, Sicherung
+  und Rückgängig; Umbenennen bleibt der Cloud vorbehalten.
+- Einrichtung: „Cloud oder Home Assistant? ›“ erklärt beide Verbindungsarten, für wen sie passen
+  und was vorzubereiten ist. Auch über die Hilfe erreichbar.
+- **Handbetrieb:** einen Raum auf eine feste Temperatur stellen, die bleibt (das Heizprofil
+  pausiert); mit einem Tipp zurück zum Profil. Beides mit Bestätigung, über Cloud und Home Assistant.
+- **Raummodell lernt die Sonne:** die Sonneneinstrahlung (Open-Meteo, derselbe gerundete Standort)
+  fließt ins Modell, Räume mit Süd- oder Westfenstern gelten nicht mehr fälschlich als schlecht
+  heizend. Die Raummodell-Karte zeigt, wie stark die Sonne den Raum wärmt; Ausblick und Probelauf
+  nutzen die vorhergesagte Sonne. Der Demo-Modus hat auch sonnige und trübe Tage.
+- Raummodell: ein abgesenkter Sollwert (z. B. nachts bei offenem Fenster) zählt als „Heizung aus“,
+  nicht als Zieltemperatur. Die Karte zeigt, wie warm der Raum am Ende der Absenkung noch ist
+  (gemessen), und das Aufheizen von dort.
+- **Info: Selbsttest** – Funk, Geräte, Heizkreise, Aufzeichnungslücken, Einstellungen und Raummodell
+  auf einen Blick, mit Hinweisen und einem teilbaren Bericht. Nur lesend.
+- Info: Störungshandbuch – jede Störung, die die App erkennt, mit Ursachen und Abhilfe.
+- Komfortzeiten: in andere Räume kopieren, mit Auswahl der Wochentage (z. B. Mo–Fr auf einmal).
+- Export/Import enthält auch die Komfortzeiten und die Home-Assistant-Zuordnung; ältere
+  Exportdateien lassen die Komfortzeiten auf dem Telefon unverändert.
+- Übersicht: „Ventil offen in n Räumen“ zählt Räume – ein Handtuchheizkörper zählt mit seinem Raum,
+  nicht als eigener Raum.
+- Diagramme: liegen Sollwertwechsel dicht beieinander, wird die Kurzform („21°“) gezeigt statt das
+  Label wegzulassen.
+- Raum-Reihenfolge: größere ↑/↓-Knöpfe.
+- Aktualisierte Bibliotheken (Compose, AndroidX, OkHttp 5, Coroutines, Play Billing, ML Kit GenAI 1.0).
+
 ## 1.2.0 – Störungen und Komfortzeiten (November 2026)
 
 - Störungen werden sofort angezeigt: ein Banner oben in der Übersicht und eine Zeile in der

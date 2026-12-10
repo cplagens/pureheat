@@ -705,8 +705,10 @@
     <string name="help_source_safety_text">W obu przypadkach dane dostępowe zostają na tym telefonie. PureHeat zmienia ogrzewanie tylko tam, gdzie to potwierdzisz (profile ogrzewania, tryb ręczny). Token Home Assistant mógłby znacznie więcej – aplikacja wywołuje tylko kilka potrzebnych usług ogrzewania.</string>
     <string name="comfort_copy_rooms">Kopiuj do innych pomieszczeń…</string>
     <string name="comfort_copy_rooms_title">Kopiuj godziny komfortu</string>
-    <string name="comfort_copy_rooms_whole_week">Cały tydzień zamiast tylko %1$s</string>
     <string name="comfort_copy_rooms_note">Zastępuje zapisane godziny komfortu wybranych pomieszczeń w tych dniach. Nic nie jest zapisywane w ogrzewaniu.</string>
     <string name="comfort_copy_rooms_confirm">Kopiuj</string>
     <string name="comfort_copy_rooms_done">Zaktualizowane pomieszczenia: %1$d</string>
+    <string name="comfort_copy_rooms_days">Dni do skopiowania:</string>
+    <string name="help_privacy_ha_title">Prywatność z Home Assistant</string>
+    <string name="help_privacy_ha_text">Z Home Assistant aplikacja łączy się tylko z Twoim własnym serwerem (adres i token dostępu od Ciebie, tylko https) zamiast z chmurą Homematic IP. „Szukaj w sieci” pyta tylko w Twojej sieci lokalnej. Zapisy (profile ogrzewania, tryb ręczny) następują tylko po Twoim potwierdzeniu.</string>
 </resources>

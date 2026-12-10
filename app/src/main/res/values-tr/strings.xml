@@ -699,8 +699,10 @@
     <string name="help_source_safety_text">Her iki yolda da erişim bilgileri bu telefonda kalır. PureHeat ısıtmayı yalnızca senin onayladığın yerde değiştirir (ısıtma profilleri, manuel mod). Bir Home Assistant belirteci çok daha fazlasını yapabilir – uygulama yalnızca ihtiyaç duyduğu birkaç ısıtma hizmetini çağırır.</string>
     <string name="comfort_copy_rooms">Diğer odalara kopyala…</string>
     <string name="comfort_copy_rooms_title">Konfor saatlerini kopyala</string>
-    <string name="comfort_copy_rooms_whole_week">Yalnızca %1$s yerine tüm hafta</string>
     <string name="comfort_copy_rooms_note">Seçilen odaların bu günlerdeki kayıtlı konfor saatlerini değiştirir. Isıtmaya hiçbir şey yazılmaz.</string>
     <string name="comfort_copy_rooms_confirm">Kopyala</string>
     <string name="comfort_copy_rooms_done">Güncellenen odalar: %1$d</string>
+    <string name="comfort_copy_rooms_days">Kopyalanacak günler:</string>
+    <string name="help_privacy_ha_title">Home Assistant ile gizlilik</string>
+    <string name="help_privacy_ha_text">Home Assistant ile uygulama Homematic IP bulutu yerine yalnızca kendi sunucunla konuşur (adres ve erişim belirteci senden, yalnızca https). „Ağda ara” yalnızca yerel ağında sorgular. Yazma işlemleri (ısıtma profilleri, manuel mod) yalnızca onayından sonra yapılır.</string>
 </resources>

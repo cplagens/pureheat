@@ -37,6 +37,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -81,6 +82,7 @@ fun RoomDetailScreen(
     val greyBoxActive = insight?.active?.isGreyBox == true
     var selected by rememberSaveable { mutableStateOf<Long?>(null) }
     val ctx = LocalContext.current
+    val res = LocalResources.current
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
 
     val actualColor = MaterialTheme.colorScheme.primary
@@ -143,13 +145,13 @@ fun RoomDetailScreen(
         if (shown(DetailSection.TEMPERATURE) || shown(DetailSection.VALVES) || shown(DetailSection.HUMIDITY)) item {
             val values = selected?.let { t ->
                 buildList {
-                    actual.nearest(t)?.let { add(ctx.getString(R.string.value_actual, it)) }
-                    expected.nearest(t)?.let { add(ctx.getString(R.string.value_forecast, it)) }
-                    (setPoint + plannedSetPoint).nearest(t)?.let { add(ctx.getString(R.string.value_setpoint, it)) }
-                    outside.nearest(t)?.let { add(ctx.getString(R.string.value_outside, it)) }
-                    humidity.nearest(t)?.let { add(ctx.getString(R.string.value_humidity, it.toInt())) }
+                    actual.nearest(t)?.let { add(res.getString(R.string.value_actual, it)) }
+                    expected.nearest(t)?.let { add(res.getString(R.string.value_forecast, it)) }
+                    (setPoint + plannedSetPoint).nearest(t)?.let { add(res.getString(R.string.value_setpoint, it)) }
+                    outside.nearest(t)?.let { add(res.getString(R.string.value_outside, it)) }
+                    humidity.nearest(t)?.let { add(res.getString(R.string.value_humidity, it.toInt())) }
                     channels.forEach { (label, pts) ->
-                        pts.nearest(t)?.let { add(ctx.getString(R.string.value_valve, label, (it * 100).toInt())) }
+                        pts.nearest(t)?.let { add(res.getString(R.string.value_valve, label, (it * 100).toInt())) }
                     }
                 }
             }.orEmpty()
@@ -195,7 +197,7 @@ fun RoomDetailScreen(
                         yMax = yMax,
                         selected = selected,
                         onSelect = { selected = it },
-                        yLabel = { ctx.getString(R.string.temp_c0, it) },
+                        yLabel = { res.getString(R.string.temp_c0, it) },
                         modifier = Modifier.fillMaxWidth().height(180.dp),
                         // An open window lasts until now, not into the forecast.
                         bands = state.windows.map { it.start to (it.end ?: state.end) },
@@ -245,7 +247,7 @@ fun RoomDetailScreen(
                             yMax = kotlin.math.ceil(maxOf(humidity.maxOf { it.second }, hMid + 5)),
                             selected = selected,
                             onSelect = { selected = it },
-                            yLabel = { ctx.getString(R.string.percent, it.toInt()) },
+                            yLabel = { res.getString(R.string.percent, it.toInt()) },
                             modifier = Modifier.fillMaxWidth().height(80.dp),
                             bands = state.windows.map { it.start to (it.end ?: state.end) },
                             bandColor = WindowBandColor,

@@ -696,8 +696,10 @@
     <string name="help_source_safety_text">无论哪种方式，访问数据都只保存在这部手机上。PureHeat 只在你确认的地方修改供暖（供暖方案、手动模式）。Home Assistant 令牌本可以做更多事 – 应用只调用它需要的少数几个供暖服务。</string>
     <string name="comfort_copy_rooms">复制到其他房间…</string>
     <string name="comfort_copy_rooms_title">复制舒适时段</string>
-    <string name="comfort_copy_rooms_whole_week">整周，而不只是%1$s</string>
     <string name="comfort_copy_rooms_note">替换所选房间在这些日子已保存的舒适时段。不会向供暖系统写入任何内容。</string>
     <string name="comfort_copy_rooms_confirm">复制</string>
     <string name="comfort_copy_rooms_done">已更新房间：%1$d</string>
+    <string name="comfort_copy_rooms_days">要复制的日期：</string>
+    <string name="help_privacy_ha_title">使用 Home Assistant 时的隐私</string>
+    <string name="help_privacy_ha_text">使用 Home Assistant 时，应用只与你自己的服务器通信（地址和访问令牌由你填写，仅限 https），而不是 Homematic IP 云。“搜索网络”只在你的本地网络中查询。写入操作（供暖方案、手动模式）只在你确认后进行。</string>
 </resources>

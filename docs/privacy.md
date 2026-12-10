@@ -1,6 +1,6 @@
 # Datenschutzerklärung für PureHeat / Privacy policy for PureHeat
 
-Stand / Last updated: 2026-11-04
+Stand / Last updated: 2026-12-10
 
 [Deutsch](#deutsch) · [English](#english)
 
@@ -13,8 +13,13 @@ PureHeat ist eine kostenlose Open-Source-App ohne Werbung und ohne Tracking. Die
 Daten nur an folgende Stellen:
 
 1. **Homematic IP Cloud (eQ-3 AG)** – um den Zustand deiner Heizung abzurufen und, nur auf deinen
-   ausdrücklichen Wunsch und nach Bestätigung, Heizprofile zu ändern. Dabei werden die SGTIN deines
+   ausdrücklichen Wunsch und nach Bestätigung, Heizprofile oder den Handbetrieb zu ändern. Dabei werden die SGTIN deines
    Access Points und ein Zugangstoken übertragen. Es gilt die Datenschutzerklärung von eQ-3.
+   **Oder**, wenn du statt der Cloud **Home Assistant** wählst: dein eigener Home-Assistant-Server
+   (Adresse und Zugriffstoken gibst du selbst ein, nur https). Die App liest dort Zustand und
+   Verlauf deiner Heizung und schreibt nur auf deinen ausdrücklichen Wunsch und nach Bestätigung
+   (Heizprofile, Handbetrieb). „Im Netzwerk suchen“ fragt nur in deinem lokalen Netz (mDNS) nach
+   Home Assistant. Die Daten bleiben zwischen deinem Telefon und deinem Server.
 2. **Open-Meteo** (open-meteo.com) – für Wetter und Vorhersage. Übertragen wird nur der Standort
    deines Zuhauses, auf etwa 1 km gerundet. Kein Konto, keine weiteren Daten.
 3. **Google Play** – nur wenn du freiwillig „einen Kaffee spendierst“: Die Zahlung läuft vollständig
@@ -39,8 +44,13 @@ Controller: Christian Plagens. Contact: via the project's issues on GitHub,
 PureHeat is a free open-source app without ads and without tracking. The app only sends data to:
 
 1. **Homematic IP Cloud (eQ-3 AG)** – to read the state of your heating and, only when you
-   explicitly ask for it and confirm, to change heating profiles. The SGTIN of your access point and
+   explicitly ask for it and confirm, to change heating profiles or manual mode. The SGTIN of your access point and
    an access token are sent. eQ-3's privacy policy applies.
+   **Or**, if you choose **Home Assistant** instead of the cloud: your own Home Assistant server
+   (you enter its address and access token yourself, https only). The app reads the state and
+   history of your heating there and writes only when you explicitly ask for it and confirm
+   (heating profiles, manual mode). "Search the network" only asks within your local network
+   (mDNS) for Home Assistant. The data stays between your phone and your server.
 2. **Open-Meteo** (open-meteo.com) – for weather and forecast. Only the location of your home,
    rounded to about 1 km, is sent. No account, no other data.
 3. **Google Play** – only if you voluntarily "buy me a coffee": the payment is handled entirely by

@@ -715,8 +715,10 @@
     <string name="help_source_safety_text">Auf beiden Wegen bleiben die Zugangsdaten auf diesem Handy. PureHeat ändert die Heizung nur, wo du es bestätigst (Heizprofile, manueller Modus). Ein Home-Assistant-Token könnte viel mehr – die App ruft nur die wenigen Heizungsdienste auf, die sie braucht.</string>
     <string name="comfort_copy_rooms">In andere Räume kopieren…</string>
     <string name="comfort_copy_rooms_title">Komfortzeiten kopieren</string>
-    <string name="comfort_copy_rooms_whole_week">Ganze Woche statt nur %1$s</string>
     <string name="comfort_copy_rooms_note">Ersetzt die gespeicherten Komfortzeiten der gewählten Räume an diesen Tagen. An die Heizung wird nichts geschrieben.</string>
     <string name="comfort_copy_rooms_confirm">Kopieren</string>
     <string name="comfort_copy_rooms_done">Räume aktualisiert: %1$d</string>
+    <string name="comfort_copy_rooms_days">Diese Tage kopieren:</string>
+    <string name="help_privacy_ha_title">Datenschutz mit Home Assistant</string>
+    <string name="help_privacy_ha_text">Mit Home Assistant spricht die App statt mit der Homematic IP Cloud nur mit deinem eigenen Server (Adresse und Zugriffstoken von dir, nur https). „Im Netzwerk suchen“ fragt nur in deinem lokalen Netz. Geschrieben wird (Heizprofile, Handbetrieb) nur nach deiner Bestätigung.</string>
 </resources>
