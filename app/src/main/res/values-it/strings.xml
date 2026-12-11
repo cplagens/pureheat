@@ -708,4 +708,10 @@
     <string name="comfort_copy_rooms_days">Giorni da copiare:</string>
     <string name="help_privacy_ha_title">Privacy con Home Assistant</string>
     <string name="help_privacy_ha_text">Con Home Assistant l\'app comunica solo con il tuo server (indirizzo e token di accesso forniti da te, solo https) invece che con il cloud Homematic IP. «Cerca nella rete» interroga solo la tua rete locale. Le scritture (profili di riscaldamento, modalità manuale) avvengono solo dopo la tua conferma.</string>
+    <string name="valve_hours_week">Tempo di riscaldamento, 7 giorni: %1$.0f ore-valvola</string>
+    <string name="valve_hours_less">%1$d%% in meno rispetto alla settimana precedente (corretto per il meteo)</string>
+    <string name="valve_hours_more">%1$d%% in più rispetto alla settimana precedente (corretto per il meteo)</string>
+    <string name="valve_hours_same">più o meno come la settimana precedente (corretto per il meteo)</string>
+    <string name="help_valve_hours_title">Tempo di riscaldamento (ore-valvola)</string>
+    <string name="help_valve_hours_text">La panoramica mostra per quanto tempo le valvole sono rimaste aperte negli ultimi 7 giorni, sommato su tutti i circuiti: un circuito completamente aperto per un\'ora è un\'ora-valvola. Per il confronto con la settimana precedente, ogni settimana viene divisa per i suoi gradi-giorno di riscaldamento (quanto e per quanto tempo fuori c\'erano meno di 15 °C), così una settimana più fredda non sembra peggiore. Il confronto compare quando entrambe le settimane sono registrate quasi senza lacune e ha fatto abbastanza freddo. Le ore-valvola misurano il tempo di riscaldamento, non l\'energia.</string>
 </resources>

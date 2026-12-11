@@ -702,4 +702,10 @@
     <string name="comfort_copy_rooms_days">コピーする曜日:</string>
     <string name="help_privacy_ha_title">Home Assistant 使用時のプライバシー</string>
     <string name="help_privacy_ha_text">Home Assistant を使う場合、アプリは Homematic IP クラウドではなく、あなた自身のサーバー（アドレスとアクセストークンはあなたが入力、https のみ）とだけ通信します。「ネットワークを検索」はローカルネットワーク内だけを照会します。書き込み（暖房プロファイル、手動モード）はあなたの確認後にのみ行われます。</string>
+    <string name="valve_hours_week">暖房時間（7日間）: %1$.0f バルブ時間</string>
+    <string name="valve_hours_less">前の週より %1$d%% 少ない（天候補正）</string>
+    <string name="valve_hours_more">前の週より %1$d%% 多い（天候補正）</string>
+    <string name="valve_hours_same">前の週とほぼ同じ（天候補正）</string>
+    <string name="help_valve_hours_title">暖房時間（バルブ時間）</string>
+    <string name="help_valve_hours_text">概要には、過去7日間にバルブが開いていた時間をすべての暖房回路で合計して表示します。1つの回路が1時間全開ならば1バルブ時間です。前の週と比較するため、各週をその暖房度日（屋外が15 °Cをどれだけ、どのくらいの時間下回ったか）で割るので、寒い週が悪く見えることはありません。比較は、両方の週がほぼ欠けなく記録され、十分に寒かった場合に表示されます。バルブ時間は暖房時間を表し、エネルギーではありません。</string>
 </resources>

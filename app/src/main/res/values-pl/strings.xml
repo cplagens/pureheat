@@ -711,4 +711,10 @@
     <string name="comfort_copy_rooms_days">Dni do skopiowania:</string>
     <string name="help_privacy_ha_title">Prywatność z Home Assistant</string>
     <string name="help_privacy_ha_text">Z Home Assistant aplikacja łączy się tylko z Twoim własnym serwerem (adres i token dostępu od Ciebie, tylko https) zamiast z chmurą Homematic IP. „Szukaj w sieci” pyta tylko w Twojej sieci lokalnej. Zapisy (profile ogrzewania, tryb ręczny) następują tylko po Twoim potwierdzeniu.</string>
+    <string name="valve_hours_week">Czas grzania, 7 dni: %1$.0f zaworogodzin</string>
+    <string name="valve_hours_less">o %1$d%% mniej niż w poprzednim tygodniu (z korektą pogody)</string>
+    <string name="valve_hours_more">o %1$d%% więcej niż w poprzednim tygodniu (z korektą pogody)</string>
+    <string name="valve_hours_same">mniej więcej tyle samo co w poprzednim tygodniu (z korektą pogody)</string>
+    <string name="help_valve_hours_title">Czas grzania (zaworogodziny)</string>
+    <string name="help_valve_hours_text">Przegląd pokazuje, jak długo zawory były otwarte w ostatnich 7 dniach, zsumowane po wszystkich obiegach: jeden obieg w pełni otwarty przez godzinę to jedna zaworogodzina. Aby porównać z poprzednim tygodniem, każdy tydzień dzieli się przez jego stopniodni grzewcze (jak bardzo i jak długo na zewnątrz było poniżej 15 °C), aby chłodniejszy tydzień nie wyglądał gorzej. Porównanie pojawia się, gdy oba tygodnie są zapisane prawie bez luk i było wystarczająco zimno. Zaworogodziny mierzą czas grzania, nie energię.</string>
 </resources>

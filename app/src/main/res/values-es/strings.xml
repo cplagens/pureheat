@@ -708,4 +708,10 @@
     <string name="comfort_copy_rooms_days">Días a copiar:</string>
     <string name="help_privacy_ha_title">Privacidad con Home Assistant</string>
     <string name="help_privacy_ha_text">Con Home Assistant la app solo se comunica con tu propio servidor (dirección y token de acceso tuyos, solo https) en lugar de la nube de Homematic IP. «Buscar en la red» solo consulta tu red local. Las escrituras (perfiles de calefacción, modo manual) solo se hacen tras tu confirmación.</string>
+    <string name="valve_hours_week">Tiempo de calefacción, 7 días: %1$.0f horas de válvula</string>
+    <string name="valve_hours_less">%1$d%% menos que la semana anterior (ajustado al tiempo)</string>
+    <string name="valve_hours_more">%1$d%% más que la semana anterior (ajustado al tiempo)</string>
+    <string name="valve_hours_same">más o menos igual que la semana anterior (ajustado al tiempo)</string>
+    <string name="help_valve_hours_title">Tiempo de calefacción (horas de válvula)</string>
+    <string name="help_valve_hours_text">La vista general muestra cuánto tiempo estuvieron abiertas las válvulas en los últimos 7 días, sumado en todos los circuitos: un circuito totalmente abierto durante una hora es una hora de válvula. Para comparar con la semana anterior, cada semana se divide entre sus grados-día de calefacción (cuánto y cuánto tiempo estuvo por debajo de 15 °C fuera), para que una semana más fría no parezca peor. La comparación aparece cuando ambas semanas están registradas casi sin huecos y ha hecho suficiente frío. Las horas de válvula miden tiempo de calefacción, no energía.</string>
 </resources>

@@ -43,8 +43,11 @@ import de.cplagens.pureheat.hmip.ManualMode
 import de.cplagens.pureheat.hmip.FaultKind.Severity
 import de.cplagens.pureheat.hmip.HeatingCircuit
 import de.cplagens.pureheat.hmip.Room
+import de.cplagens.pureheat.data.savings.ValveHours
 import java.text.DateFormat
 import java.util.Date
+import kotlin.math.abs
+import kotlin.math.roundToInt
 
 internal val HeatingColor = Color(0xFFE65100)
 
@@ -90,6 +93,7 @@ fun DashboardScreen(
                     if (outsideLine.isNotEmpty()) {
                         Text(outsideLine, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
+                    state.valveHours?.let { ValveHoursLine(it) }
                 }
                 TextButton(onClick = onRefresh, enabled = !state.loading) { Text(stringResource(R.string.refresh)) }
             }
@@ -282,3 +286,30 @@ private fun ValveBar(label: String, position: Double) {
 
 @Composable
 private fun Double?.fmtTemp(): String = this?.let { stringResource(R.string.temp_c, it) } ?: "–"
+
+/**
+ * Step 7: "Heating time, 7 days: 42 valve hours · 18 % less than the week before (weather-adjusted)".
+ * Hidden until a few hours have been recorded; the comparison only when both weeks are usable.
+ */
+@Composable
+private fun ValveHoursLine(cmp: ValveHours.Comparison) {
+    if (cmp.current.coverage < MIN_LINE_COVERAGE) return
+    val change = cmp.change
+    val parts = listOfNotNull(
+        stringResource(R.string.valve_hours_week, cmp.current.valveHours),
+        change?.let {
+            val pct = (abs(it) * 100).roundToInt()
+            when {
+                pct < SAME_PERCENT -> stringResource(R.string.valve_hours_same)
+                it < 0 -> stringResource(R.string.valve_hours_less, pct)
+                else -> stringResource(R.string.valve_hours_more, pct)
+            }
+        },
+    )
+    Text(parts.joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+/** A day of recordings before the line shows up. */
+private const val MIN_LINE_COVERAGE = 1.0 / 7
+/** Changes below this count as "about the same" (noise of the model-free comparison). */
+private const val SAME_PERCENT = 3

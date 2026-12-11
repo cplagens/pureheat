@@ -705,4 +705,10 @@
     <string name="comfort_copy_rooms_days">Te kopiëren dagen:</string>
     <string name="help_privacy_ha_title">Privacy met Home Assistant</string>
     <string name="help_privacy_ha_text">Met Home Assistant praat de app alleen met je eigen server (adres en toegangstoken van jou, alleen https) in plaats van met de Homematic IP-cloud. ‘Netwerk doorzoeken’ vraagt alleen in je lokale netwerk. Schrijven (verwarmingsprofielen, handmatige modus) gebeurt alleen na je bevestiging.</string>
+    <string name="valve_hours_week">Verwarmingstijd, 7 dagen: %1$.0f klepuren</string>
+    <string name="valve_hours_less">%1$d%% minder dan de week ervoor (weergecorrigeerd)</string>
+    <string name="valve_hours_more">%1$d%% meer dan de week ervoor (weergecorrigeerd)</string>
+    <string name="valve_hours_same">ongeveer gelijk aan de week ervoor (weergecorrigeerd)</string>
+    <string name="help_valve_hours_title">Verwarmingstijd (klepuren)</string>
+    <string name="help_valve_hours_text">Het overzicht toont hoe lang de kleppen de afgelopen 7 dagen open waren, opgeteld over alle verwarmingskringen: één kring een uur volledig open is één klepuur. Om met de week ervoor te vergelijken wordt elke week gedeeld door zijn graaddagen (hoe ver en hoe lang het buiten onder 15 °C was), zodat een koudere week er niet slechter uitziet. De vergelijking verschijnt zodra beide weken bijna zonder gaten zijn opgenomen en het koud genoeg was. Klepuren meten verwarmingstijd, geen energie.</string>
 </resources>

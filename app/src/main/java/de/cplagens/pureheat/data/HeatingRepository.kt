@@ -14,6 +14,7 @@ import de.cplagens.pureheat.data.comfort.ComfortDay
 import de.cplagens.pureheat.data.comfort.ComfortRows
 import de.cplagens.pureheat.hmip.Weekday
 import de.cplagens.pureheat.data.history.CircuitSample
+import de.cplagens.pureheat.data.savings.ValveHours
 import de.cplagens.pureheat.data.history.HistoryDao
 import de.cplagens.pureheat.data.history.RoomModelEntity
 import de.cplagens.pureheat.data.history.RoomSample
@@ -248,6 +249,15 @@ class HeatingRepository(
     fun circuitHistorySince(since: Long): Flow<List<CircuitSample>> = dao.circuitSamplesSince(since)
 
     fun weatherHistorySince(since: Long): Flow<List<WeatherSample>> = dao.weatherSamplesSince(since)
+
+    /** Step 7: valve hours of the last 7 days against the 7 before, weather-adjusted (two weeks of rows). */
+    suspend fun valveHoursWeeks(now: Long = System.currentTimeMillis()): ValveHours.Comparison {
+        // One hold period earlier, so the first sample of the window has its predecessor.
+        val from = now - 2 * ValveHours.WEEK_MS - ValveHours.MAX_HOLD_MS
+        val circuits = dao.circuitSamplesBetween(from, now + 1)
+        val weather = dao.weatherSamplesBetween(from, now + 1)
+        return withContext(Dispatchers.Default) { ValveHours.compareWeeks(circuits, weather, now) }
+    }
 
     /** Samples of one room within the model window (not the whole two-year history). */
     suspend fun roomSamples(roomId: String): List<RoomSample> =

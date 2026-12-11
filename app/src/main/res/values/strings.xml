@@ -733,4 +733,10 @@
     <string name="comfort_copy_rooms_days">Days to copy:</string>
     <string name="help_privacy_ha_title">Privacy with Home Assistant</string>
     <string name="help_privacy_ha_text">With Home Assistant the app talks to your own server only (address and access token from you, https only) instead of the Homematic IP cloud. \"Search the network\" only asks in your local network. Writes (heating profiles, manual mode) happen only after your confirmation.</string>
+    <string name="valve_hours_week">Heating time, 7 days: %1$.0f valve hours</string>
+    <string name="valve_hours_less">%1$d%% less than the week before (weather-adjusted)</string>
+    <string name="valve_hours_more">%1$d%% more than the week before (weather-adjusted)</string>
+    <string name="valve_hours_same">about the same as the week before (weather-adjusted)</string>
+    <string name="help_valve_hours_title">Heating time (valve hours)</string>
+    <string name="help_valve_hours_text">The overview shows how long the valves were open in the last 7 days, added up over all heating circuits: one circuit fully open for one hour is one valve hour. To compare with the week before, both weeks are divided by their heating degree days (how far and how long it was below 15 °C outside), so a colder week does not look worse. The comparison appears once both weeks are recorded almost completely and it was cold enough. Valve hours measure heating time, not energy.</string>
 </resources>

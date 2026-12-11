@@ -63,6 +63,7 @@ fun HelpScreen(onBack: () -> Unit, onOpenSourceHelp: () -> Unit, modifier: Modif
         R.string.help_profiles_title to R.string.help_profiles_text,
         R.string.help_describe_title to R.string.help_describe_text,
         R.string.help_data_title to R.string.help_data_text,
+        R.string.help_valve_hours_title to R.string.help_valve_hours_text,
         R.string.help_battery_title to R.string.help_battery_text,
         R.string.help_language_title to R.string.help_language_text,
         R.string.help_privacy_title to R.string.help_privacy_text,

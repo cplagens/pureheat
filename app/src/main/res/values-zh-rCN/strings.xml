@@ -702,4 +702,10 @@
     <string name="comfort_copy_rooms_days">要复制的日期：</string>
     <string name="help_privacy_ha_title">使用 Home Assistant 时的隐私</string>
     <string name="help_privacy_ha_text">使用 Home Assistant 时，应用只与你自己的服务器通信（地址和访问令牌由你填写，仅限 https），而不是 Homematic IP 云。“搜索网络”只在你的本地网络中查询。写入操作（供暖方案、手动模式）只在你确认后进行。</string>
+    <string name="valve_hours_week">供暖时间（7 天）：%1$.0f 阀门小时</string>
+    <string name="valve_hours_less">比前一周少 %1$d%%（已按天气校正）</string>
+    <string name="valve_hours_more">比前一周多 %1$d%%（已按天气校正）</string>
+    <string name="valve_hours_same">与前一周大致相同（已按天气校正）</string>
+    <string name="help_valve_hours_title">供暖时间（阀门小时）</string>
+    <string name="help_valve_hours_text">概览显示过去 7 天阀门打开的时长，按所有供暖回路累加：一个回路全开一小时即为一个阀门小时。为了与前一周比较，每周都会除以该周的采暖度日数（室外低于 15 °C 的程度和时长），这样较冷的一周不会显得更差。当两周的记录几乎完整且天气足够冷时，才会显示比较。阀门小时衡量的是供暖时间，而不是能耗。</string>
 </resources>

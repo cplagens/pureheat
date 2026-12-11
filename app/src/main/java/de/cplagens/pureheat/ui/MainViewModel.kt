@@ -78,6 +78,8 @@ sealed interface UiState {
         val insights: Map<String, RoomInsight> = emptyMap(),
         /** Forecast min/max outside temperature for the next 24 h, if available. */
         val forecastRange: ClosedFloatingPointRange<Double>? = null,
+        /** Step 7: valve hours of the last 7 days vs. the 7 before (weather-adjusted). */
+        val valveHours: de.cplagens.pureheat.data.savings.ValveHours.Comparison? = null,
         /** Invented sample flat instead of a real access point. */
         val demo: Boolean = false,
         /** Data via Home Assistant: the dashboard offers the mapping screen. */
@@ -135,7 +137,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                     insightsAt = now
                     descriptionsSeen = descriptions
                     val insights = runCatching { repository.roomInsights(now) }.getOrDefault(emptyMap())
-                    _ui.update { (it as? UiState.Dashboard)?.copy(insights = insights) ?: it }
+                    val valveHours = runCatching { repository.valveHoursWeeks(now) }.getOrNull()
+                    _ui.update { (it as? UiState.Dashboard)?.copy(insights = insights, valveHours = valveHours) ?: it }
                 }
             }
         }

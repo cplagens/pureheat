@@ -708,4 +708,10 @@
     <string name="comfort_copy_rooms_days">Jours à copier :</string>
     <string name="help_privacy_ha_title">Confidentialité avec Home Assistant</string>
     <string name="help_privacy_ha_text">Avec Home Assistant, l\'app communique uniquement avec votre propre serveur (adresse et jeton d\'accès fournis par vous, https uniquement) au lieu du cloud Homematic IP. « Rechercher sur le réseau » n\'interroge que votre réseau local. Les écritures (profils de chauffage, mode manuel) n\'ont lieu qu\'après votre confirmation.</string>
+    <string name="valve_hours_week">Temps de chauffe, 7 jours : %1$.0f heures-vanne</string>
+    <string name="valve_hours_less">%1$d %% de moins que la semaine précédente (corrigé de la météo)</string>
+    <string name="valve_hours_more">%1$d %% de plus que la semaine précédente (corrigé de la météo)</string>
+    <string name="valve_hours_same">à peu près comme la semaine précédente (corrigé de la météo)</string>
+    <string name="help_valve_hours_title">Temps de chauffe (heures-vanne)</string>
+    <string name="help_valve_hours_text">L\'aperçu indique combien de temps les vannes ont été ouvertes ces 7 derniers jours, additionné sur tous les circuits : un circuit entièrement ouvert pendant une heure correspond à une heure-vanne. Pour comparer avec la semaine précédente, chaque semaine est divisée par ses degrés-jours de chauffe (à quel point et combien de temps il faisait moins de 15 °C dehors), pour qu\'une semaine plus froide ne paraisse pas moins bonne. La comparaison apparaît dès que les deux semaines sont enregistrées presque sans lacune et qu\'il a fait assez froid. Les heures-vanne mesurent le temps de chauffe, pas l\'énergie.</string>
 </resources>

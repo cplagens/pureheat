@@ -705,4 +705,10 @@
     <string name="comfort_copy_rooms_days">Kopyalanacak günler:</string>
     <string name="help_privacy_ha_title">Home Assistant ile gizlilik</string>
     <string name="help_privacy_ha_text">Home Assistant ile uygulama Homematic IP bulutu yerine yalnızca kendi sunucunla konuşur (adres ve erişim belirteci senden, yalnızca https). „Ağda ara” yalnızca yerel ağında sorgular. Yazma işlemleri (ısıtma profilleri, manuel mod) yalnızca onayından sonra yapılır.</string>
+    <string name="valve_hours_week">Isıtma süresi, 7 gün: %1$.0f vana saati</string>
+    <string name="valve_hours_less">önceki haftaya göre %%%1$d daha az (hava düzeltmeli)</string>
+    <string name="valve_hours_more">önceki haftaya göre %%%1$d daha fazla (hava düzeltmeli)</string>
+    <string name="valve_hours_same">önceki haftayla yaklaşık aynı (hava düzeltmeli)</string>
+    <string name="help_valve_hours_title">Isıtma süresi (vana saati)</string>
+    <string name="help_valve_hours_text">Genel bakış, son 7 günde vanaların ne kadar süre açık kaldığını tüm ısıtma devreleri üzerinden toplayarak gösterir: bir devrenin bir saat tamamen açık olması bir vana saatidir. Önceki haftayla karşılaştırmak için her hafta kendi ısıtma derece günlerine bölünür (dışarısı ne kadar ve ne kadar süre 15 °C altındaydı), böylece daha soğuk bir hafta daha kötü görünmez. Karşılaştırma, iki hafta da neredeyse boşluksuz kaydedildiğinde ve yeterince soğuk olduğunda görünür. Vana saatleri enerjiyi değil, ısıtma süresini ölçer.</string>
 </resources>

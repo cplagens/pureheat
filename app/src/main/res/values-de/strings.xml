@@ -721,4 +721,10 @@
     <string name="comfort_copy_rooms_days">Diese Tage kopieren:</string>
     <string name="help_privacy_ha_title">Datenschutz mit Home Assistant</string>
     <string name="help_privacy_ha_text">Mit Home Assistant spricht die App statt mit der Homematic IP Cloud nur mit deinem eigenen Server (Adresse und Zugriffstoken von dir, nur https). „Im Netzwerk suchen“ fragt nur in deinem lokalen Netz. Geschrieben wird (Heizprofile, Handbetrieb) nur nach deiner Bestätigung.</string>
+    <string name="valve_hours_week">Heizzeit, 7 Tage: %1$.0f Ventilstunden</string>
+    <string name="valve_hours_less">%1$d%% weniger als in der Woche davor (wetterbereinigt)</string>
+    <string name="valve_hours_more">%1$d%% mehr als in der Woche davor (wetterbereinigt)</string>
+    <string name="valve_hours_same">etwa gleich wie in der Woche davor (wetterbereinigt)</string>
+    <string name="help_valve_hours_title">Heizzeit (Ventilstunden)</string>
+    <string name="help_valve_hours_text">Die Übersicht zeigt, wie lange die Ventile in den letzten 7 Tagen offen waren, zusammengezählt über alle Heizkreise: ein Kreis eine Stunde voll offen ist eine Ventilstunde. Zum Vergleich mit der Woche davor werden beide Wochen durch ihre Heizgradtage geteilt (wie weit und wie lange es draußen unter 15 °C war), damit eine kältere Woche nicht schlechter aussieht. Der Vergleich erscheint, sobald beide Wochen fast lückenlos aufgezeichnet sind und es kalt genug war. Ventilstunden messen Heizzeit, keine Energie.</string>
 </resources>
