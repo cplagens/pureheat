@@ -26,7 +26,8 @@ data class DataState(val busy: Boolean = false, val message: UiText? = null, val
 
 /** Export (share or save as file) and import of measurements and settings; see DataTransfer. */
 class DataViewModel(app: Application) : AndroidViewModel(app) {
-    private val transfer = (app as PureHeatApp).dataTransfer
+    private val appRef = app as PureHeatApp
+    private val transfer = appRef.dataTransfer
     private val _ui = MutableStateFlow(DataState())
     val ui: StateFlow<DataState> = _ui.asStateFlow()
 
@@ -64,6 +65,9 @@ class DataViewModel(app: Application) : AndroidViewModel(app) {
             _ui.value = DataState(message = UiText.Res(R.string.data_import_failed), error = true)
         } else {
             _ui.value = DataState(message = UiText.Res(R.string.data_imported, result.rows))
+            result.settings?.recordingIntervalMinutes?.let { appRef.recordingSettings.setActiveMinutes(it) }
+            // Reschedule so the imported interval takes effect.
+            de.cplagens.pureheat.data.HistoryWorker.reschedule(getApplication(), appRef.recordingSettings.current())
             // Last, because it recreates the activity.
             result.settings?.language?.let { if (it != Lang.current()) Lang.set(it) }
         }

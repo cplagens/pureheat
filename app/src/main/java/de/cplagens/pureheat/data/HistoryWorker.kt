@@ -24,9 +24,10 @@ import java.util.concurrent.TimeUnit
 /**
  * Records the heating state in the background while the app is closed.
  *
- * Each `getCurrentState` costs ~100 KB (no compression), so instead of a fixed 15-min period
+ * Each `getCurrentState` costs ~100 KB (no compression), so instead of a fixed period
  * this is a self-rescheduling chain: after each run [PollingPolicy] picks the next delay
- * (15 min while valves/setpoints change, 30 min when stable, 60 min at night).
+ * (active while valves/setpoints change, slower when stable, slowest at night). The base
+ * active interval is user-configurable in [RecordingSettings].
  * [HistoryWatchdogWorker] restarts the chain if it ever breaks (process death, update, …).
  */
 class HistoryWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
@@ -34,6 +35,7 @@ class HistoryWorker(context: Context, params: WorkerParameters) : CoroutineWorke
     override suspend fun doWork(): Result {
         val app = applicationContext as PureHeatApp
         val login = app.logins.load() ?: return Result.success()
+        val activeMinutes = app.recordingSettings.current()
         val delay = try {
             val state = app.repository.fetch(login)
             FaultNotifier.update(applicationContext, state.faults, background = true)
@@ -41,13 +43,18 @@ class HistoryWorker(context: Context, params: WorkerParameters) : CoroutineWorke
             app.repository.maybeRunProbe(state, System.currentTimeMillis(), isCharging(), foreground = false)
             app.repository.maybeBackfill()
             val (latest, previous) = app.repository.lastTwoRecordings()
-            PollingPolicy.nextDelayMinutes(latest, previous, Calendar.getInstance().get(Calendar.HOUR_OF_DAY))
+            PollingPolicy.nextDelayMinutes(
+                latest,
+                previous,
+                Calendar.getInstance().get(Calendar.HOUR_OF_DAY),
+                activeMinutes,
+            )
         } catch (e: kotlinx.coroutines.CancellationException) {
             // Stopped by WorkManager (logout, constraints): don't re-enqueue from here.
             throw e
         } catch (e: Exception) {
             // A missed sample just leaves a gap; try again after the normal interval.
-            PollingPolicy.STABLE_MINUTES
+            PollingPolicy.stableMinutes(activeMinutes)
         }
         if (BuildConfig.DEBUG) Log.d("PureHeat", "HistoryWorker: next run in $delay min")
         enqueueNext(applicationContext, delay, ExistingWorkPolicy.APPEND_OR_REPLACE)
@@ -81,13 +88,18 @@ class HistoryWorker(context: Context, params: WorkerParameters) : CoroutineWorke
             WorkManager.getInstance(context).enqueueUniqueWork(CHAIN, policy, request)
         }
 
-        fun schedule(context: Context) {
+        fun schedule(context: Context, activeMinutes: Long = PollingPolicy.DEFAULT_ACTIVE_MINUTES) {
             val wm = WorkManager.getInstance(context)
             wm.cancelUniqueWork(LEGACY_PERIODIC)
-            enqueueNext(context, PollingPolicy.ACTIVE_MINUTES, ExistingWorkPolicy.KEEP)
+            enqueueNext(context, activeMinutes, ExistingWorkPolicy.KEEP)
             val watchdog = PeriodicWorkRequestBuilder<HistoryWatchdogWorker>(1, TimeUnit.HOURS).build()
             wm.enqueueUniquePeriodicWork(WATCHDOG, ExistingPeriodicWorkPolicy.KEEP, watchdog)
             RoomModelWorker.schedule(context)
+        }
+
+        /** Re-enqueue the chain with a new interval (takes effect on the next scheduled run). */
+        fun reschedule(context: Context, activeMinutes: Long) {
+            enqueueNext(context, activeMinutes, ExistingWorkPolicy.REPLACE)
         }
 
         fun cancel(context: Context) {

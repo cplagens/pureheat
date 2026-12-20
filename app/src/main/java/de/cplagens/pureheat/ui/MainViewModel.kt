@@ -160,7 +160,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                     onWaitingForButton = { _ui.value = UiState.Setup(waitingForButton = true, busy = true) },
                 )
                 logins.saveCloud(Credentials(sgtin, token))
-                HistoryWorker.schedule(getApplication())
+                HistoryWorker.schedule(getApplication(), pureHeat.recordingSettings.current())
                 _ui.value = UiState.Dashboard()
                 load()
             } catch (e: Exception) {
@@ -231,7 +231,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         val mapping = (_ui.value as? UiState.Setup)?.haProposal ?: return
         haPending = null
         logins.saveHomeAssistant(creds, mapping)
-        HistoryWorker.schedule(getApplication())
+        HistoryWorker.schedule(getApplication(), pureHeat.recordingSettings.current())
         _ui.value = UiState.Dashboard(homeAssistant = true)
         viewModelScope.launch { load() }
     }

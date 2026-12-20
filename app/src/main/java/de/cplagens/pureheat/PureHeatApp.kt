@@ -22,10 +22,11 @@ class PureHeatApp : Application() {
     private val database by lazy { HistoryDatabase.create(this) }
     val repository by lazy { HeatingRepository(this, logins, database.dao()) }
     val viewSettings by lazy { ViewSettings(this) }
-    val dataTransfer by lazy { DataTransfer(database.dao(), repository.descriptions, viewSettings, logins) }
+    val recordingSettings by lazy { de.cplagens.pureheat.data.RecordingSettings(this) }
+    val dataTransfer by lazy { DataTransfer(database.dao(), repository.descriptions, viewSettings, logins) { recordingSettings.current() } }
 
     override fun onCreate() {
         super.onCreate()
-        if (logins.load() != null) HistoryWorker.schedule(this)
+        if (logins.load() != null) HistoryWorker.schedule(this, recordingSettings.current())
     }
 }

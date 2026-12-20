@@ -241,7 +241,7 @@
     <string name="help_profiles_title">Isıtma profilleri</string>
     <string name="help_profiles_text">“Isıtma profili ›” bir odanın haftalık profillerini gösterir. Düzenlemek için bir güne dokunun: evrelerin kenarlarını sürükleyin, başlangıç, bitiş ve sıcaklığı tam olarak ayarlayın, bir günü diğerlerine kopyalayın. Kaydetmeden önce uygulama her değişikliği listeler, eski sürümü yedekler, kaydeder ve sonra profili kontrol için geri okur. “Son kaydı geri al” yedeği geri yükler. Onayınız olmadan hiçbir şey yazılmaz.</string>
     <string name="help_battery_title">Pil ve veri</string>
-    <string name="help_battery_text">Arka planda uygulama bir şey değişirken 15 dakikada bir, aksi halde 30 dakikada bir ve geceleri 60 dakikada bir veri alır. Her istek yaklaşık 100 KB\'tır. Uygulama nadiren açılırsa Android bu işleri saatlerce geciktirebilir – eksiksiz bir geçmiş için Uygulama bilgisi → Pil → “Kısıtlanmamış” seçin.</string>
+    <string name="help_battery_text">Arka planda uygulama, bir değişiklik olduğu sürece etkin aralıkta veri alır; değişiklik yoksa bekleme süresi iki katına, gece ise dört katına çıkar (varsayılan: 15 / 30 / 60 dakika). Her veri alımı yaklaşık 100 KB’tır. Etkin aralığı Bilgi bölümünden değiştirebilirsiniz. Uygulama nadiren açılıyorsa Android bu görevleri saatlerce erteleyebilir; eksiksiz bir geçmiş için Uygulama bilgisi → Pil → “Kısıtlanmamış” seçeneğini belirleyin.</string>
     <string name="help_language_title">Dil</string>
     <string name="help_language_text">Uygulama sistem dilini izler. “Bilgi” altında veya (Android 13+) sistem ayarlarında “Uygulama dilleri” altında başka bir dil seçebilirsiniz.</string>
     <string name="help_privacy_title">Gizlilik</string>
@@ -361,6 +361,14 @@
     <string name="help_oss_title">Açık kaynak</string>
     <string name="help_oss_text">PureHeat, Apache Lisansı 2.0 altında açık kaynaktır. Kaynak kodu, sürüm notları ve nasıl katkıda bulunulacağı GitHub\'dadır; hata bildirimleri ve fikirler orada memnuniyetle karşılanır.</string>
     <string name="about_license">Açık kaynak · Apache Lisansı 2.0 · © 2026 Christian Plagens</string>
+    <string name="recording_title">Arka plan kaydı</string>
+    <string name="recording_text">PureHeat’in bir değişiklik olduğunda ne sıklıkta veri aldığını belirtir. Durum sabitken iki kat, gece ise dört kat daha uzun bekler. Daha sık veri almak geçmişi daha eksiksiz tutar ancak veri ve pil kullanımını biraz artırır.</string>
+    <string name="recording_interval">Etkin durumdaki aralık</string>
+    <string name="recording_minutes">%d min</string>
+
+
+
+
 
     <string name="data_title">Veriler</string>
     <string name="data_text">Tüm ölçümleri (CSV) ve ayarları tek bir ZIP dosyası olarak dışa aktarın – örn. Google Drive\'a, e-postayla veya yeni bir telefon için yedek olarak. Erişim bilgileri dahil değildir.</string>
@@ -550,7 +558,7 @@
     <string name="notif_channel_faults_desc">Bir vana ya da cihaz sorun bildirdiğinde</string>
     <string name="notify_title">Bildirimler</string>
     <string name="notify_faults">Arızalarda bildir</string>
-    <string name="notify_faults_text">Arka plan kaydı sırasında kontrol edilir (15–60 dakikada bir). Her yeni arıza için bir bildirim.</string>
+    <string name="notify_faults_text">Arka plan kaydı sırasında (ayarlanan aralıkta) kontrol edilir. Her yeni arıza için bir bildirim alırsınız.</string>
     <string name="notify_blocked">Bu uygulamanın bildirimleri Android’de kapalı.</string>
     <string name="notify_allow">Bildirimlere izin ver</string>
     <string name="notify_hint_title">Arızalarda bildirim alınsın mı?</string>

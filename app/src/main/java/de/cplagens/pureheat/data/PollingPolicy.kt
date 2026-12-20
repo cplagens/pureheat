@@ -14,9 +14,15 @@ import kotlin.math.abs
  * Pure Kotlin so it can move to a JVM module (Raspberry Pi) later.
  */
 object PollingPolicy {
-    const val ACTIVE_MINUTES = 15L
-    const val STABLE_MINUTES = 30L
-    const val NIGHT_MINUTES = 60L
+    const val DEFAULT_ACTIVE_MINUTES = 15L
+    const val DEFAULT_STABLE_MINUTES = 30L
+    const val DEFAULT_NIGHT_MINUTES = 60L
+
+    /** Active interval choices shown in settings (minutes). */
+    val INTERVAL_OPTIONS = listOf(5L, 10L, 15L, 30L, 60L)
+
+    fun stableMinutes(activeMinutes: Long): Long = (activeMinutes * 2).coerceAtLeast(activeMinutes)
+    fun nightMinutes(activeMinutes: Long): Long = (activeMinutes * 4).coerceAtLeast(activeMinutes)
 
     /**
      * A valve moving by this much, a setpoint change or a quick temperature change (e.g. a window
@@ -30,10 +36,16 @@ object PollingPolicy {
      * @param latest   room samples of the most recent recording
      * @param previous room samples of the recording before that (empty if none)
      * @param localHour hour of day (0–23) in local time
+     * @param activeMinutes base interval while something is changing; stable/night are derived.
      */
-    fun nextDelayMinutes(latest: List<RoomSample>, previous: List<RoomSample>, localHour: Int): Long {
-        if (changed(latest, previous)) return ACTIVE_MINUTES
-        return if (localHour >= 22 || localHour < 5) NIGHT_MINUTES else STABLE_MINUTES
+    fun nextDelayMinutes(
+        latest: List<RoomSample>,
+        previous: List<RoomSample>,
+        localHour: Int,
+        activeMinutes: Long = DEFAULT_ACTIVE_MINUTES,
+    ): Long {
+        if (changed(latest, previous)) return activeMinutes
+        return if (localHour >= 22 || localHour < 5) nightMinutes(activeMinutes) else stableMinutes(activeMinutes)
     }
 
     fun changed(latest: List<RoomSample>, previous: List<RoomSample>): Boolean {

@@ -47,6 +47,8 @@ data class SettingsBackup(
      * comfort windows on the phone are kept on import.
      */
     val comfort: Map<String, Map<String, ComfortDayBackup>>? = null,
+    /** Background recording base interval (minutes while active). Null = keep existing/default. */
+    val recordingIntervalMinutes: Long? = null,
 ) {
     companion object {
         const val FORMAT = 1
@@ -65,6 +67,7 @@ class DataTransfer(
     private val descriptions: RoomDescriptionStore,
     private val view: ViewSettings,
     private val logins: LoginStore,
+    private val recordingIntervalMinutes: () -> Long = { de.cplagens.pureheat.data.PollingPolicy.DEFAULT_ACTIVE_MINUTES },
 ) {
     private val json = Json { ignoreUnknownKeys = true; prettyPrint = true; encodeDefaults = true }
 
@@ -82,7 +85,7 @@ class DataTransfer(
                 fun line(s: String) = writer.write(s + "\n")
 
                 entry(README) { writer.write(readme(now, appVersion)) }
-                entry(SETTINGS) { writer.write(json.encodeToString(SettingsBackup.serializer(), settings(now, appVersion, language))) }
+                entry(SETTINGS) { writer.write(json.encodeToString(SettingsBackup.serializer(), settings(now, appVersion, language, recordingIntervalMinutes()))) }
                 entry(ROOM_NAMES) {
                     line(Csv.ROOM_NAMES)
                     roomLabels.forEach { (id, label) -> line(Csv.roomName(id, label)) }
@@ -174,7 +177,7 @@ class DataTransfer(
         }
     }
 
-    private suspend fun settings(now: Long, appVersion: String, language: String) = SettingsBackup(
+    private suspend fun settings(now: Long, appVersion: String, language: String, recordingIntervalMinutes: Long) = SettingsBackup(
         exportedAt = now,
         appVersion = appVersion,
         language = language,
@@ -183,6 +186,7 @@ class DataTransfer(
         roomDescriptions = descriptions.all.value,
         haMapping = logins.haMapping(),
         comfort = ComfortBackup.fromEntities(dao.allComfortDays(), dao.allComfortWindows()),
+        recordingIntervalMinutes = recordingIntervalMinutes,
     )
 
     private suspend inline fun slices(first: Long, now: Long, block: suspend (Long, Long) -> Unit) {

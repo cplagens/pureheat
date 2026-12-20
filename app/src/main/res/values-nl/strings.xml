@@ -241,7 +241,7 @@
     <string name="help_profiles_title">Verwarmingsprofielen</string>
     <string name="help_profiles_text">‘Verwarmingsprofiel ›’ toont de weekprofielen van een kamer. Tik op een dag om die te bewerken: sleep de randen van de fasen, stel begin, einde en temperatuur precies in, kopieer een dag naar andere. Voor het opslaan toont de app elke wijziging, bewaart de oude versie, slaat op en leest het profiel daarna terug ter controle. ‘Laatste opslag ongedaan maken’ herstelt de reservekopie. Er wordt niets geschreven zonder jouw bevestiging.</string>
     <string name="help_battery_title">Batterij en data</string>
-    <string name="help_battery_text">Op de achtergrond haalt de app elke 15 minuten gegevens op zolang er iets verandert, anders elke 30 minuten en ’s nachts elke 60 minuten. Elke opvraag is ongeveer 100 KB. Android kan deze taken urenlang uitstellen als de app zelden wordt geopend – stel voor een volledige geschiedenis App-info → Batterij → ‘Onbeperkt’ in.</string>
+    <string name="help_battery_text">Op de achtergrond haalt de app gegevens op met het actieve interval zolang er iets verandert; anders wacht hij twee keer zo lang en ’s nachts vier keer zo lang (standaard: 15 / 30 / 60 minuten). Elke gegevensopvraging is ongeveer 100 KB. Je kunt het actieve interval wijzigen onder Info. Android kan deze taken uren uitstellen als de app zelden wordt geopend. Kies voor een volledige geschiedenis App-info → Batterij → ‘Onbeperkt’.</string>
     <string name="help_language_title">Taal</string>
     <string name="help_language_text">De app volgt de systeemtaal. Je kunt een andere taal kiezen onder ‘Info’ of (Android 13+) in de systeeminstellingen onder ‘App-talen’.</string>
     <string name="help_privacy_title">Privacy</string>
@@ -361,6 +361,14 @@
     <string name="help_oss_title">Open source</string>
     <string name="help_oss_text">PureHeat is open source onder de Apache-licentie 2.0. Broncode, release notes en hoe je kunt bijdragen staan op GitHub; bugmeldingen en ideeën zijn daar welkom.</string>
     <string name="about_license">Open source · Apache-licentie 2.0 · © 2026 Christian Plagens</string>
+    <string name="recording_title">Achtergrondregistratie</string>
+    <string name="recording_text">Hoe vaak PureHeat gegevens ophaalt zolang er iets verandert. Als alles stabiel is, wacht de app twee keer zo lang; ’s nachts vier keer zo lang. Een hogere frequentie geeft een vollediger geschiedenis, maar kost iets meer data en batterij.</string>
+    <string name="recording_interval">Interval bij activiteit</string>
+    <string name="recording_minutes">%d min</string>
+
+
+
+
 
     <string name="data_title">Gegevens</string>
     <string name="data_text">Exporteer alle meetwaarden (CSV) en instellingen als één ZIP-bestand – bijv. naar Google Drive, per mail of als back-up voor een nieuwe telefoon. Toegangsgegevens zitten er niet in.</string>
@@ -550,7 +558,7 @@
     <string name="notif_channel_faults_desc">Als een klep of apparaat een probleem meldt</string>
     <string name="notify_title">Meldingen</string>
     <string name="notify_faults">Melding bij storingen</string>
-    <string name="notify_faults_text">Gecontroleerd tijdens het opnemen op de achtergrond (elke 15–60 minuten). Eén melding per nieuwe storing.</string>
+    <string name="notify_faults_text">Gecontroleerd tijdens de achtergrondregistratie (met het ingestelde interval). Je krijgt één melding per nieuwe storing.</string>
     <string name="notify_blocked">Meldingen voor deze app staan in Android uit.</string>
     <string name="notify_allow">Meldingen toestaan</string>
     <string name="notify_hint_title">Melding bij storingen?</string>

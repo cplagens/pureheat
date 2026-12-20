@@ -244,7 +244,7 @@
     <string name="help_profiles_title">Profili di riscaldamento</string>
     <string name="help_profiles_text">«Profilo di riscaldamento ›» mostra i profili settimanali di una stanza. Tocca un giorno per modificarlo: trascina i bordi delle fasi, imposta con precisione inizio, fine e temperatura, copia un giorno su altri. Prima di salvare l’app elenca ogni modifica, salva un backup della versione precedente, salva e rilegge il profilo per verificarlo. «Annulla l’ultimo salvataggio» ripristina il backup. Nulla viene scritto senza la tua conferma.</string>
     <string name="help_battery_title">Batteria e dati</string>
-    <string name="help_battery_text">In background l’app interroga ogni 15 minuti mentre qualcosa cambia, altrimenti ogni 30 minuti e di notte ogni 60 minuti. Ogni richiesta è di circa 100 KB. Android può ritardare queste attività di ore se l’app viene aperta raramente – per una cronologia completa imposta Info app → Batteria → «Senza restrizioni».</string>
+    <string name="help_battery_text">In background, l’app recupera i dati all’intervallo attivo finché qualcosa cambia; altrimenti attende il doppio e di notte quattro volte tanto (predefinito: 15 / 30 / 60 minuti). Ogni richiesta è di circa 100 KB. Puoi modificare l’intervallo attivo in Info. Android può ritardare queste operazioni di ore se l’app viene aperta raramente; per avere uno storico completo, vai in Info app → Batteria → «Senza restrizioni».</string>
     <string name="help_language_title">Lingua</string>
     <string name="help_language_text">L’app segue la lingua di sistema. Puoi scegliere un’altra lingua in «Info» o (Android 13+) nelle impostazioni di sistema, in «Lingue delle app».</string>
     <string name="help_privacy_title">Privacy</string>
@@ -364,6 +364,14 @@
     <string name="help_oss_title">Open source</string>
     <string name="help_oss_text">PureHeat è open source con licenza Apache 2.0. Codice sorgente, note di rilascio e come contribuire sono su GitHub; segnalazioni di bug e idee sono benvenute.</string>
     <string name="about_license">Open source · Licenza Apache 2.0 · © 2026 Christian Plagens</string>
+    <string name="recording_title">Registrazione in background</string>
+    <string name="recording_text">Frequenza con cui PureHeat recupera i dati mentre qualcosa cambia. Quando tutto è stabile, attende il doppio; di notte, quattro volte tanto. Una frequenza maggiore offre uno storico più completo, ma usa un po’ più dati e batteria.</string>
+    <string name="recording_interval">Intervallo durante l’attività</string>
+    <string name="recording_minutes">%d min</string>
+
+
+
+
 
     <string name="data_title">Dati</string>
     <string name="data_text">Esporta tutte le misure (CSV) e le impostazioni in un file ZIP – ad es. su Google Drive, via e-mail o come backup per un nuovo telefono. I dati di accesso non sono inclusi.</string>
@@ -553,7 +561,7 @@
     <string name="notif_channel_faults_desc">Quando una valvola o un dispositivo segnala un problema</string>
     <string name="notify_title">Notifiche</string>
     <string name="notify_faults">Avvisami in caso di guasto</string>
-    <string name="notify_faults_text">Controllato durante la registrazione in background (ogni 15–60 minuti). Un messaggio per ogni nuovo guasto.</string>
+    <string name="notify_faults_text">Controllato durante la registrazione in background (all’intervallo configurato). Riceverai un messaggio per ogni nuovo problema.</string>
     <string name="notify_blocked">Le notifiche di questa app sono disattivate in Android.</string>
     <string name="notify_allow">Consenti notifiche</string>
     <string name="notify_hint_title">Avvisarti in caso di guasto?</string>

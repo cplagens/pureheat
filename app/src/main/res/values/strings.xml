@@ -95,7 +95,7 @@
 
     <!-- Battery hint -->
     <string name="battery_title">Avoid gaps in the history</string>
-    <string name="battery_text">Android slows down the background recording because the app is rarely opened – this leaves gaps of several hours. Fix: App info → Battery → “Unrestricted”. PureHeat still only fetches every 15–60 minutes.</string>
+    <string name="battery_text">Android slows down the background recording because the app is rarely opened – this leaves gaps of several hours. Fix: App info → Battery → “Unrestricted”. The recording interval can be changed under Info.</string>
     <string name="battery_open_settings">Open app info</string>
 
     <!-- Detail view -->
@@ -348,7 +348,7 @@
     <string name="help_profiles_title">Heating profiles</string>
     <string name="help_profiles_text">“Heating profile ›” shows the weekly profiles of a room. Tap a day to edit it: drag the edges of the phases, set start, end and temperature precisely, copy a day to others. Before saving, the app lists every change, backs up the old version, saves and then reads the profile back to check it. “Undo last save” restores the backup. Nothing is written without your confirmation.</string>
     <string name="help_battery_title">Battery and data</string>
-    <string name="help_battery_text">In the background the app fetches every 15 minutes while something is changing, otherwise every 30 minutes and every 60 minutes at night. Each fetch is about 100 KB. Android may delay these jobs for hours if the app is rarely opened – for a complete history set App info → Battery → “Unrestricted”.</string>
+    <string name="help_battery_text">In the background the app fetches at the active interval while something is changing, otherwise twice as long and at night four times as long (default: 15 / 30 / 60 minutes). Each fetch is about 100 KB. You can change the active interval under “Info”. Android may delay these jobs for hours if the app is rarely opened – for a complete history set App info → Battery → “Unrestricted”.</string>
     <string name="help_language_title">Language</string>
     <string name="help_language_text">The app follows the system language. You can choose another language under “Info” or (Android 13+) in the system settings under “App languages”.</string>
     <string name="help_privacy_title">Privacy</string>
@@ -388,6 +388,14 @@
     <string name="about_license">Open source · Apache License 2.0 · © 2026 Christian Plagens</string>
 
     <!-- Export / import -->
+    <string name="recording_title">Background recording</string>
+    <string name="recording_text">How often PureHeat fetches data while something is changing. When stable it waits twice as long, at night four times as long. More often means a more complete history but slightly more data and battery use.</string>
+    <string name="recording_interval">Interval when active</string>
+    <string name="recording_minutes">%d min</string>
+
+
+
+
     <string name="data_title">Data</string>
     <string name="data_text">Export all measurements (CSV) and settings as one ZIP file – e.g. to Google Drive, by mail or as a backup for a new phone. Access data is not included.</string>
     <string name="data_share">Export and share</string>
@@ -578,7 +586,7 @@
     <string name="notif_channel_faults_desc">When a valve or device reports a problem</string>
     <string name="notify_title">Notifications</string>
     <string name="notify_faults">Notify me about faults</string>
-    <string name="notify_faults_text">Checked during the background recording (every 15–60 minutes). You get one message per new fault.</string>
+    <string name="notify_faults_text">Checked during the background recording (at the configured interval). You get one message per new fault.</string>
     <string name="notify_blocked">Notifications are turned off for this app in Android.</string>
     <string name="notify_allow">Allow notifications</string>
     <string name="notify_hint_title">Get notified about faults?</string>

@@ -244,7 +244,7 @@
     <string name="help_profiles_title">Perfis de aquecimento</string>
     <string name="help_profiles_text">«Perfil de aquecimento ›» mostra os perfis semanais de uma divisão. Toque num dia para o editar: arraste as extremidades das fases, ajuste com precisão início, fim e temperatura, copie um dia para outros. Antes de guardar, a app lista cada alteração, faz uma cópia da versão anterior, guarda e volta a ler o perfil para o verificar. «Anular a última gravação» restaura a cópia. Nada é escrito sem a sua confirmação.</string>
     <string name="help_battery_title">Bateria e dados</string>
-    <string name="help_battery_text">Em segundo plano a app consulta a cada 15 minutos enquanto algo muda, caso contrário a cada 30 minutos e à noite a cada 60 minutos. Cada consulta tem cerca de 100 KB. O Android pode atrasar estas tarefas durante horas se a app raramente for aberta – para um histórico completo escolha Informações da app → Bateria → «Sem restrições».</string>
+    <string name="help_battery_text">Em segundo plano, a app obtém dados ao intervalo ativo enquanto houver alterações; caso contrário, aguarda o dobro do tempo e, durante a noite, quatro vezes mais (predefinição: 15 / 30 / 60 minutos). Cada consulta tem cerca de 100 KB. Pode alterar o intervalo ativo em Info. O Android pode atrasar estas tarefas durante horas se a app for aberta raramente; para um histórico completo, escolha Informações da app → Bateria → «Sem restrições».</string>
     <string name="help_language_title">Idioma</string>
     <string name="help_language_text">A app segue o idioma do sistema. Pode escolher outro idioma em «Info» ou (Android 13+) nas definições do sistema, em «Idiomas das apps».</string>
     <string name="help_privacy_title">Privacidade</string>
@@ -364,6 +364,14 @@
     <string name="help_oss_title">Código aberto</string>
     <string name="help_oss_text">O PureHeat é código aberto sob a licença Apache 2.0. O código-fonte, as notas de versão e como contribuir estão no GitHub; relatórios de erros e ideias são bem-vindos.</string>
     <string name="about_license">Código aberto · Licença Apache 2.0 · © 2026 Christian Plagens</string>
+    <string name="recording_title">Registo em segundo plano</string>
+    <string name="recording_text">Com que frequência o PureHeat obtém dados enquanto algo está a mudar. Quando tudo está estável, aguarda o dobro do tempo e, durante a noite, quatro vezes mais. Uma maior frequência proporciona um histórico mais completo, mas consome um pouco mais de dados e bateria.</string>
+    <string name="recording_interval">Intervalo quando ativo</string>
+    <string name="recording_minutes">%d min</string>
+
+
+
+
 
     <string name="data_title">Dados</string>
     <string name="data_text">Exportar todas as medições (CSV) e definições num ficheiro ZIP – p. ex. para o Google Drive, por e-mail ou como cópia para um telemóvel novo. Os dados de acesso não estão incluídos.</string>
@@ -553,7 +561,7 @@
     <string name="notif_channel_faults_desc">Quando uma válvula ou um dispositivo indica um problema</string>
     <string name="notify_title">Notificações</string>
     <string name="notify_faults">Avisar-me de avarias</string>
-    <string name="notify_faults_text">Verificado durante o registo em segundo plano (a cada 15–60 minutos). Uma mensagem por cada avaria nova.</string>
+    <string name="notify_faults_text">Verificado durante o registo em segundo plano (ao intervalo configurado). Receberá uma mensagem por cada nova falha.</string>
     <string name="notify_blocked">As notificações desta app estão desativadas no Android.</string>
     <string name="notify_allow">Permitir notificações</string>
     <string name="notify_hint_title">Ser avisado de avarias?</string>

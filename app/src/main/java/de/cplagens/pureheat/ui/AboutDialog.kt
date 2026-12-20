@@ -86,6 +86,7 @@ fun InfoScreen(
             }
         }
         item { InfoCard { LanguagePicker() } }
+        item { InfoCard { RecordingSection() } }
         item { InfoCard { NotificationSection() } }
         item {
             InfoCard {

@@ -88,7 +88,7 @@
 
     <!-- Akku-Hinweis -->
     <string name="battery_title">Lücken im Verlauf vermeiden</string>
-    <string name="battery_text">Android bremst die Hintergrund-Aufzeichnung, weil die App selten geöffnet wird – dadurch entstehen stundenlange Lücken. Abhilfe: App-Info → Akku → „Nicht eingeschränkt“. PureHeat ruft trotzdem nur alle 15–60 Minuten ab.</string>
+    <string name="battery_text">Android bremst die Hintergrund-Aufzeichnung, weil die App selten geöffnet wird – dadurch entstehen stundenlange Lücken. Abhilfe: App-Info → Akku → „Nicht eingeschränkt“. Das Aufzeichnungs-Intervall lässt sich unter Info ändern.</string>
     <string name="battery_open_settings">App-Info öffnen</string>
 
     <!-- Detailansicht -->
@@ -256,7 +256,7 @@
     <string name="help_profiles_title">Heizprofile</string>
     <string name="help_profiles_text">„Heizprofil ›“ zeigt die Wochenprofile eines Raums. Einen Tag antippen zum Bearbeiten: Ränder der Phasen ziehen, Beginn, Ende und Temperatur genau einstellen, einen Tag auf andere übertragen. Vor dem Speichern listet die App jede Änderung auf, sichert die alte Version, speichert und liest das Profil zur Kontrolle zurück. „Letzte Speicherung rückgängig“ stellt die Sicherung wieder her. Ohne deine Bestätigung wird nichts geschrieben.</string>
     <string name="help_battery_title">Akku und Daten</string>
-    <string name="help_battery_text">Im Hintergrund ruft die App alle 15 Minuten ab, solange sich etwas ändert, sonst alle 30 Minuten und nachts alle 60 Minuten. Jeder Abruf sind etwa 100 KB. Android kann diese Aufträge um Stunden verschieben, wenn die App selten geöffnet wird – für einen lückenlosen Verlauf App-Info → Akku → „Nicht eingeschränkt“ wählen.</string>
+    <string name="help_battery_text">Im Hintergrund ruft die App im aktiven Intervall ab, solange sich etwas ändert, sonst doppelt so lange und nachts viermal so lange (Standard: 15 / 30 / 60 Minuten). Jeder Abruf sind etwa 100 KB. Du kannst das aktive Intervall unter „Info“ ändern. Android kann diese Aufträge um Stunden verschieben, wenn die App selten geöffnet wird – für einen lückenlosen Verlauf App-Info → Akku → „Nicht eingeschränkt“ wählen.</string>
     <string name="help_language_title">Sprache</string>
     <string name="help_language_text">Die App folgt der Systemsprache. Eine andere Sprache lässt sich unter „Info“ wählen oder (ab Android 13) in den Systemeinstellungen unter „App-Sprachen“.</string>
     <string name="help_privacy_title">Datenschutz</string>
@@ -377,6 +377,14 @@
     <string name="help_oss_title">Open Source</string>
     <string name="help_oss_text">PureHeat ist Open Source unter der Apache-Lizenz 2.0. Quellcode, Release Notes und wie man mitmachen kann, stehen auf GitHub; Fehlermeldungen und Ideen sind dort willkommen.</string>
     <string name="about_license">Open Source · Apache-Lizenz 2.0 · © 2026 Christian Plagens</string>
+    <string name="recording_title">Hintergrund-Aufzeichnung</string>
+    <string name="recording_text">Wie oft PureHeat Daten abruft, solange sich etwas ändert. Bei stabilem Zustand wartet es doppelt so lange, nachts viermal so lange. Häufiger bedeutet einen vollständigeren Verlauf, aber etwas mehr Daten und Akkuverbrauch.</string>
+    <string name="recording_interval">Intervall bei Aktivität</string>
+    <string name="recording_minutes">%d Min.</string>
+
+
+
+
 
     <string name="data_title">Daten</string>
     <string name="data_text">Alle Messwerte (CSV) und Einstellungen als eine ZIP-Datei exportieren – z. B. nach Google Drive, per Mail oder als Sicherung für ein neues Telefon. Zugangsdaten sind nicht enthalten.</string>
@@ -566,7 +574,7 @@
     <string name="notif_channel_faults_desc">Wenn ein Ventil oder Gerät ein Problem meldet</string>
     <string name="notify_title">Benachrichtigungen</string>
     <string name="notify_faults">Bei Störungen benachrichtigen</string>
-    <string name="notify_faults_text">Geprüft bei der Aufzeichnung im Hintergrund (alle 15–60 Minuten). Du bekommst eine Meldung pro neuer Störung.</string>
+    <string name="notify_faults_text">Geprüft bei der Aufzeichnung im Hintergrund (im eingestellten Intervall). Du bekommst eine Meldung pro neuer Störung.</string>
     <string name="notify_blocked">Benachrichtigungen sind für diese App in Android ausgeschaltet.</string>
     <string name="notify_allow">Benachrichtigungen erlauben</string>
     <string name="notify_hint_title">Bei Störungen benachrichtigen?</string>

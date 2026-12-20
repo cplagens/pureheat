@@ -238,7 +238,7 @@
     <string name="help_profiles_title">供暖计划</string>
     <string name="help_profiles_text">“供暖计划 ›”显示房间的周计划。点按某天进行编辑：拖动阶段边缘，精确设置开始、结束和温度，将某天复制到其他天。保存前，应用会列出每项更改、备份旧版本、保存，然后回读计划进行核对。“撤销上次保存”会恢复备份。未经您确认不会写入任何内容。</string>
     <string name="help_battery_title">电池与数据</string>
-    <string name="help_battery_text">在后台，当有变化时应用每 15 分钟获取一次，否则每 30 分钟一次，夜间每 60 分钟一次。每次获取约 100 KB。如果应用很少打开，Android 可能会将这些任务推迟数小时 – 如需完整历史，请设置 应用信息 → 电池 → “不受限制”。</string>
+    <string name="help_battery_text">应用在后台运行时，只要检测到变化就按活动间隔获取数据；状态稳定时等待时间加倍，夜间则延长至四倍（默认：15 / 30 / 60 分钟）。每次获取约消耗 100 KB 流量。可在“信息”中更改活动间隔。如果很少打开应用，Android 可能会将这些任务延迟数小时；如需完整历史记录，请前往应用信息 → 电池 →“不受限制”。</string>
     <string name="help_language_title">语言</string>
     <string name="help_language_text">应用跟随系统语言。您可以在“信息”中或（Android 13 及以上）在系统设置的“应用语言”中选择其他语言。</string>
     <string name="help_privacy_title">隐私</string>
@@ -358,6 +358,14 @@
     <string name="help_oss_title">开源</string>
     <string name="help_oss_text">PureHeat 是基于 Apache License 2.0 的开源项目。源代码、发布说明和参与方式都在 GitHub 上；欢迎在那里提交问题和想法。</string>
     <string name="about_license">开源 · Apache License 2.0 · © 2026 Christian Plagens</string>
+    <string name="recording_title">后台记录</string>
+    <string name="recording_text">PureHeat 在检测到变化时获取数据的频率。状态稳定时，等待时间加倍；夜间延长至四倍。提高频率会让历史记录更完整，但会稍微增加流量和电池消耗。</string>
+    <string name="recording_interval">活动时的间隔</string>
+    <string name="recording_minutes">%d min</string>
+
+
+
+
 
     <string name="data_title">数据</string>
     <string name="data_text">将所有测量值（CSV）和设置导出为一个 ZIP 文件 – 例如保存到 Google 云端硬盘、通过邮件发送，或作为新手机的备份。不包含访问数据。</string>
@@ -547,7 +555,7 @@
     <string name="notif_channel_faults_desc">当阀门或设备报告问题时</string>
     <string name="notify_title">通知</string>
     <string name="notify_faults">出现故障时通知我</string>
-    <string name="notify_faults_text">在后台记录时检查（每 15–60 分钟）。每个新故障通知一次。</string>
+    <string name="notify_faults_text">在后台记录期间按设定间隔检查。每出现一个新故障，您都会收到一条通知。</string>
     <string name="notify_blocked">此应用的通知在 Android 中已关闭。</string>
     <string name="notify_allow">允许通知</string>
     <string name="notify_hint_title">出现故障时通知你？</string>

@@ -238,7 +238,7 @@
     <string name="help_profiles_title">暖房プロファイル</string>
     <string name="help_profiles_text">「暖房プロファイル ›」には部屋の週間プロファイルが表示されます。日をタップして編集します: フェーズの端をドラッグし、開始・終了・温度を正確に設定し、ある日を他の日にコピーできます。保存前にアプリはすべての変更を一覧表示し、旧バージョンをバックアップしてから保存し、プロファイルを読み戻して確認します。「最後の保存を元に戻す」でバックアップを復元します。確認なしに書き込まれることはありません。</string>
     <string name="help_battery_title">バッテリーとデータ</string>
-    <string name="help_battery_text">バックグラウンドでは、何かが変化している間は 15 分ごと、それ以外は 30 分ごと、夜間は 60 分ごとに取得します。1 回の取得は約 100 KB です。アプリをあまり開かないと Android がこれらの処理を何時間も遅らせることがあります – 完全な履歴のためには、アプリ情報 → バッテリー → 「制限なし」を設定してください。</string>
+    <string name="help_battery_text">バックグラウンドでは、変化がある間は設定されたアクティブ間隔でデータを取得し、安定しているときはその2倍の間隔、夜間は4倍の間隔で取得します（初期設定：15 / 30 / 60 分）。1回の取得量は約100 KBです。アクティブ間隔は「情報」で変更できます。アプリをあまり開かないと、Android が処理を数時間遅らせることがあります。履歴を欠けなく記録するには、アプリ情報 → バッテリー →「制限なし」に設定してください。</string>
     <string name="help_language_title">言語</string>
     <string name="help_language_text">アプリはシステムの言語に従います。「情報」または（Android 13 以降）システム設定の「アプリの言語」で別の言語を選べます。</string>
     <string name="help_privacy_title">プライバシー</string>
@@ -358,6 +358,14 @@
     <string name="help_oss_title">オープンソース</string>
     <string name="help_oss_text">PureHeat は Apache License 2.0 のオープンソースです。ソースコード、リリースノート、貢献方法は GitHub にあります。不具合の報告やアイデアを歓迎します。</string>
     <string name="about_license">オープンソース · Apache License 2.0 · © 2026 Christian Plagens</string>
+    <string name="recording_title">バックグラウンド記録</string>
+    <string name="recording_text">PureHeat が変化を検知してデータを取得する頻度です。状態が安定しているときは間隔を2倍にし、夜間は4倍にします。頻度を上げると履歴はより完全になりますが、データ通信量とバッテリー消費が少し増えます。</string>
+    <string name="recording_interval">変化があるときの間隔</string>
+    <string name="recording_minutes">%d min</string>
+
+
+
+
 
     <string name="data_title">データ</string>
     <string name="data_text">すべての測定値（CSV）と設定を 1 つの ZIP ファイルとしてエクスポートします（例: Google ドライブ、メール、新しいスマートフォン用のバックアップ）。アクセス情報は含まれません。</string>
@@ -547,7 +555,7 @@
     <string name="notif_channel_faults_desc">バルブやデバイスが問題を報告したとき</string>
     <string name="notify_title">通知</string>
     <string name="notify_faults">障害を通知する</string>
-    <string name="notify_faults_text">バックグラウンド記録の際に確認します（15〜60分ごと）。新しい障害ごとに1回通知します。</string>
+    <string name="notify_faults_text">バックグラウンド記録中に（設定した間隔で）確認します。新しい問題が見つかるたびに1件通知します。</string>
     <string name="notify_blocked">このアプリの通知は Android でオフになっています。</string>
     <string name="notify_allow">通知を許可</string>
     <string name="notify_hint_title">障害を通知しますか？</string>

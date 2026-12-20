@@ -244,7 +244,7 @@
     <string name="help_profiles_title">Programmes de chauffage</string>
     <string name="help_profiles_text">« Programme de chauffage › » affiche les programmes hebdomadaires d’une pièce. Touchez un jour pour le modifier : faites glisser les bords des phases, réglez précisément début, fin et température, copiez un jour sur d’autres. Avant l’enregistrement, l’app liste chaque modification, sauvegarde l’ancienne version, enregistre puis relit le programme pour le vérifier. « Annuler le dernier enregistrement » restaure la sauvegarde. Rien n’est écrit sans votre confirmation.</string>
     <string name="help_battery_title">Batterie et données</string>
-    <string name="help_battery_text">En arrière-plan, l’app interroge toutes les 15 minutes quand quelque chose change, sinon toutes les 30 minutes et toutes les 60 minutes la nuit. Chaque requête fait environ 100 Ko. Android peut retarder ces tâches de plusieurs heures si l’app est rarement ouverte – pour un historique complet, choisissez Infos sur l’app → Batterie → « Non restreinte ».</string>
+    <string name="help_battery_text">En arrière-plan, l’application récupère les données selon l’intervalle actif tant que quelque chose change ; sinon, elle attend deux fois plus longtemps, et quatre fois plus longtemps la nuit (par défaut : 15 / 30 / 60 minutes). Chaque récupération représente environ 100 Ko. Vous pouvez modifier l’intervalle actif dans Info. Android peut retarder ces tâches de plusieurs heures si l’application est rarement ouverte. Pour un historique complet, allez dans Infos sur l’app → Batterie → « Non restreinte ».</string>
     <string name="help_language_title">Langue</string>
     <string name="help_language_text">L’app suit la langue du système. Vous pouvez choisir une autre langue sous « Info » ou (Android 13+) dans les paramètres système, sous « Langues des applications ».</string>
     <string name="help_privacy_title">Confidentialité</string>
@@ -364,6 +364,14 @@
     <string name="help_oss_title">Open source</string>
     <string name="help_oss_text">PureHeat est open source sous licence Apache 2.0. Le code source, les notes de version et la manière de contribuer sont sur GitHub ; les rapports de bugs et les idées y sont les bienvenus.</string>
     <string name="about_license">Open source · Licence Apache 2.0 · © 2026 Christian Plagens</string>
+    <string name="recording_title">Enregistrement en arrière-plan</string>
+    <string name="recording_text">Fréquence à laquelle PureHeat récupère les données lorsque quelque chose change. Lorsque tout est stable, l’application attend deux fois plus longtemps, et quatre fois plus longtemps la nuit. Une fréquence plus élevée donne un historique plus complet, mais consomme un peu plus de données et de batterie.</string>
+    <string name="recording_interval">Intervalle en période active</string>
+    <string name="recording_minutes">%d min</string>
+
+
+
+
 
     <string name="data_title">Données</string>
     <string name="data_text">Exporter toutes les mesures (CSV) et les réglages dans un fichier ZIP – p. ex. vers Google Drive, par e-mail ou comme sauvegarde pour un nouveau téléphone. Les identifiants ne sont pas inclus.</string>
@@ -553,7 +561,7 @@
     <string name="notif_channel_faults_desc">Quand une vanne ou un appareil signale un problème</string>
     <string name="notify_title">Notifications</string>
     <string name="notify_faults">M’avertir en cas de défaut</string>
-    <string name="notify_faults_text">Vérifié lors de l’enregistrement en arrière-plan (toutes les 15 à 60 minutes). Un message par nouveau défaut.</string>
+    <string name="notify_faults_text">Vérifié lors de l’enregistrement en arrière-plan (à l’intervalle configuré). Vous recevez un message par nouveau défaut.</string>
     <string name="notify_blocked">Les notifications de cette app sont désactivées dans Android.</string>
     <string name="notify_allow">Autoriser les notifications</string>
     <string name="notify_hint_title">Être averti en cas de défaut ?</string>
