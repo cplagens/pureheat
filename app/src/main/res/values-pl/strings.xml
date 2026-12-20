@@ -358,6 +358,7 @@
     <string name="bathing_event">%1$s–%2$s · %3$d → %4$d %% RH</string>
     <string name="bathing_temp">" · %+.1f K"</string>
     <string name="room_order">Kolejność</string>
+    <string name="room_order_hide_hint">Za pomocą przełącznika ukryj na pulpicie pokoje bez ogrzewania.</string>
     <string name="room_order_title">Kolejność pomieszczeń</string>
     <string name="room_order_reset">Domyślna</string>
     <string name="move_up">W górę</string>

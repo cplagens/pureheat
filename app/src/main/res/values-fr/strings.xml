@@ -355,6 +355,7 @@
     <string name="bathing_event">%1$s–%2$s · %3$d → %4$d %% HR</string>
     <string name="bathing_temp">" · %+.1f K"</string>
     <string name="room_order">Ordre</string>
+    <string name="room_order_hide_hint">Utilisez l’interrupteur pour masquer du tableau de bord les pièces sans chauffage.</string>
     <string name="room_order_title">Ordre des pièces</string>
     <string name="room_order_reset">Par défaut</string>
     <string name="move_up">Monter</string>

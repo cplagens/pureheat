@@ -66,7 +66,9 @@ class MainActivity : AppCompatActivity() {
         setContent {
             MaterialTheme(colorScheme = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()) {
                 val ui by viewModel.ui.collectAsStateWithLifecycle()
-                val roomOrder by (application as PureHeatApp).viewSettings.roomOrder.collectAsStateWithLifecycle()
+                val viewSettings = (application as PureHeatApp).viewSettings
+                val roomOrder by viewSettings.roomOrder.collectAsStateWithLifecycle()
+                val hiddenRooms by viewSettings.hiddenRooms.collectAsStateWithLifecycle()
                 Scaffold(Modifier.fillMaxSize()) { padding ->
                     var profileRoomId by rememberSaveable { mutableStateOf<String?>(null) }
                     var historyRoomId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -130,7 +132,13 @@ class MainActivity : AppCompatActivity() {
                                     BackHandler { showOrder = false }
                                     RoomOrderScreen(
                                         rooms = RoomOrder.arrange(rooms, { it.id }, { it.label }, roomOrder),
+                                        hiddenRooms = hiddenRooms,
                                         onChange = (application as PureHeatApp).viewSettings::setRoomOrder,
+                                        onHiddenChange = (application as PureHeatApp).viewSettings::setRoomHidden,
+                                        onReset = {
+                                            val settings = (application as PureHeatApp).viewSettings
+                                            settings.replaceAll(settings.hidden.value, emptyList(), emptySet())
+                                        },
                                         onBack = { showOrder = false },
                                         modifier = screen,
                                     )
@@ -214,6 +222,7 @@ class MainActivity : AppCompatActivity() {
                                     onOpenInfo = { showInfo = true },
                                     modifier = screen,
                                     roomOrder = roomOrder,
+                                    hiddenRooms = hiddenRooms,
                                     onOpenOrder = { showOrder = true },
                                     onOpenHaMapping = { showHaMapping = true },
                                 )

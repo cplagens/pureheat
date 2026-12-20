@@ -355,6 +355,7 @@
     <string name="bathing_event">%1$s–%2$s · %3$d → %4$d %% UR</string>
     <string name="bathing_temp">" · %+.1f K"</string>
     <string name="room_order">Ordine</string>
+    <string name="room_order_hide_hint">Nascondi dalla dashboard le stanze senza riscaldamento usando l’interruttore.</string>
     <string name="room_order_title">Ordine delle stanze</string>
     <string name="room_order_reset">Predefinito</string>
     <string name="move_up">Sposta su</string>

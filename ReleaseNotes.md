@@ -25,6 +25,8 @@ Newest version on top. The version is the git tag of the release (`vX.Y.Z`, see 
   the cold air) is recognised too, if the room drops clearly and fast.
 - Open windows: if the heating ran while the window was open (≥ 15 min), the window line says how
   long – a hint that the heating profile heats into the open window.
+- Room order: rooms can be hidden from the dashboard (e.g. rooms without heaters), and the choice
+  is included in export/import.
 
 ## 2.0.0 – Home Assistant, manual mode and self check (December 2026)
 

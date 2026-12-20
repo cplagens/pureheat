@@ -39,14 +39,27 @@ class ViewSettings(context: Context) {
         _roomOrder.value = ids
     }
 
-    /** Import: replaces hidden sections and room order. */
-    fun replaceAll(hidden: Set<DetailSection>, roomOrder: List<String>) {
+    private val _hiddenRooms = MutableStateFlow(prefs.getStringSet(KEY_HIDDEN_ROOMS, emptySet()).orEmpty().filter { it.isNotEmpty() }.toSet())
+
+    /** Room ids hidden from the dashboard (e.g. rooms without heaters). */
+    val hiddenRooms: StateFlow<Set<String>> = _hiddenRooms.asStateFlow()
+
+    fun setRoomHidden(roomId: String, hidden: Boolean) {
+        val next = if (hidden) _hiddenRooms.value + roomId else _hiddenRooms.value - roomId
+        prefs.edit().putStringSet(KEY_HIDDEN_ROOMS, next).apply()
+        _hiddenRooms.value = next
+    }
+
+    /** Import: replaces hidden sections, room order and hidden rooms. */
+    fun replaceAll(hidden: Set<DetailSection>, roomOrder: List<String>, hiddenRooms: Set<String> = _hiddenRooms.value) {
         prefs.edit()
             .putStringSet(KEY_HIDDEN, hidden.map { it.name }.toSet())
             .putString(KEY_ROOM_ORDER, roomOrder.joinToString(","))
+            .putStringSet(KEY_HIDDEN_ROOMS, hiddenRooms)
             .apply()
         _hidden.value = hidden
         _roomOrder.value = roomOrder
+        _hiddenRooms.value = hiddenRooms
     }
 
     private fun load(): Set<DetailSection> =
@@ -57,5 +70,6 @@ class ViewSettings(context: Context) {
     private companion object {
         const val KEY_HIDDEN = "hidden_detail_sections"
         const val KEY_ROOM_ORDER = "room_order"
+        const val KEY_HIDDEN_ROOMS = "hidden_rooms"
     }
 }

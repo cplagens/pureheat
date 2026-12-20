@@ -368,6 +368,7 @@
     <string name="bathing_event">%1$s–%2$s · %3$d → %4$d %% rF</string>
     <string name="bathing_temp">" · %+.1f K"</string>
     <string name="room_order">Reihenfolge</string>
+    <string name="room_order_hide_hint">Blende Räume ohne Heizung über den Schalter auf der Übersicht aus.</string>
     <string name="room_order_title">Reihenfolge der Räume</string>
     <string name="room_order_reset">Standard</string>
     <string name="move_up">Nach oben</string>

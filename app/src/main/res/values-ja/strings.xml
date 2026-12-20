@@ -349,6 +349,7 @@
     <string name="bathing_event">%1$s–%2$s · 湿度 %3$d → %4$d %%</string>
     <string name="bathing_temp">" · %+.1f K"</string>
     <string name="room_order">並び順</string>
+    <string name="room_order_hide_hint">スイッチを使って、暖房器具のない部屋をダッシュボードから非表示にできます。</string>
     <string name="room_order_title">部屋の並び順</string>
     <string name="room_order_reset">既定</string>
     <string name="move_up">上へ</string>

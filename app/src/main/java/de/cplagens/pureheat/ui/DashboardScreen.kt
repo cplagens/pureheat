@@ -63,6 +63,7 @@ fun DashboardScreen(
     onOpenInfo: () -> Unit,
     modifier: Modifier = Modifier,
     roomOrder: List<String> = emptyList(),
+    hiddenRooms: Set<String> = emptySet(),
     onOpenOrder: () -> Unit = {},
     onOpenHaMapping: () -> Unit = {},
 ) {
@@ -70,6 +71,7 @@ fun DashboardScreen(
     openFault?.let { FaultDialog(it, onDismiss = { openFault = null }) }
     val faults = state.state?.faults.orEmpty()
     val rooms = RoomOrder.arrange(state.state?.rooms.orEmpty(), { it.id }, { it.label }, roomOrder)
+        .filter { it.id !in hiddenRooms }
 
     LazyColumn(
         modifier = modifier,

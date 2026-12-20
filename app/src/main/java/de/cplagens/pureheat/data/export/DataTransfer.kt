@@ -39,6 +39,8 @@ data class SettingsBackup(
     val language: String = "",
     val hiddenSections: List<String> = emptyList(),
     val roomOrder: List<String> = emptyList(),
+    /** Room ids hidden from the dashboard. */
+    val hiddenRooms: List<String> = emptyList(),
     val roomDescriptions: Map<String, RoomDescription> = emptyMap(),
     /** Home Assistant room/circuit/outside-sensor mapping (channel addresses, no URL or token). */
     val haMapping: HaMapping? = null,
@@ -166,6 +168,7 @@ class DataTransfer(
         view.replaceAll(
             hidden = s.hiddenSections.mapNotNull { name -> DetailSection.entries.firstOrNull { it.name == name } }.toSet(),
             roomOrder = s.roomOrder,
+            hiddenRooms = s.hiddenRooms.toSet(),
         )
         s.haMapping?.let(logins::restoreHaMapping)
         s.comfort?.let { comfort ->
@@ -180,6 +183,7 @@ class DataTransfer(
         language = language,
         hiddenSections = view.hidden.value.map { it.name },
         roomOrder = view.roomOrder.value,
+        hiddenRooms = view.hiddenRooms.value.toList(),
         roomDescriptions = descriptions.all.value,
         haMapping = logins.haMapping(),
         comfort = ComfortBackup.fromEntities(dao.allComfortDays(), dao.allComfortWindows()),

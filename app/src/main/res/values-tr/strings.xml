@@ -352,6 +352,7 @@
     <string name="bathing_event">%1$s–%2$s · %%%3$d → %%%4$d BN</string>
     <string name="bathing_temp">" · %+.1f K"</string>
     <string name="room_order">Sıralama</string>
+    <string name="room_order_hide_hint">Isıtıcısı olmayan odaları ana ekrandaki düğmeyi kullanarak gizleyin.</string>
     <string name="room_order_title">Odaların sırası</string>
     <string name="room_order_reset">Varsayılan</string>
     <string name="move_up">Yukarı taşı</string>
