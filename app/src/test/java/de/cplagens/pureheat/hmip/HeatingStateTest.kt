@@ -12,7 +12,7 @@ class HeatingStateTest {
     private fun circuit(ch: Int, valve: Double) = HeatingCircuit("d1", "Manifold", "FLOOR_TERMINAL_BLOCK_10", ch, null, valve, null)
 
     private fun room(id: String, valve: Double?, circuits: List<HeatingCircuit>) =
-        Room(id, id, 21.0, 21.0, null, valve, null, null, circuits)
+        Room(id, id, 21.0, 21.0, null, valve, null, null, null, circuits)
 
     @Test
     fun towelRadiatorsCountWithTheirRoomNotExtra() {

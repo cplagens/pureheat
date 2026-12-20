@@ -97,6 +97,7 @@ object HaStateMapper {
                 setPointTemperature = a.dbl("temperature"),
                 humidity = a.int("current_humidity") ?: humiditySensor(entities, r.climate),
                 valvePosition = null,
+                valveActualTemperature = null,
                 windowState = combinedWindowState(
                     r.windows.mapNotNull { windowsByKey[it]?.state } + listOfNotNull(thermostatWindow(entities, r.climate)),
                 ),

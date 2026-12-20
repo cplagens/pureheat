@@ -78,7 +78,7 @@ fun RoomDetailScreen(
     val greyBoxVersions by vm.greyBoxVersions.collectAsStateWithLifecycle()
     val probe by vm.probe.collectAsStateWithLifecycle()
     val outlook by vm.outlook.collectAsStateWithLifecycle()
-    LaunchedEffect(room.activeProfile, room.actualTemperature) { vm.loadOutlook(room) }
+    LaunchedEffect(room.activeProfile, room.actualTemperature, room.valveActualTemperature) { vm.loadOutlook(room) }
     val greyBoxActive = insight?.active?.isGreyBox == true
     var selected by rememberSaveable { mutableStateOf<Long?>(null) }
     val ctx = LocalContext.current
@@ -91,7 +91,7 @@ fun RoomDetailScreen(
     val valveColor = HeatingColor.copy(alpha = 0.5f)
     val reachColor = MaterialTheme.colorScheme.secondary
 
-    val actual = state.samples.mapNotNull { s -> s.actualTemperature?.let { s.timestamp to it } }
+    val actual = state.samples.mapNotNull { s -> s.displayActualTemperature?.let { s.timestamp to it } }
     val setPoint = state.samples.mapNotNull { s -> s.setPointTemperature?.let { s.timestamp to it } }
     val outside = state.weather.mapNotNull { w -> w.outsideTemperature?.let { w.timestamp to it } }
     val humidity = state.samples.mapNotNull { s -> s.humidity?.let { s.timestamp to it.toDouble() } }
@@ -258,7 +258,7 @@ fun RoomDetailScreen(
             }
         }
 
-        if (room.actualTemperature != null) {
+        if (room.actualTemperature != null || room.valveActualTemperature != null) {
             if (shown(DetailSection.PROPERTIES)) item { PropertiesCard(description?.properties, onOpenProperties) }
             if (shown(DetailSection.MODEL)) item { ModelCard(insight, greyBoxVersions, outlook, probe) }
             if (shown(DetailSection.PROBE)) item { ProbeCard(probe, greyBoxActive) }

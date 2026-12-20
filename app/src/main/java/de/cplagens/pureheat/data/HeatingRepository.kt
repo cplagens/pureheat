@@ -552,6 +552,7 @@ class HeatingRepository(
         setPointTemperature = setPointTemperature,
         valvePosition = if (faulty) null else circuits.mapNotNull { it.valvePosition }.maxOrNull() ?: valvePosition,
         humidity = humidity,
+        valveActualTemperature = valveActualTemperature,
     )
 
     private companion object {

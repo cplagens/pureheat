@@ -204,7 +204,7 @@ private fun RoomCard(
             }
             Text(
                 buildString {
-                    append(stringResource(R.string.room_values, room.actualTemperature.fmtTemp(), room.setPointTemperature.fmtTemp()))
+                    append(stringResource(R.string.room_values, room.displayActualTemperature.fmtTemp(), room.setPointTemperature.fmtTemp()))
                     room.humidity?.let { append(stringResource(R.string.room_humidity, it)) }
                     if (room.windowState == "OPEN") append(stringResource(R.string.room_window_contact_open))
                 },
@@ -249,7 +249,7 @@ private fun RoomCard(
                 Text(it, style = MaterialTheme.typography.bodySmall, color = muted)
             }
             // Rooms without a thermometer (towel radiators) have nothing to learn from.
-            if (room.actualTemperature != null) {
+            if (room.actualTemperature != null || room.valveActualTemperature != null) {
                 ModelTexts.activeSummary(ctx, insight)?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = muted) }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {

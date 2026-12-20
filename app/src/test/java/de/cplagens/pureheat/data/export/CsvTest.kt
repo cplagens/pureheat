@@ -16,10 +16,12 @@ import org.junit.Test
 class CsvTest {
     @Test
     fun roundTripsAllRowTypes() {
-        val room = RoomSample("room-1", 1_762_200_000_000, 21.5, 22.0, 0.35, 48)
+        val room = RoomSample("room-1", 1_762_200_000_000, 21.5, 22.0, 0.35, 48, 22.1)
         assertEquals(room, Csv.parseRoom(Csv.room(room)))
         val empty = RoomSample("room-2", 1_762_200_000_000, null, null, null, null)
         assertEquals(empty, Csv.parseRoom(Csv.room(empty)))
+        // Exports from before DB v11 have no valve temperature column.
+        assertEquals(empty, Csv.parseRoom("1762200000000,2025-11-03T20:00:00Z,room-2,,,,,"))
         val circuit = CircuitSample("dev-1", 4, 1_762_200_000_000, 1.0)
         assertEquals(circuit, Csv.parseCircuit(Csv.circuit(circuit)))
         val faulty = CircuitSample("dev-1", 3, 1_762_200_000_000, null, "ADJUSTMENT_TOO_BIG")
@@ -38,8 +40,8 @@ class CsvTest {
 
     @Test
     fun decimalPointAndReadableTime() {
-        val line = Csv.room(RoomSample("r", 0, 21.5, null, 0.5, 40))
-        assertEquals("0,1970-01-01T00:00:00Z,r,21.5,,0.5,40", line)
+        val line = Csv.room(RoomSample("r", 0, 21.5, null, 0.5, 40, 22.1))
+        assertEquals("0,1970-01-01T00:00:00Z,r,21.5,,0.5,40,22.1", line)
     }
 
     @Test

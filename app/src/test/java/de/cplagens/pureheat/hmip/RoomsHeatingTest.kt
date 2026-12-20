@@ -12,10 +12,10 @@ class RoomsHeatingTest {
     private fun circuit(open: Double) = HeatingCircuit("D", "Actuator", "FLOOR_TERMINAL_BLOCK", 1, null, open, null)
 
     private fun floor(id: String, label: String, open: Double) =
-        Room(id, label, 21.0, 21.0, null, open, null, null, listOf(circuit(open)))
+        Room(id, label, 21.0, 21.0, null, open, null, null, null, listOf(circuit(open)))
 
     private fun radiator(id: String, label: String, open: Double) =
-        Room(id, label, 21.0, 21.0, null, open, null, null, emptyList())
+        Room(id, label, 21.0, 21.0, null, open, null, null, null, emptyList())
 
     private fun count(vararg rooms: Room) = HeatingState(rooms.toList(), emptyList()).roomsHeating
 

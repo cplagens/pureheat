@@ -24,7 +24,7 @@ class SelfCheckTest {
 
     private fun circuit(ch: Int) = HeatingCircuit("fal", "Manifold", "FLOOR_TERMINAL_BLOCK_8", ch, null, 0.0, "ADAPTION_DONE")
     private fun room(id: String, circuits: List<HeatingCircuit>, mode: String = ControlMode.AUTOMATIC) =
-        Room(id, id, 21.0, 21.0, null, 0.0, null, mode, circuits)
+        Room(id, id, 21.0, 21.0, null, 0.0, null, null, mode, circuits)
 
     private fun device(label: String, rssi: Int?, last: Long = now - hour, type: String = "BRAND_WALL_MOUNTED_THERMOSTAT") =
         DeviceDiagnostics(label, label, type, rssiDevice = rssi, lastStatusUpdate = last)

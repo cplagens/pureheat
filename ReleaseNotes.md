@@ -25,6 +25,7 @@ Newest version on top. The version is the git tag of the release (`vX.Y.Z`, see 
   the cold air) is recognised too, if the room drops clearly and fast.
 - Open windows: if the heating ran while the window was open (≥ 15 min), the window line says how
   long – a hint that the heating profile heats into the open window.
+- Room history also records the temperature measured at the valve when the cloud reports it.
 
 ## 2.0.0 – Home Assistant, manual mode and self check (December 2026)
 

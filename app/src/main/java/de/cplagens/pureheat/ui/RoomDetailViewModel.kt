@@ -149,7 +149,8 @@ class RoomDetailViewModel(app: Application, private val roomId: String) : Androi
      * active model with it and the forecast. Again only when the profile or temperature changes.
      */
     fun loadOutlook(room: Room) {
-        val key = room.activeProfile to room.actualTemperature
+        val temperature = room.actualTemperature ?: room.valveActualTemperature
+        val key = room.activeProfile to temperature
         if (key == outlookFor) return
         outlookFor = key
         viewModelScope.launch {
@@ -164,7 +165,7 @@ class RoomDetailViewModel(app: Application, private val roomId: String) : Androi
     }
 
     private suspend fun buildOutlook(room: Room): RoomOutlook? {
-        val temperature = room.actualTemperature ?: return null
+        val temperature = room.actualTemperature ?: room.valveActualTemperature ?: return null
         val ref = room.profiles.firstOrNull { it.index == room.activeProfile } ?: return null
         modelsLoaded.join()
         val insight = _insight.value ?: return null

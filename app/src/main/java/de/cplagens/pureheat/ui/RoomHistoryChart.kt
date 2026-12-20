@@ -77,7 +77,7 @@ fun RoomHistoryChart(
 
     // Overview: temperatures as one connected line even across recording gaps (Android may delay
     // background jobs for hours); the detail view keeps the gaps visible.
-    val actualRuns = runs(visible, breakOnGaps = false) { it.actualTemperature }
+    val actualRuns = runs(visible, breakOnGaps = false) { it.displayActualTemperature }
     val setPointRuns = runs(visible, breakOnGaps = false) { it.setPointTemperature }
     val valveRuns = runs(visible, breakOnGaps = true) { it.valvePosition?.coerceIn(0.0, 1.0) }
     // Humidity in its own panel: % and °C don't share a scale (no second y-axis).

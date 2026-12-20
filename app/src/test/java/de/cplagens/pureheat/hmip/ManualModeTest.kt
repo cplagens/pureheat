@@ -12,7 +12,7 @@ import org.junit.Test
 
 class ManualModeTest {
     private fun room(setPoint: Double?, mode: String? = ControlMode.AUTOMATIC) =
-        Room("r", "Room", 20.0, setPoint, null, null, null, mode, emptyList(), minTemperature = 5.0, maxTemperature = 30.0)
+        Room("r", "Room", 20.0, setPoint, null, null, valveActualTemperature = null, windowState = null, controlMode = mode, circuits = emptyList(), minTemperature = 5.0, maxTemperature = 30.0)
 
     @Test
     fun normalizeKeepsTheGridAndTheLimits() {

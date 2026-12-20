@@ -53,6 +53,8 @@ data class Room(
     val humidity: Int?,
     /** Aggregated valve position reported by the group, 0.0–1.0. */
     val valvePosition: Double?,
+    /** Actual temperature measured at the valve, if the device reports it. */
+    val valveActualTemperature: Double? = null,
     val windowState: String?,
     val controlMode: String?,
     val circuits: List<HeatingCircuit>,
@@ -205,6 +207,7 @@ object HeatingStateParser {
                 setPointTemperature = group.dbl("setPointTemperature"),
                 humidity = group.int("humidity"),
                 valvePosition = group.dbl("valvePosition"),
+                valveActualTemperature = group.dbl("valveActualTemperature"),
                 windowState = group.str("windowState"),
                 controlMode = group.str("controlMode"),
                 circuits = roomCircuits.sortedBy { it.channelIndex },

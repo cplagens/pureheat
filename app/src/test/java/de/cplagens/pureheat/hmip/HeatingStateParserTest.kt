@@ -38,7 +38,7 @@ class HeatingStateParserTest {
       },
       "groups": {
         "grp-bad": { "type": "HEATING", "label": "Bad", "actualTemperature": 21.5,
-                     "setPointTemperature": 23.0, "humidity": 55, "valvePosition": 0.45, "windowState": "CLOSED",
+                     "setPointTemperature": 23.0, "humidity": 55, "valvePosition": 0.45, "valveActualTemperature": 22.1, "windowState": "CLOSED",
                      "activeProfile": "PROFILE_1", "minTemperature": 5.0, "maxTemperature": 30.0,
                      "profiles": {
                        "PROFILE_2": { "index": "PROFILE_2", "profileId": "p2", "name": "Sommer ", "enabled": true, "visible": true },
@@ -62,11 +62,13 @@ class HeatingStateParserTest {
         assertTrue(bad.isHeating)
         assertEquals(1, bad.circuits.size)
         assertEquals(0.45, bad.circuits.single().valvePosition!!, 0.0001)
+        assertEquals(22.1, bad.valveActualTemperature!!, 0.0001)
         assertEquals(55, bad.humidity)
 
         val wohnen = state.rooms.first { it.label == "Wohnzimmer" }
         assertFalse(wohnen.isHeating)
         assertEquals(null, wohnen.circuits.single().channelLabel) // blank label -> null
+        assertEquals(null, wohnen.valveActualTemperature)
 
         // Channel 4 (no group, no position) is an unused output and hidden.
         assertEquals(listOf(3), state.unassignedCircuits.map { it.channelIndex })

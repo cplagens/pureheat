@@ -17,14 +17,17 @@ import java.time.Instant
  * column. Pure Kotlin so it is unit-tested; readable by spreadsheets, pandas & co. for AI training.
  */
 object Csv {
-    const val ROOMS = "timestamp,time_utc,room_id,actual_temperature,set_point_temperature,valve_position,humidity"
+    const val ROOMS = "timestamp,time_utc,room_id,actual_temperature,set_point_temperature,valve_position,humidity,valve_actual_temperature"
     const val CIRCUITS = "timestamp,time_utc,device_id,channel_index,valve_position,valve_state"
     const val WEATHER = "timestamp,time_utc,outside_temperature,outside_vapour_g_m3"
     const val PREDICTIONS =
         "room_id,strategy,event_time,created_at,target_temperature,start_temperature,predicted_reach,model_source,evaluated_at,actual_reach,outcome"
     const val ROOM_NAMES = "room_id,label"
 
-    fun room(s: RoomSample) = line(s.timestamp, iso(s.timestamp), s.roomId, s.actualTemperature, s.setPointTemperature, s.valvePosition, s.humidity)
+    fun room(s: RoomSample) = line(
+        s.timestamp, iso(s.timestamp), s.roomId, s.actualTemperature, s.setPointTemperature,
+        s.valvePosition, s.humidity, s.valveActualTemperature,
+    )
     fun circuit(s: CircuitSample) = line(s.timestamp, iso(s.timestamp), s.deviceId, s.channelIndex, s.valvePosition, s.valveState)
     fun weather(s: WeatherSample) = line(s.timestamp, iso(s.timestamp), s.outsideTemperature, s.outsideAbsHumidity)
     fun prediction(p: PredictionEntity) = line(
@@ -41,6 +44,8 @@ object Csv {
             setPointTemperature = f[4].toDoubleOrNull(),
             valvePosition = f[5].toDoubleOrNull(),
             humidity = f[6].toIntOrNull(),
+            // The valve temperature column came with DB v11; older exports have seven columns.
+            valveActualTemperature = f.getOrNull(7)?.ifEmpty { null }?.toDoubleOrNull(),
         )
     }
 
