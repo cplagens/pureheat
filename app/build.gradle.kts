@@ -91,6 +91,7 @@ dependencies {
     ksp(libs.androidx.room.compiler)
     // On-device Gemini Nano for turning room descriptions into properties (falls back to keywords).
     implementation(libs.mlkit.genai.prompt)
+    implementation(libs.guava)
     // Voluntary "buy me a coffee" tip (data/support/CoffeeBilling).
     implementation(libs.play.billing)
     debugImplementation(libs.androidx.ui.tooling)
