@@ -722,4 +722,6 @@
     <string name="profile_change_same">Tempo di riscaldamento quasi uguale</string>
     <string name="airing_helps">Umido: arieggiare aiuta ora – l\'aria esterna è più secca.</string>
     <string name="airing_not_now">Umido: arieggiare ora serve a poco – l\'aria esterna è quasi altrettanto umida.</string>
+    <string name="problems">Problemi</string>
+    <string name="problems_none">Nessun problema attuale con il riscaldamento o i dispositivi.</string>
 </resources>

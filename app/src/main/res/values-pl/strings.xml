@@ -725,4 +725,6 @@
     <string name="profile_change_same">Czas grzania prawie bez zmian</string>
     <string name="airing_helps">Wilgotno: wietrzenie teraz pomaga – powietrze na zewnątrz jest suchsze.</string>
     <string name="airing_not_now">Wilgotno: wietrzenie teraz niewiele da – powietrze na zewnątrz jest prawie tak samo wilgotne.</string>
+    <string name="problems">Problemy</string>
+    <string name="problems_none">Brak bieżących problemów z ogrzewaniem lub urządzeniami.</string>
 </resources>

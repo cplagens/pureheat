@@ -722,4 +722,6 @@
     <string name="profile_change_same">Tempo de aquecimento quase igual</string>
     <string name="airing_helps">Húmido: arejar ajuda agora – o ar exterior está mais seco.</string>
     <string name="airing_not_now">Húmido: arejar quase não ajuda agora – o ar exterior está quase tão húmido.</string>
+    <string name="problems">Problemas</string>
+    <string name="problems_none">Não existem problemas atuais com o aquecimento ou os dispositivos.</string>
 </resources>

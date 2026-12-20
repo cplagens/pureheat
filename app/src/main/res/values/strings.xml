@@ -377,6 +377,8 @@
     <string name="bathing_event">%1$s–%2$s · %3$d → %4$d %% RH</string>
     <string name="bathing_temp">" · %+.1f K"</string>
     <string name="room_order">Order</string>
+    <string name="problems">Problems</string>
+    <string name="problems_none">No current heating or device problems.</string>
     <string name="room_order_title">Order of the rooms</string>
     <string name="room_order_reset">Default</string>
     <string name="move_up">Move up</string>

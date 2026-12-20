@@ -61,6 +61,7 @@ fun DashboardScreen(
     onOpenHistory: (roomId: String) -> Unit,
     onOpenHelp: () -> Unit,
     onOpenInfo: () -> Unit,
+    onOpenProblems: () -> Unit,
     modifier: Modifier = Modifier,
     roomOrder: List<String> = emptyList(),
     onOpenOrder: () -> Unit = {},
@@ -104,6 +105,8 @@ fun DashboardScreen(
                 TextButton(onClick = onOpenInfo, contentPadding = PaddingValues(0.dp)) { Text(stringResource(R.string.info)) }
                 Spacer(Modifier.width(16.dp))
                 TextButton(onClick = onOpenOrder, contentPadding = PaddingValues(0.dp)) { Text(stringResource(R.string.room_order)) }
+                Spacer(Modifier.width(16.dp))
+                TextButton(onClick = onOpenProblems, contentPadding = PaddingValues(0.dp)) { Text(stringResource(R.string.problems)) }
                 if (state.homeAssistant) {
                     Spacer(Modifier.width(16.dp))
                     TextButton(onClick = onOpenHaMapping, contentPadding = PaddingValues(0.dp)) { Text(stringResource(R.string.ha_mapping)) }
@@ -117,8 +120,6 @@ fun DashboardScreen(
             }
             if (state.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
             state.error?.let { Text(it.asString(), color = MaterialTheme.colorScheme.error) }
-            // Faults first: a stuck-open circuit or a dead actuator matters more than everything below.
-            FaultBanner(faults, onOpen = { openFault = it }, Modifier.padding(top = 8.dp))
             // The demo records nothing in the background.
             if (!state.demo) {
                 BatteryHint(Modifier.padding(top = 8.dp))

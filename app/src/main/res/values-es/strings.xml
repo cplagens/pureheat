@@ -722,4 +722,6 @@
     <string name="profile_change_same">Tiempo de calefacción casi igual</string>
     <string name="airing_helps">Húmedo: ventilar ayuda ahora – el aire exterior es más seco.</string>
     <string name="airing_not_now">Húmedo: ventilar apenas ayuda ahora – el aire exterior es casi igual de húmedo.</string>
+    <string name="problems">Problemas</string>
+    <string name="problems_none">No hay problemas actuales con la calefacción ni con los dispositivos.</string>
 </resources>

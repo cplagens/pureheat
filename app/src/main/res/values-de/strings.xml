@@ -368,6 +368,8 @@
     <string name="bathing_event">%1$s–%2$s · %3$d → %4$d %% rF</string>
     <string name="bathing_temp">" · %+.1f K"</string>
     <string name="room_order">Reihenfolge</string>
+    <string name="problems">Probleme</string>
+    <string name="problems_none">Derzeit keine Probleme mit Heizung oder Geräten.</string>
     <string name="room_order_title">Reihenfolge der Räume</string>
     <string name="room_order_reset">Standard</string>
     <string name="move_up">Nach oben</string>

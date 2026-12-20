@@ -722,4 +722,6 @@
     <string name="profile_change_same">Temps de chauffe à peu près identique</string>
     <string name="airing_helps">Humide : aérer aide maintenant – l\'air extérieur est plus sec.</string>
     <string name="airing_not_now">Humide : aérer aide peu maintenant – l\'air extérieur est presque aussi humide.</string>
+    <string name="problems">Problèmes</string>
+    <string name="problems_none">Aucun problème actuel avec le chauffage ou les appareils.</string>
 </resources>

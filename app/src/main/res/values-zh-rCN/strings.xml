@@ -716,4 +716,6 @@
     <string name="profile_change_same">供暖时间大致相同</string>
     <string name="airing_helps">潮湿：现在通风有效 – 室外空气更干燥。</string>
     <string name="airing_not_now">潮湿：现在通风效果不大 – 室外空气差不多一样潮湿。</string>
+    <string name="problems">问题</string>
+    <string name="problems_none">目前供暖或设备没有问题。</string>
 </resources>

@@ -716,4 +716,6 @@
     <string name="profile_change_same">暖房時間はほぼ同じ</string>
     <string name="airing_helps">湿度高め：今の換気は効果的です – 外気の方が乾燥しています。</string>
     <string name="airing_not_now">湿度高め：今の換気はあまり効果がありません – 外気もほぼ同じくらい湿っています。</string>
+    <string name="problems">問題</string>
+    <string name="problems_none">現在、暖房またはデバイスに問題はありません。</string>
 </resources>

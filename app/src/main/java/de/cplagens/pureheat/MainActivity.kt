@@ -34,6 +34,7 @@ import de.cplagens.pureheat.ui.DashboardScreen
 import de.cplagens.pureheat.ui.HelpScreen
 import de.cplagens.pureheat.ui.SourceHelpScreen
 import de.cplagens.pureheat.ui.InfoScreen
+import de.cplagens.pureheat.ui.ProblemsScreen
 import de.cplagens.pureheat.ui.MainViewModel
 import de.cplagens.pureheat.ui.ProfileScreen
 import de.cplagens.pureheat.ui.ProfileViewModel
@@ -75,6 +76,7 @@ class MainActivity : AppCompatActivity() {
                     var showHelp by rememberSaveable { mutableStateOf(false) }
                     var showSourceHelp by rememberSaveable { mutableStateOf(false) }
                     var showInfo by rememberSaveable { mutableStateOf(false) }
+                    var showProblems by rememberSaveable { mutableStateOf(false) }
                     var showSelfCheck by rememberSaveable { mutableStateOf(false) }
                     var showOrder by rememberSaveable { mutableStateOf(false) }
                     var showHaMapping by rememberSaveable { mutableStateOf(false) }
@@ -153,6 +155,14 @@ class MainActivity : AppCompatActivity() {
                                         onOpenSelfCheck = { showSelfCheck = true },
                                     )
                                 }
+                                showProblems -> {
+                                    BackHandler { showProblems = false }
+                                    ProblemsScreen(
+                                        faults = s.state?.faults.orEmpty(),
+                                        onBack = { showProblems = false },
+                                        modifier = screen,
+                                    )
+                                }
                                 comfortRoom != null -> {
                                     BackHandler { comfortRoomId = null }
                                     // Same key as the profile screen below: the suggestion lands in its editor.
@@ -212,6 +222,7 @@ class MainActivity : AppCompatActivity() {
                                     onOpenHistory = { historyRoomId = it },
                                     onOpenHelp = { showHelp = true },
                                     onOpenInfo = { showInfo = true },
+                                    onOpenProblems = { showProblems = true },
                                     modifier = screen,
                                     roomOrder = roomOrder,
                                     onOpenOrder = { showOrder = true },

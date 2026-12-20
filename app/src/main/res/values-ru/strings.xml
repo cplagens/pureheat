@@ -725,4 +725,6 @@
     <string name="profile_change_same">Время нагрева примерно то же</string>
     <string name="airing_helps">Влажно: проветривание сейчас поможет – воздух снаружи суше.</string>
     <string name="airing_not_now">Влажно: проветривание сейчас почти не поможет – воздух снаружи почти такой же влажный.</string>
+    <string name="problems">Проблемы</string>
+    <string name="problems_none">Сейчас нет проблем с отоплением или устройствами.</string>
 </resources>

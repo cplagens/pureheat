@@ -719,4 +719,6 @@
     <string name="profile_change_same">Isıtma süresi hemen hemen aynı</string>
     <string name="airing_helps">Nemli: şimdi havalandırmak işe yarar – dış hava daha kuru.</string>
     <string name="airing_not_now">Nemli: şimdi havalandırmak pek işe yaramaz – dış hava neredeyse aynı nemde.</string>
+    <string name="problems">Sorunlar</string>
+    <string name="problems_none">Isıtma veya cihazlarla ilgili mevcut sorun yok.</string>
 </resources>
