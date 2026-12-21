@@ -126,7 +126,7 @@
 
     <string name="model_title">Model pomieszczenia</string>
     <string name="model_computing">Obliczanie …</string>
-    <string name="model_learning">Model jeszcze się uczy (zawór otwarty %1$d/%2$d, zawór zamknięty %3$d/%4$d użytecznych faz)</string>
+    <string name="model_learning">Model pomieszczenia jeszcze się uczy (zawór otwarty %1$d/%2$d, zamknięty %3$d/%4$d użytecznych faz)</string>
     <string name="model_no_setback">Nie wykryto obniżenia w profilu grzewczym.</string>
     <string name="model_in_about">w ok. %s</string>
     <string name="model_unreachable">nieosiągalne przy %1$.0f °C na zewnątrz (%2$.1f °C)</string>
@@ -137,10 +137,10 @@
     <string name="model_phases">Użyteczne fazy: zawór otwarty %1$d, zawór zamknięty %2$d</string>
     <string name="model_spread">" · rozrzut k: ±%d %%"</string>
     <plurals name="model_windows_excluded">
-        <item quantity="one">" · %d× wykryto otwarte okno, pominięte w nauce"</item>
-        <item quantity="few">" · %d× wykryto otwarte okno, pominięte w nauce"</item>
-        <item quantity="many">" · %d× wykryto otwarte okno, pominięte w nauce"</item>
-        <item quantity="other">" · %d× wykryto otwarte okno, pominięte w nauce"</item>
+        <item quantity="one">" · %d× wykryto otwarte okno, pominięto przy uczeniu"</item>
+        <item quantity="few">" · %d× wykryto otwarte okno, pominięto przy uczeniu"</item>
+        <item quantity="many">" · %d× wykryto otwarte okno, pominięto przy uczeniu"</item>
+        <item quantity="other">" · %d× wykryto otwarte okno, pominięto przy uczeniu"</item>
     </plurals>
     <string name="model_levels">Temperatura obniżona/komfortowa (z wartości zadanych z ostatnich 7 dni): %1$.1f / %2$.1f °C</string>
     <string name="model_explanation">Model zakłada, że pomieszczenie nagrzewa się równomiernie przy otwartym zaworze i stygnie w kierunku temperatury zewnętrznej przy zamkniętym zaworze. Im więcej dni o różnej pogodzie, tym jest dokładniejszy.</string>
@@ -149,7 +149,7 @@
     <string name="probe_explanation">Raz dziennie aplikacja przewiduje na podstawie aktywnego profilu, modelu pomieszczenia i prognozy pogody, kiedy każde nagrzewanie osiągnie wartość zadaną, a potem porównuje to z pomiarem. W ogrzewaniu nic nie jest zmieniane. Okresy z otwartym oknem lub ręczną zmianą się nie liczą.</string>
     <string name="probe_none">Brak prognoz – pierwsze powstaną przy następnym dziennym przebiegu.</string>
     <string name="probe_ready">Wystarczająco dokładne: dla tego pomieszczenia można zaproponować optymalne sterowanie.</string>
-    <string name="probe_not_ready">Optymalne sterowanie jest proponowane po 14 dniach z ≥ 80 % na czas i ≤ 30 min średniego odchylenia.</string>
+    <string name="probe_not_ready">Optymalne sterowanie jest proponowane po 14 dniach z co najmniej 80 % trafień na czas i średnim odchyleniem ≤ 30 min.</string>
     <string name="probe_delta">" (%+d min)"</string>
     <string name="probe_not_reached">nieosiągnięte</string>
     <string name="probe_prior">" · wartości startowe"</string>
@@ -168,7 +168,7 @@
     <string name="profile_week_hint">Tydzień – dotknij dnia, aby go edytować</string>
     <string name="profile_day_unreadable">nieczytelny</string>
     <string name="profile_rate">Z historii: to pomieszczenie nagrzewa się zwykle o ok. %.2f °C na godzinę.</string>
-    <string name="profile_rate_unknown">Gdy zapisze się wystarczająco historii, aplikacja pokaże tutaj, jak szybko nagrzewa się pomieszczenie.</string>
+    <string name="profile_rate_unknown">Po zebraniu wystarczającej historii aplikacja pokaże tutaj, jak szybko nagrzewa się pomieszczenie.</string>
     <string name="profile_optimum_tip">Wskazówka: z „Optimum Start/Stop” w aplikacji Homematic IP system sam uczy się czasu wstępnego nagrzewania.</string>
     <string name="profile_undo">Cofnij ostatni zapis</string>
     <string name="profile_saved">Zapisano i sprawdzono.</string>
@@ -200,7 +200,7 @@
 
     <string name="about_text">Pokazuje, który obieg ogrzewania podłogowego jest teraz otwarty, zapisuje historię, uczy się zachowania każdego pomieszczenia i ułatwia edycję profili grzewczych. Za darmo, bez reklam, bez śledzenia. Nieoficjalny projekt, niezwiązany z eQ-3.</string>
     <string name="support_text">Jeśli aplikacja Ci się podoba, dobrowolne wsparcie jest zawsze mile widziane. Nigdy nie jest wymagane i niczego nie odblokowuje.</string>
-    <string name="source_code">Kod źródłowy na GitHub</string>
+    <string name="source_code">Kod źródłowy na GitHubie</string>
 
     <string name="err_unknown_host">Serwer %s jest nieosiągalny. Sprawdź połączenie z internetem i spróbuj ponownie.</string>
     <string name="err_unknown_host_cloud">Serwer chmury jest nieosiągalny. Sprawdź połączenie z internetem i spróbuj ponownie.</string>
@@ -233,17 +233,17 @@
     <string name="help_start_title">Pierwsze kroki</string>
     <string name="help_start_text">Wpisz SGTIN z etykiety pod spodem access pointa (i PIN, jeśli go ustawiono). Na prośbę naciśnij niebieski przycisk na access poincie. Token dostępu jest zapisywany tylko na tym telefonie.</string>
     <string name="help_overview_title">Przegląd</string>
-    <string name="help_overview_text">Jedna karta na pomieszczenie: temperatura rzeczywista i zadana, wilgotność oraz otwarcie każdego zaworu (obiegu). Grzejniki łazienkowe z głowicą termostatyczną pojawiają się jako osobne pomieszczenia bez czujnika temperatury. Gdy aplikacja jest otwarta, przegląd odświeża się co 5 minut; „Odśwież” pobiera od razu.</string>
+    <string name="help_overview_text">Jedna karta na pomieszczenie: temperatura rzeczywista i zadana, wilgotność oraz otwarcie każdego zaworu (obiegu). Grzejniki łazienkowe z głowicą termostatyczną pojawiają się jako osobne pomieszczenia bez czujnika temperatury. Gdy aplikacja jest otwarta, przegląd odświeża się co 5 minut; „Odśwież” pobiera dane od razu.</string>
     <string name="help_valve_title">„Zawór otwarty” to nie „grzeje”</string>
     <string name="help_valve_text">System wie tylko, jak bardzo zawór jest otwarty, a nie czy ciepła woda naprawdę płynie. Zablokowany trzpień zaworu, zimne zasilanie z kotła lub powietrze w obiegu wyglądają jak „zawór otwarty”. Jeśli zawór jest otwarty godzinami, a pomieszczenie się nie nagrzewa, aplikacja pokazuje ostrzeżenie – sprawdź wtedy obieg na rozdzielaczu.</string>
     <string name="help_chart_title">Wykres historii</string>
     <string name="help_chart_text">Mały wykres pokazuje ostatnie 24 godziny: temperaturę rzeczywistą (linia), zadaną (przerywana), otwarcie zaworu (obszar pod spodem) i wilgotność (osobny panel – % i °C nie mają wspólnej skali). Etykiety nad wykresem pokazują, kiedy otwarto lub zamknięto okno i kiedy zmieniła się wartość zadana (zaokrąglone do 15 minut). Dotknij wykresu lub „Historia ›”, aby zobaczyć wszystkie dane do 60 dni, z temperaturą zewnętrzną, każdym kanałem i dokładnymi wartościami w dowolnym momencie. Na górze przeglądu widać temperaturę zewnętrzną i prognozę na następne 24 godziny.</string>
     <string name="help_window_title">Wykrywanie otwartego okna</string>
-    <string name="help_window_text">Bez czujników okiennych aplikacja rozpoznaje otwarte okno po temperaturze: szybki spadek przy zamkniętym zaworze. Ponowny wzrost liczy się jako „zamknięte” – podczas grzania tylko wyraźny wzrost lub powrót wilgotności. Jeśli pokój wkrótce znów spadnie poniżej swojego minimum, okno było nadal otwarte. Wykrywanie działa najlepiej przy gęstym zapisie (zob. „Bateria”).</string>
+    <string name="help_window_text">Bez czujników okiennych aplikacja rozpoznaje otwarte okno po temperaturze: szybki spadek przy zamkniętym zaworze. Ponowny wzrost liczy się jako „zamknięte” – podczas grzania tylko wyraźny wzrost lub powrót wilgotności. Jeśli temperatura w pomieszczeniu wkrótce znów spadnie poniżej dotychczasowego minimum, okno było nadal otwarte. Wykrywanie działa najlepiej przy częstych zapisach (zob. „Bateria”).</string>
     <string name="help_model_title">Model pomieszczenia i prognozy</string>
     <string name="help_model_text">Z zapisanych faz aplikacja uczy się dla każdego pomieszczenia, jak szybko traci ciepło (k), jak mocno ogrzewa je podłogówka (P) i ile czasu wylewka potrzebuje na reakcję (czas martwy). Na tej podstawie przewiduje, ile czasu pomieszczenie potrzebuje od temperatury obniżonej do komfortowej i z powrotem przy aktualnej temperaturze zewnętrznej. Okresy z otwartym oknem są pomijane. Dopóki faz jest za mało, pokazuje „jeszcze się uczy”.</string>
     <string name="help_probe_title">Próba</string>
-    <string name="help_probe_text">Zanim aplikacja kiedykolwiek będzie mogła sterować ogrzewaniem, musi udowodnić, że jej prognozy są trafne. Raz dziennie przewiduje dla każdego pomieszczenia, kiedy kolejne nagrzewania aktywnego profilu osiągną wartość zadaną, a potem sprawdza to z pomiarem. Widok szczegółów pokazuje skuteczność. Dopiero po 14 dniach z co najmniej 80 % na czas proponowane jest optymalne sterowanie – i to Ty je włączasz.</string>
+    <string name="help_probe_text">Zanim aplikacja kiedykolwiek będzie mogła sterować ogrzewaniem, musi udowodnić, że jej prognozy są trafne. Raz dziennie przewiduje dla każdego pomieszczenia, kiedy kolejne nagrzewania aktywnego profilu osiągną wartość zadaną, a potem porównuje to z pomiarem. Widok szczegółów pokazuje skuteczność. Dopiero po 14 dniach z co najmniej 80 % na czas proponowane jest optymalne sterowanie – i to Ty je włączasz.</string>
     <string name="help_profiles_title">Profile grzewcze</string>
     <string name="help_profiles_text">„Profil grzewczy ›” pokazuje profile tygodniowe pomieszczenia. Dotknij dnia, aby go edytować: przeciągnij krawędzie faz, ustaw dokładnie początek, koniec i temperaturę, skopiuj dzień na inne. Przed zapisem aplikacja wypisuje każdą zmianę, zachowuje starą wersję, zapisuje, a potem odczytuje profil, aby go sprawdzić. „Cofnij ostatni zapis” przywraca kopię. Nic nie jest zapisywane bez Twojego potwierdzenia.</string>
     <string name="help_battery_title">Bateria i dane</string>
@@ -282,10 +282,10 @@
         <item>prysznic</item>
         <item>wanna</item>
     </string-array>
-    <string name="props_source_ai">Rozpoznano za pomocą AI na urządzeniu (Gemini Nano) – tekst nie opuszcza telefonu. Sprawdź.</string>
-    <string name="props_source_keywords">Rozpoznano po słowach kluczowych (tylko niemiecki i angielski) – to urządzenie nie ma AI na urządzeniu. Sprawdź i uzupełnij poniżej.</string>
+    <string name="props_source_ai">Rozpoznano za pomocą lokalnej AI (Gemini Nano) – tekst nie opuszcza telefonu. Sprawdź wynik.</string>
+    <string name="props_source_keywords">Rozpoznano po słowach kluczowych (tylko niemiecki i angielski) – to urządzenie nie obsługuje lokalnej AI. Sprawdź i uzupełnij poniżej.</string>
     <string name="props_source_downloading">Na razie rozpoznano po słowach kluczowych. System pobiera swój model AI; zostanie użyty następnym razem.</string>
-    <string name="props_nothing">Nic nie rozpoznano – wypełnij pola poniżej bezpośrednio.</string>
+    <string name="props_nothing">Nic nie rozpoznano – uzupełnij pola poniżej ręcznie.</string>
     <string name="props_saved">Zapisano.</string>
     <string name="props_effect">Wartości startowe modelu: strata ciepła k %1$s · moc grzania P %2$s · czas martwy %3$s. Obowiązują tylko, dopóki model nie nauczy się wystarczająco z historii.</string>
     <string name="props_value">%1$s: %2$s</string>
@@ -335,7 +335,7 @@
     <string name="usage_office">Biuro</string>
     <string name="usage_hall">Korytarz</string>
     <string name="help_props_title">Właściwości pomieszczenia</string>
-    <string name="help_props_text">W „Opisz pomieszczenie ›” w historii pomieszczenia opisujesz je własnymi słowami, wpisanymi lub podyktowanymi – np. wielkość, wysokość, ile okien i w którą stronę, szyby, ściany zewnętrzne, poddasze lub nad piwnicą, podłoga, rolety, piec, użycie jako sypialnia, uchylone okno w nocy. Na urządzeniach z AI na urządzeniu (Gemini Nano) aplikacja rozpoznaje właściwości za jej pomocą, w przeciwnym razie po słowach kluczowych; przed zapisem sprawdzasz i poprawiasz wynik. Dopóki model nie nauczy się z historii, te właściwości wyznaczają jego wartości startowe (np. wykładzina grzeje wolniej, pomieszczenie na poddaszu szybciej traci ciepło). Później okna na południe pomogą uwzględnić nasłonecznienie.</string>
+    <string name="help_props_text">W „Opisz pomieszczenie ›” w historii pomieszczenia opisujesz je własnymi słowami, wpisanymi lub podyktowanymi – np. wielkość, wysokość, ile okien i w którą stronę, szyby, ściany zewnętrzne, poddasze lub nad piwnicą, podłoga, rolety, piec, użycie jako sypialnia, uchylone okno w nocy. Na urządzeniach z lokalną AI (Gemini Nano) aplikacja rozpoznaje właściwości za jej pomocą, w przeciwnym razie po słowach kluczowych; przed zapisem sprawdzasz i poprawiasz wynik. Dopóki model nie nauczy się z historii, te właściwości wyznaczają jego wartości startowe (np. wykładzina grzeje wolniej, pomieszczenie na poddaszu szybciej traci ciepło). Później okna na południe pomogą uwzględnić nasłonecznienie.</string>
 
     <string name="view_customize">Widok</string>
     <string name="view_title">Pokazuj w widoku pomieszczenia</string>
@@ -363,9 +363,9 @@
     <string name="move_up">W górę</string>
     <string name="move_down">W dół</string>
     <string name="help_bathing_title">Prysznic i kąpiel</string>
-    <string name="help_bathing_text">W pomieszczeniach opisanych jako łazienka albo z prysznicem lub wanną aplikacja rozpoznaje prysznic i kąpiel po szybkim wzroście wilgotności (co najmniej 5 punktów procentowych w ciągu kilku minut), gdy temperatura nie spada. Te chwile są zaznaczane na wykresach i wypisywane w widoku pomieszczenia. Model je pomija, bo to ciepła woda ogrzewa pomieszczenie, nie podłogówka. Domyślnie termostaty, których nazwa zawiera nazwę pomieszczenia (np. grzejnik łazienkowy), są wyświetlane zaraz po tym pomieszczeniu; przyciskiem „Kolejność” w przeglądzie możesz sam ułożyć pomieszczenia.</string>
+    <string name="help_bathing_text">W pomieszczeniach opisanych jako łazienka albo z prysznicem lub wanną aplikacja rozpoznaje prysznic i kąpiel po szybkim wzroście wilgotności (co najmniej 5 punktów procentowych w ciągu kilku minut), gdy temperatura nie spada. Te chwile są zaznaczane na wykresach i wypisywane w widoku pomieszczenia. Model je pomija, bo to ciepła woda ogrzewa pomieszczenie, nie podłogówka. Domyślnie termostaty, których nazwa zawiera nazwę pomieszczenia (np. grzejnik łazienkowy), są wyświetlane zaraz po tym pomieszczeniu; przyciskiem „Kolejność” w przeglądzie możesz samodzielnie ułożyć pomieszczenia.</string>
     <string name="help_oss_title">Open source</string>
-    <string name="help_oss_text">PureHeat jest oprogramowaniem open source na licencji Apache 2.0. Kod źródłowy, informacje o wydaniach i sposób współpracy są na GitHub; zgłoszenia błędów i pomysły są tam mile widziane.</string>
+    <string name="help_oss_text">PureHeat jest oprogramowaniem open source na licencji Apache 2.0. Kod źródłowy, informacje o wydaniach i sposób współpracy są na GitHubie; zgłoszenia błędów i pomysły są tam mile widziane.</string>
     <string name="about_license">Open source · Licencja Apache 2.0 · © 2026 Christian Plagens</string>
 
     <string name="data_title">Dane</string>
@@ -375,7 +375,7 @@
     <string name="data_import">Importuj</string>
     <string name="data_import_q">Zaimportować dane?</string>
     <string name="data_import_text">Pomiary z pliku zostaną dodane do historii; opisy pomieszczeń, widok i język zostaną zastąpione tymi z pliku.</string>
-    <string name="data_busy">Chwileczkę … (dłużej przy długiej historii)</string>
+    <string name="data_busy">Przetwarzanie … (przy długiej historii może to potrwać)</string>
     <string name="data_exported">Eksport zapisany.</string>
     <string name="data_imported">Zaimportowano: %d pomiarów i ustawienia.</string>
     <string name="data_import_failed">To nie jest eksport PureHeat.</string>
@@ -430,7 +430,7 @@
     <string name="legend_greybox">Szara skrzynka</string>
     <string name="legend_physics">Model fizyczny</string>
     <string name="model_curve_value">%1$s %2$.1f °C</string>
-    <string name="greybox_versions_chart">Błąd w ostatnim tygodniu dla wersji (niższy = lepiej)</string>
+    <string name="greybox_versions_chart">Błąd w ostatnim tygodniu według wersji (im mniej, tym lepiej)</string>
     <string name="greybox_rmse_axis">±%.2f °C</string>
     <string name="legend_forecast">Prognoza</string>
     <string name="legend_expected_reach">Cel osiągnięty (przewidywane)</string>
@@ -438,7 +438,7 @@
     <string name="legend_model">Model</string>
     <string name="legend_uncertainty">Niepewność</string>
     <string name="model_quality_learning">Wciąż się uczy</string>
-    <string name="model_quality_fair">Średnio</string>
+    <string name="model_quality_fair">Średni</string>
     <string name="model_quality_good">Wiarygodny</string>
     <string name="model_tile_heat_up">Nagrzewanie %1$.1f → %2$.1f °C</string>
     <string name="model_tile_reaction">Reaguje po</string>
@@ -463,7 +463,7 @@
     <string name="probe_row">%1$s → %2$.1f °C · przewidywane %3$s, rzeczywiste %4$s%5$s</string>
     <string name="probe_show_all">Pokaż wszystko (%d)</string>
     <string name="probe_show_less">Pokaż mniej</string>
-    <string name="outcome_disturbed_short">nie liczone</string>
+    <string name="outcome_disturbed_short">pominięte</string>
     <string name="outcome_pending">w toku</string>
     <string name="model_tile_within_hour">&lt; 1 godz.</string>
     <!-- Comfort times (step 6) -->
@@ -483,10 +483,10 @@
     <string name="comfort_preset_workday">Dzień roboczy</string>
     <string name="comfort_preset_home_office">Praca zdalna</string>
     <string name="comfort_preset_weekend">Weekend</string>
-    <string name="comfort_take_profile">Przejmij bieżący profil ogrzewania</string>
-    <string name="comfort_from_profile_done">Przejęto z aktywnego profilu ogrzewania – dopasuj godziny i zapisz.</string>
+    <string name="comfort_take_profile">Wczytaj bieżący profil grzewczy</string>
+    <string name="comfort_from_profile_done">Wczytano z aktywnego profilu grzewczego – dopasuj godziny i zapisz.</string>
     <string name="comfort_default_week">Propozycja: szablony dzień roboczy i weekend – dopasuj i zapisz.</string>
-    <string name="comfort_no_profile">Brak aktywnego profilu ogrzewania do przejęcia.</string>
+    <string name="comfort_no_profile">Brak aktywnego profilu grzewczego do wczytania.</string>
     <string name="comfort_saved">Godziny komfortu zapisane na tym telefonie.</string>
     <string name="comfort_compare_title">Propozycja – ostatni tydzień</string>
     <string name="comfort_compare_intro">Model pomieszczenia planuje czasy grzania dla tych okien komfortu i symuluje je względem obecnego profilu przy temperaturze zewnętrznej z ostatniego tygodnia. Nic nie jest zapisywane w ogrzewaniu.</string>
@@ -498,7 +498,7 @@
     <string name="comfort_compare_changed">Dni zmienione przez propozycję: %1$d z 7</string>
     <string name="comfort_compare_unreachable">Okna komfortu nieosiągalne na czas: %1$d</string>
     <string name="comfort_compare_outside_estimated">W ostatnim tygodniu nie zapisano temperatury zewnętrznej – przyjęto %1$.0f °C.</string>
-    <string name="comfort_compare_no_profile">Brak aktywnego profilu grzania do porównania.</string>
+    <string name="comfort_compare_no_profile">Brak aktywnego profilu grzewczego do porównania.</string>
     <string name="comfort_compare_no_model">Brak jeszcze modelu pomieszczenia – porównanie go wymaga.</string>
     <string name="comfort_compare_no_windows">Dodaj okna komfortu, aby zobaczyć propozycję.</string>
     <string name="comfort_apply">Otwórz w edytorze profilu</string>
@@ -512,38 +512,38 @@
     <string name="fault_causes_heading">Prawdopodobne przyczyny</string>
     <string name="fault_steps_heading">Jak to naprawić</string>
     <string name="fault_code">Kod techniczny: %1$s</string>
-    <string name="fault_too_big_title">Siłownik nie siedzi na zaworze</string>
+    <string name="fault_too_big_title">Siłownik nie jest osadzony na zaworze</string>
     <string name="fault_too_big_meaning">Podczas adaptacji siłownik zmierzył zbyt duży skok – nie naciska na trzpień zaworu. Zawór nie może się wtedy zamknąć: obieg grzeje cały czas, choć aplikacja pokazuje zawór jako zamknięty albo bez wartości. Typowy objaw: w pomieszczeniu jest stale za ciepło.</string>
     <string name="fault_too_big_causes">• Siłownik nie do końca zatrzaśnięty na adapterze\n• Brak adaptera, luźny lub niepasujący do rozdzielacza\n• Siłownik zdjęty podczas prac przy rozdzielaczu</string>
-    <string name="fault_too_big_steps">1. Zdejmij siłownik z zaworu.\n2. Sprawdź, czy adapter pasuje do rozdzielacza i jest dokręcony ręcznie.\n3. Załóż siłownik prosto na adapter, aż słyszalnie się zatrzaśnie.\n4. Uruchom adaptację ponownie: odłącz i podłącz kabel siłownika w regulatorze albo na chwilę odłącz zasilanie regulatora (patrz instrukcja). Trwa to kilka minut.\n5. Stuknij „Odśwież” – komunikat powinien zniknąć.</string>
+    <string name="fault_too_big_steps">1. Zdejmij siłownik z zaworu.\n2. Sprawdź, czy adapter pasuje do rozdzielacza i jest dokręcony ręcznie.\n3. Załóż siłownik prosto na adapter, aż zatrzaśnie się z kliknięciem.\n4. Uruchom adaptację ponownie: odłącz i podłącz kabel siłownika w regulatorze albo na chwilę odłącz zasilanie regulatora (patrz instrukcja). Trwa to kilka minut.\n5. Stuknij „Odśwież” – komunikat powinien zniknąć.</string>
     <string name="fault_too_small_title">Zawór prawie się nie rusza</string>
     <string name="fault_too_small_meaning">Siłownik ledwo poruszył trzpieniem. Obieg pozostaje zamknięty albo otwiera się tylko trochę – w pomieszczeniu jest zimno, choć zawór wydaje się otwarty.</string>
     <string name="fault_too_small_causes">• Zablokowany trzpień zaworu (częste po lecie)\n• Adapter za ciasny lub niepasujący\n• Do tego kanału nie podłączono siłownika</string>
-    <string name="fault_too_small_steps">1. Zdejmij siłownik.\n2. Wciśnij trzpień ręcznie kilka razy, aż będzie się swobodnie poruszał i wracał.\n3. Sprawdź adapter i załóż siłownik z powrotem, aż się zatrzaśnie.\n4. Uruchom adaptację ponownie (podłącz kabel na nowo lub na chwilę odłącz zasilanie regulatora).\n5. Stuknij „Odśwież”.</string>
+    <string name="fault_too_small_steps">1. Zdejmij siłownik.\n2. Wciśnij trzpień ręcznie kilka razy, aż będzie się swobodnie poruszał i wracał.\n3. Sprawdź adapter i załóż siłownik z powrotem, aż się zatrzaśnie.\n4. Uruchom adaptację ponownie (ponownie podłącz kabel siłownika lub na chwilę odłącz zasilanie regulatora).\n5. Stuknij „Odśwież”.</string>
     <string name="fault_too_tight_title">Zawór chodzi ciężko</string>
     <string name="fault_too_tight_meaning">Trzpień porusza się zbyt ciężko; siłownik nie może go niezawodnie ustawić. W pomieszczeniu może być za ciepło lub za zimno.</string>
     <string name="fault_too_tight_causes">• Trzpień zablokowany lub zabrudzony\n• Adapter dokręcony za mocno</string>
-    <string name="fault_too_tight_steps">1. Zdejmij siłownik.\n2. Poruszaj trzpieniem ręcznie kilka razy, aż będzie chodził lekko.\n3. Dokręć adapter tylko ręcznie i załóż siłownik z powrotem.\n4. Uruchom adaptację ponownie (podłącz kabel na nowo).\n5. Jeśli się powtórzy: poproś instalatora o sprawdzenie wkładki zaworu.</string>
+    <string name="fault_too_tight_steps">1. Zdejmij siłownik.\n2. Poruszaj trzpieniem ręcznie kilka razy, aż będzie chodził lekko.\n3. Dokręć adapter tylko ręcznie i załóż siłownik z powrotem.\n4. Uruchom adaptację ponownie (ponownie podłącz kabel siłownika).\n5. Jeśli się powtórzy: poproś instalatora o sprawdzenie wkładki zaworu.</string>
     <string name="fault_position_title">Nie osiągnięto pozycji zaworu</string>
     <string name="fault_position_meaning">Siłownik nie osiąga żądanej pozycji. Obieg może utknąć otwarty lub zamknięty.</string>
     <string name="fault_position_causes">• Siłownik źle osadzony\n• Zablokowany trzpień zaworu\n• Uszkodzony siłownik</string>
-    <string name="fault_position_steps">1. Sprawdź, czy siłownik mocno siedzi na zaworze.\n2. Zdejmij go, sprawdź, czy trzpień porusza się swobodnie, załóż go z powrotem.\n3. Uruchom adaptację ponownie (podłącz kabel na nowo).\n4. Jeśli błąd zostaje: sprawdź siłownik na innym kanale – zobaczysz, czy przyczyną jest siłownik, czy zawór.</string>
+    <string name="fault_position_steps">1. Sprawdź, czy siłownik jest pewnie osadzony na zaworze.\n2. Zdejmij go, sprawdź, czy trzpień porusza się swobodnie, załóż go z powrotem.\n3. Uruchom adaptację ponownie (ponownie podłącz kabel siłownika).\n4. Jeśli błąd zostaje: sprawdź siłownik na innym kanale – zobaczysz, czy przyczyną jest siłownik, czy zawór.</string>
     <string name="fault_adapting_title">Trwa adaptacja zaworu</string>
-    <string name="fault_adapting_meaning">Siłownik uczy się skoku zaworu (po montażu lub zaniku zasilania). Trwa to kilka minut; w tym czasie obieg nie reguluje.</string>
+    <string name="fault_adapting_meaning">Siłownik uczy się skoku zaworu (po montażu lub zaniku zasilania). Trwa to kilka minut; w tym czasie obieg nie jest regulowany.</string>
     <string name="fault_adapting_causes">• Siłownik właśnie zamontowany lub podłączony\n• Zanik zasilania regulatora</string>
-    <string name="fault_adapting_steps">1. Odczekaj kilka minut i stuknij „Odśwież”.\n2. Jeśli po godzinie się nie zakończy: sprawdź, czy siłownik dobrze siedzi na zaworze.</string>
+    <string name="fault_adapting_steps">1. Odczekaj kilka minut i stuknij „Odśwież”.\n2. Jeśli po godzinie się nie zakończy: sprawdź, czy siłownik jest prawidłowo osadzony na zaworze.</string>
     <string name="fault_unknown_title">Nieznany stan zaworu</string>
-    <string name="fault_unknown_meaning">Siłownik zgłasza stan, którego ta aplikacja nie zna (kod poniżej). Obieg może nie regulować poprawnie.</string>
+    <string name="fault_unknown_meaning">Siłownik zgłasza stan, którego ta aplikacja nie zna (kod poniżej). Obieg może nie być regulowany prawidłowo.</string>
     <string name="fault_unknown_causes">• Siłownik źle osadzony lub niepodłączony\n• Nowy stan po aktualizacji oprogramowania</string>
-    <string name="fault_unknown_steps">1. Sprawdź, czy siłownik mocno siedzi na zaworze.\n2. Zobacz urządzenie w oficjalnej aplikacji.\n3. Jeśli stan się utrzymuje: uruchom adaptację ponownie (podłącz kabel na nowo).</string>
+    <string name="fault_unknown_steps">1. Sprawdź, czy siłownik jest pewnie osadzony na zaworze.\n2. Zobacz urządzenie w oficjalnej aplikacji.\n3. Jeśli stan się utrzymuje: uruchom adaptację ponownie (ponownie podłącz kabel siłownika).</string>
     <string name="fault_emergency_title">Tryb awaryjny</string>
-    <string name="fault_emergency_meaning">Regulator stracił kontakt z termostatem pomieszczenia i prowadzi obieg ze stałą wartością awaryjną. Pomieszczenie nie jest regulowane do zadanej temperatury.</string>
+    <string name="fault_emergency_meaning">Regulator stracił kontakt z termostatem pomieszczenia i steruje obiegiem ze stałą wartością awaryjną. Pomieszczenie nie jest regulowane do zadanej temperatury.</string>
     <string name="fault_emergency_causes">• Termostat poza zasięgiem radiowym\n• Rozładowane baterie termostatu\n• Access Point offline</string>
-    <string name="fault_emergency_steps">1. Sprawdź wyświetlacz i baterie termostatu.\n2. Sprawdź w oficjalnej aplikacji, czy Access Point jest online.\n3. Przy słabym sygnale: przenieś termostat lub dodaj repeater.</string>
+    <string name="fault_emergency_steps">1. Sprawdź wyświetlacz i baterie termostatu.\n2. Sprawdź w oficjalnej aplikacji, czy Access Point jest online.\n3. Przy słabym sygnale: przenieś termostat lub dodaj wzmacniacz sygnału (repeater).</string>
     <string name="fault_unreach_title">Urządzenie nieosiągalne</string>
-    <string name="fault_unreach_meaning">Urządzenie nie odpowiada Access Pointowi. Jego wartości w tej aplikacji są nieaktualne, a jego obiegi mogą nie regulować.</string>
+    <string name="fault_unreach_meaning">Urządzenie nie odpowiada Access Pointowi. Jego wartości w tej aplikacji są nieaktualne, a jego obiegi mogą nie być regulowane.</string>
     <string name="fault_unreach_causes">• Brak zasilania (bezpiecznik, wtyczka)\n• Zbyt słaby sygnał radiowy\n• Access Point offline</string>
-    <string name="fault_unreach_steps">1. Sprawdź zasilanie (dioda stanu).\n2. Sprawdź w oficjalnej aplikacji, czy Access Point jest online.\n3. Przy słabym sygnale: dodaj repeater lub przenieś Access Point.\n4. Stuknij „Odśwież”.</string>
+    <string name="fault_unreach_steps">1. Sprawdź zasilanie (dioda stanu).\n2. Sprawdź w oficjalnej aplikacji, czy Access Point jest online.\n3. Przy słabym sygnale: dodaj wzmacniacz sygnału (repeater) lub przenieś Access Point.\n4. Stuknij „Odśwież”.</string>
     <string name="fault_battery_title">Słaba bateria</string>
     <string name="fault_battery_meaning">Baterie urządzenia są prawie rozładowane. Wkrótce przestanie nadawać, a pomieszczenie nie będzie regulowane.</string>
     <string name="fault_battery_causes">• Zużyte baterie</string>
@@ -551,7 +551,7 @@
     <string name="fault_device_title">Usterka urządzenia</string>
     <string name="fault_device_meaning">Urządzenie zgłasza problem wewnętrzny (kod poniżej). Obiegi, którymi steruje, mogą działać nieprawidłowo.</string>
     <string name="fault_device_causes">• Przegrzanie (brak powietrza wokół urządzenia)\n• Zbyt niskie napięcie lub zanik zasilania\n• Przeciążenie lub błąd wewnętrzny</string>
-    <string name="fault_device_steps">1. Sprawdź zasilanie i czy urządzenie ma dostęp powietrza.\n2. Wyłącz je na chwilę i włącz ponownie.\n3. Jeśli błąd zostaje: skontaktuj się z pomocą techniczną producenta.</string>
+    <string name="fault_device_steps">1. Sprawdź zasilanie i czy wokół urządzenia jest swobodny przepływ powietrza.\n2. Wyłącz je na chwilę i włącz ponownie.\n3. Jeśli błąd zostaje: skontaktuj się z pomocą techniczną producenta.</string>
     <string name="notif_channel_faults">Usterki ogrzewania</string>
     <string name="notif_channel_faults_desc">Gdy zawór lub urządzenie zgłasza problem</string>
     <string name="notify_title">Powiadomienia</string>
@@ -560,7 +560,7 @@
     <string name="notify_blocked">Powiadomienia tej aplikacji są wyłączone w Androidzie.</string>
     <string name="notify_allow">Zezwól na powiadomienia</string>
     <string name="notify_hint_title">Powiadamiać o usterkach?</string>
-    <string name="notify_hint_text">PureHeat może Cię powiadomić, gdy zawór lub urządzenie zgłosi problem – np. siłownik, który nie siedzi już na zaworze.</string>
+    <string name="notify_hint_text">PureHeat może Cię powiadomić, gdy zawór lub urządzenie zgłosi problem – np. siłownik, który nie jest już osadzony na zaworze.</string>
     <string name="support_title">Wesprzyj</string>
     <string name="model_summary_night">Obniżenie do %1$.1f °C = grzać tylko poniżej tej wartości: po %2$s pokój ma jeszcze ok. %3$.1f °C · powrót do %4$.1f °C %5$s (przy %6$.0f °C na zewnątrz)</string>
     <string name="model_summary_night_forecast">Obniżenie do %1$.1f °C = grzać tylko poniżej tej wartości: po %2$s pokój ma jeszcze ok. %3$.1f °C · powrót do %4$.1f °C %5$s (prognoza %6$.0f °C na zewnątrz)</string>
@@ -570,20 +570,20 @@
     <string name="fault_handbook_title">Poradnik usterek</string>
     <string name="fault_handbook_intro">Co aplikacja wykrywa w ogrzewaniu podłogowym i jego urządzeniach oraz co wtedy zrobić. Dotknij pozycji.</string>
     <string name="manual_title">Tryb</string>
-    <string name="manual_auto_state">Automatyczny: według profilu ogrzewania.</string>
-    <string name="manual_state">Ręczny: stałe %.1f °C – profil ogrzewania wstrzymany.</string>
+    <string name="manual_auto_state">Automatyczny: według profilu grzewczego.</string>
+    <string name="manual_state">Ręczny: stałe %.1f °C – profil grzewczy wstrzymany.</string>
     <string name="manual_eco_state">Tryb eko/nieobecności (ustawiony w oficjalnej aplikacji).</string>
     <string name="manual_set">Tryb ręczny…</string>
     <string name="manual_change">Zmień temperaturę…</string>
     <string name="manual_back">Wróć do profilu</string>
     <string name="manual_dialog_title">Tryb ręczny: %s</string>
-    <string name="manual_dialog_text">Pokój utrzymuje tę temperaturę, dopóki nie wrócisz do profilu. Profil ogrzewania zostaje, jest tylko wstrzymany.</string>
+    <string name="manual_dialog_text">Pokój utrzymuje tę temperaturę, dopóki nie wrócisz do profilu. Profil grzewczy zostaje, jest tylko wstrzymany.</string>
     <string name="manual_temperature">Temperatura</string>
     <string name="manual_confirm">Ustaw %.1f °C</string>
-    <string name="manual_back_q">Wrócić do profilu ogrzewania?</string>
+    <string name="manual_back_q">Wrócić do profilu grzewczego?</string>
     <string name="manual_back_text">Pokój „%s” będzie znów grzany według aktywnego profilu tygodniowego.</string>
     <string name="manual_now">Tryb ręczny: %.1f °C.</string>
-    <string name="manual_back_done">Pokój znów działa według profilu ogrzewania.</string>
+    <string name="manual_back_done">Pokój znów działa według profilu grzewczego.</string>
     <string name="manual_badge">Ręcznie %.1f °C</string>
     <string name="ctx_manual_mode">Nie udało się zmienić trybu</string>
     <string name="err_manual_not_stored">Chmura nie przyjęła trybu. Odśwież i sprawdź w oficjalnej aplikacji.</string>
@@ -604,8 +604,8 @@
     <string name="selfcheck_group_recording">Zapis</string>
     <string name="selfcheck_group_settings">Ustawienia</string>
     <string name="selfcheck_group_model">Model pomieszczenia</string>
-    <string name="check_ap_connected">Punkt dostępowy jest połączony z chmurą</string>
-    <string name="check_ap_offline">Punkt dostępowy jest offline</string>
+    <string name="check_ap_connected">Access Point jest połączony z chmurą</string>
+    <string name="check_ap_offline">Access Point jest offline</string>
     <string name="check_duty_cycle">Wykorzystany czas nadawania: %d %%</string>
     <string name="check_carrier_sense">Kanał radiowy zajęty: %d %%</string>
     <string name="check_signal_all_good">Wszystkie urządzenia mają dobry sygnał (najsłabszy %d dBm)</string>
@@ -613,17 +613,17 @@
     <string name="check_devices_all_good">Wszystkie urządzenia (%d) zgłaszają się regularnie</string>
     <string name="check_device_unreachable">Nieosiągalne</string>
     <string name="check_device_silent">Brak zgłoszenia od %d h</string>
-    <string name="check_firmware_update">Dostępna aktualizacja firmware</string>
+    <string name="check_firmware_update">Dostępna aktualizacja oprogramowania (firmware)</string>
     <string name="check_config_pending">Ustawienia jeszcze nie przesłane do urządzenia</string>
     <string name="check_circuits_all_good">Wszystkie obiegi (%d) otwierają się prawidłowo</string>
     <string name="check_circuit_never_open">Kanał %2$s nie otworzył się od %1$d dni</string>
-    <string name="check_room_no_heat">Zawór otwarty %1$d h, pokój ogrzał się tylko o %2$.1f K</string>
+    <string name="check_room_no_heat">Zawór otwarty przez %1$d h, temperatura w pokoju wzrosła tylko o %2$.1f K</string>
     <string name="check_valve_protection">Ochrona zaworów: %1$d min co %2$d dni</string>
     <string name="check_recording_stopped">Brak zapisu od %d h</string>
     <string name="check_recording_none">Jeszcze nic nie zapisano</string>
     <string name="check_recording_complete">Zapis bez przerw (%d dni)</string>
     <string name="check_recording_gaps">Przerwy w zapisie: %1$d, najdłuższa %2$.1f h</string>
-    <string name="check_battery_optimized">Optymalizacja baterii jest włączona dla aplikacji</string>
+    <string name="check_battery_optimized">Optymalizacja baterii jest włączona dla tej aplikacji</string>
     <string name="check_temperature_offset">Termostat skorygowany o %+.1f K</string>
     <string name="check_minimum_valve">Zawory nigdy nie zamykają się poniżej %d %%</string>
     <string name="check_circuit_unassigned">Kanał %d nie jest przypisany do żadnego pokoju</string>
@@ -640,8 +640,8 @@
     <string name="advice_device_silent">Sprawdź baterie i sygnał; naciśnij przycisk na urządzeniu, aby je wybudzić.</string>
     <string name="advice_firmware_update">Zainstaluj aktualizację w oficjalnej aplikacji.</string>
     <string name="advice_config_pending">Naciśnij przycisk na urządzeniu lub poczekaj – urządzenia bateryjne przejmują ustawienia przy następnym kontakcie.</string>
-    <string name="advice_circuit_never_open">W porządku, jeśli pokój i tak jest ciepły (słońce, sąsiedzi). Jeśli jest za zimno: sprawdź, czy siłownik siedzi na zaworze i czy trzpień się porusza.</string>
-    <string name="advice_room_no_heat">Podłoga powinna się nagrzać w kilka godzin. Sprawdź siłownik i trzpień, przepływomierz na rozdzielaczu i czy kocioł dostarcza ciepło.</string>
+    <string name="advice_circuit_never_open">W porządku, jeśli pokój i tak jest ciepły (słońce, sąsiedzi). Jeśli jest za zimno: sprawdź, czy siłownik jest osadzony na zaworze i czy trzpień się porusza.</string>
+    <string name="advice_room_no_heat">Podłoga powinna się nagrzać w kilka godzin. Sprawdź siłownik i trzpień, czy przepływomierz na rozdzielaczu wskazuje przepływ oraz czy kocioł dostarcza ciepło.</string>
     <string name="advice_recording_stopped">Otwórz raz aplikację. Jeśli to się powtórzy, zezwól na działanie w tle i wyłącz optymalizację baterii dla PureHeat.</string>
     <string name="advice_recording_gaps">Android wstrzymuje pracę w tle w głębokim uśpieniu. Dla pełnych danych wyłącz optymalizację baterii dla PureHeat (Ustawienia › Aplikacje › PureHeat › Bateria).</string>
     <string name="advice_circuit_unassigned">Przypisz kanał do pokoju w oficjalnej aplikacji – inaczej żaden termostat nim nie steruje.</string>
@@ -656,7 +656,7 @@
     <string name="setup_ha_url_invalid">Podaj adres https – zwykły http nie jest obsługiwany.</string>
     <string name="setup_ha_no_thermostats">Nie znaleziono termostatów Homematic w Home Assistant.</string>
     <string name="setup_ha_cert_title">Nieznany certyfikat</string>
-    <string name="setup_ha_cert_text">Android nie ufa certyfikatowi tego serwera (np. samopodpisanemu). Zaufaj mu tylko, jeśli ten odcisk zgadza się z odciskiem twojego Home Assistant:</string>
+    <string name="setup_ha_cert_text">Android nie ufa certyfikatowi tego serwera (np. samopodpisanemu). Zaufaj mu tylko, jeśli ten odcisk zgadza się z odciskiem Twojego Home Assistant:</string>
     <string name="setup_ha_cert_trust">Zaufaj</string>
     <string name="setup_ha_rooms_title">Znalezione pomieszczenia</string>
     <string name="setup_ha_rooms_hint">Jedno pomieszczenie na termostat. Obiegi ogrzewania podłogowego nie są widoczne w Home Assistant – możesz przypisać je do pomieszczeń później.</string>
@@ -691,18 +691,18 @@
     <string name="err_ha_profile_not_activated">Home Assistant nie zgłosił nowego profilu na czas. Odśwież i sprawdź.</string>
     <string name="setup_ha_search">Szukaj w sieci</string>
     <string name="setup_ha_none_found">Nie znaleziono Home Assistant w tej sieci.</string>
-    <string name="setup_ha_found_guess">Adres odgadnięty z sieci – popraw go, jeśli twój port https jest inny.</string>
+    <string name="setup_ha_found_guess">Adres odgadnięty z sieci – popraw go, jeśli Twój port https jest inny.</string>
     <string name="help_source_link">Chmura czy Home Assistant? ›</string>
     <string name="help_source_title">Chmura czy Home Assistant?</string>
-    <string name="help_source_intro">PureHeat potrzebuje sposobu na odczyt twojego ogrzewania. Właściwy zależy od centrali twojego systemu Homematic IP. Możesz to później zmienić: wyloguj się i połącz w drugi sposób.</string>
+    <string name="help_source_intro">PureHeat potrzebuje sposobu na odczyt Twojego ogrzewania. Właściwy zależy od centrali Twojego systemu Homematic IP. Możesz to później zmienić: wyloguj się i połącz w drugi sposób.</string>
     <string name="help_source_cloud_text">Dla systemów z punktem dostępowym Homematic IP (HAP), którym sterujesz w oficjalnej aplikacji Homematic IP. PureHeat łączy się bezpośrednio z chmurą Homematic IP – bez dodatkowego sprzętu ani serwera, działa wszędzie z internetem. Historia zaczyna się od połączenia; model pomieszczenia potrzebuje około tygodnia danych.</string>
     <string name="help_source_cloud_setup_title">Czego potrzebujesz do chmury</string>
-    <string name="help_source_cloud_setup_text">1. SGTIN z naklejki pod punktem dostępowym (np. 3014-F711-A000-…).\n2. PIN, jeśli ustawiłeś go w aplikacji Homematic IP.\n3. Wpisz oba i dotknij „Połącz”.\n4. Na prośbę naciśnij niebieski przycisk na punkcie dostępowym – bądź więc w domu, tuż obok.\nToken dostępu jest zapisywany tylko na tym telefonie.</string>
-    <string name="help_source_ha_text">Dla systemów z CCU3, OpenCCU (RaspberryMatic) lub podobną centralą połączoną z Home Assistant przez integrację „Homematic(IP) Local”. PureHeat czyta wtedy tylko z twojego własnego Home Assistant – bez chmury pośrodku. Przy połączeniu aplikacja przejmuje historię zapisaną przez Home Assistant (domyślnie 10 dni), więc model pomieszczenia startuje wcześniej. Telefon musi mieć dostęp do Home Assistant (w domu lub przez zewnętrzny adres https). Niedostępne tą drogą: zmiana nazw profili ogrzewania oraz szczegóły radia i firmware urządzeń.\nMasz punkt dostępowy i używasz w Home Assistant integracji Homematic IP Cloud? Wybierz wtedy „Homematic IP Cloud”.</string>
+    <string name="help_source_cloud_setup_text">1. SGTIN z naklejki pod punktem dostępowym (np. 3014-F711-A000-…).\n2. PIN, jeśli został ustawiony w aplikacji Homematic IP.\n3. Wpisz oba i dotknij „Połącz”.\n4. Na prośbę naciśnij niebieski przycisk na punkcie dostępowym – bądź więc w domu, tuż obok.\nToken dostępu jest zapisywany tylko na tym telefonie.</string>
+    <string name="help_source_ha_text">Dla systemów z CCU3, OpenCCU (RaspberryMatic) lub podobną centralą połączoną z Home Assistant przez integrację „Homematic(IP) Local”. PureHeat czyta wtedy tylko z Twojego własnego Home Assistant – bez chmury pośrodku. Przy połączeniu aplikacja pobiera historię zapisaną przez Home Assistant (domyślnie 10 dni), więc model pomieszczenia startuje wcześniej. Telefon musi mieć dostęp do Home Assistant (w domu lub przez zewnętrzny adres https). Niedostępne tą drogą: zmiana nazw profili grzewczych oraz szczegóły radia i firmware urządzeń.\nMasz punkt dostępowy i używasz w Home Assistant integracji Homematic IP Cloud? Wybierz wtedy „Homematic IP Cloud”.</string>
     <string name="help_source_ha_setup_title">Czego potrzebujesz do Home Assistant</string>
     <string name="help_source_ha_setup_text">1. Zainstaluj w Home Assistant „Homematic(IP) Local” (przez HACS) i dodaj swoją centralę. Termostaty pojawią się jako encje climate.\n2. Włącz czujniki otwarcia zaworów siłownika ogrzewania podłogowego (domyślnie wyłączone) – inaczej aplikacja nie widzi obiegów.\n3. Udostępnij Home Assistant przez https, np. dodatkiem Let’s Encrypt lub NGINX, reverse proxy albo Home Assistant Cloud. Certyfikat samopodpisany też działa: aplikacja raz pokaże jego odcisk do potwierdzenia.\n4. W Home Assistant otwórz swój profil → Bezpieczeństwo → Tokeny dostępu długoterminowego, utwórz token i skopiuj go.\n5. Tutaj wybierz „Home Assistant”, dotknij „Szukaj w sieci” lub wpisz adres (np. https://homeassistant.local:8123), wklej token i dotknij „Połącz”.\n6. Potwierdź znalezione pomieszczenia. Następnie w „Przypisanie” na przeglądzie przypisz obiegi, czujniki zewnętrzne i kontaktrony okienne do pomieszczeń – „Zaproponuj przypisanie” uzupełni to, co rozpozna.</string>
     <string name="help_source_safety_title">Dostęp i bezpieczeństwo</string>
-    <string name="help_source_safety_text">W obu przypadkach dane dostępowe zostają na tym telefonie. PureHeat zmienia ogrzewanie tylko tam, gdzie to potwierdzisz (profile ogrzewania, tryb ręczny). Token Home Assistant mógłby znacznie więcej – aplikacja wywołuje tylko kilka potrzebnych usług ogrzewania.</string>
+    <string name="help_source_safety_text">W obu przypadkach dane dostępowe zostają na tym telefonie. PureHeat zmienia ogrzewanie tylko tam, gdzie to potwierdzisz (profile grzewcze, tryb ręczny). Token Home Assistant mógłby znacznie więcej – aplikacja wywołuje tylko kilka potrzebnych usług ogrzewania.</string>
     <string name="comfort_copy_rooms">Kopiuj do innych pomieszczeń…</string>
     <string name="comfort_copy_rooms_title">Kopiuj godziny komfortu</string>
     <string name="comfort_copy_rooms_note">Zastępuje zapisane godziny komfortu wybranych pomieszczeń w tych dniach. Nic nie jest zapisywane w ogrzewaniu.</string>
@@ -710,8 +710,8 @@
     <string name="comfort_copy_rooms_done">Zaktualizowane pomieszczenia: %1$d</string>
     <string name="comfort_copy_rooms_days">Dni do skopiowania:</string>
     <string name="help_privacy_ha_title">Prywatność z Home Assistant</string>
-    <string name="help_privacy_ha_text">Z Home Assistant aplikacja łączy się tylko z Twoim własnym serwerem (adres i token dostępu od Ciebie, tylko https) zamiast z chmurą Homematic IP. „Szukaj w sieci” pyta tylko w Twojej sieci lokalnej. Zapisy (profile ogrzewania, tryb ręczny) następują tylko po Twoim potwierdzeniu.</string>
-    <string name="valve_hours_week">Czas grzania, 7 dni: %1$.0f zaworogodzin</string>
+    <string name="help_privacy_ha_text">Z Home Assistant aplikacja łączy się tylko z Twoim własnym serwerem (adres i token dostępu od Ciebie, tylko https) zamiast z chmurą Homematic IP. „Szukaj w sieci” pyta tylko w Twojej sieci lokalnej. Zapisy (profile grzewcze, tryb ręczny) następują tylko po Twoim potwierdzeniu.</string>
+    <string name="valve_hours_week">Czas grzania, 7 dni: %1$.0f zaworogodz.</string>
     <string name="valve_hours_less">o %1$d%% mniej niż w poprzednim tygodniu (z korektą pogody)</string>
     <string name="valve_hours_more">o %1$d%% więcej niż w poprzednim tygodniu (z korektą pogody)</string>
     <string name="valve_hours_same">mniej więcej tyle samo co w poprzednim tygodniu (z korektą pogody)</string>
